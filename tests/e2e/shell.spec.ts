@@ -32,7 +32,7 @@ test.describe('hero', () => {
     const hero = page.locator('[data-hero]');
     await expect(hero.locator('[data-degree]')).toHaveText('Mgr.');
     await expect(hero.locator('h1')).toHaveText('Michal Surname');
-    for (const name of ['Angular', 'TypeScript', 'Java', 'Spring Boot']) {
+    for (const name of ['Angular', 'TypeScript', 'Java']) {
       await expect(hero.getByRole('img', { name, exact: true })).toBeVisible();
     }
     await expect(hero.getByText('AI-assisted development')).toBeVisible();
@@ -113,17 +113,17 @@ test('skip link is the first focusable element', async ({ page }) => {
   await expect(page.locator(':focus')).toHaveAttribute('href', '#main');
 });
 
-test('core-tech icons sit on the avatar ring, shrinking and fading Angular → Spring', async ({ page }) => {
+test('core-tech icons sit on the avatar ring, shrinking and fading Angular → Java', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   const av = (await page.locator('[data-hero-photo]').boundingBox())!;
   const cx = av.x + av.width / 2, cy = av.y + av.height / 2, r = av.width / 2;
   const items = page.locator('[data-hero] [data-orbit] li');
-  await expect(items).toHaveCount(4);
+  await expect(items).toHaveCount(3);
   const names = await items.evaluateAll((els) => els.map((e) => e.querySelector('[role="img"], img')?.getAttribute('aria-label') ?? e.querySelector('img')?.getAttribute('alt')));
-  expect(names).toEqual(['Angular', 'TypeScript', 'Java', 'Spring Boot']);
+  expect(names).toEqual(['Angular', 'TypeScript', 'Java']);
   let prevW = Infinity, prevOp = 2, prevAngle = -Infinity;
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < 3; i++) {
     const b = (await items.nth(i).boundingBox())!;
     const x = b.x + b.width / 2, y = b.y + b.height / 2;
     const d = Math.hypot(x - cx, y - cy);

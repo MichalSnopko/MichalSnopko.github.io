@@ -1,7 +1,6 @@
 ---
 import { Image } from 'astro:assets';
 import { profile } from '../data/profile';
-import { skills } from '../data/skills';
 import { assetImage } from '../lib/images';
 import { pick, t, type Lang } from '../lib/i18n';
 import CvButton from './CvButton.astro';
@@ -17,17 +16,19 @@ const fullName = `${profile.firstName} ${profile.surname}`;
 // Core-tech logos placed on the avatar ring: start slightly right of the bottom centre and run up the right side,
 // each a bit smaller and fainter (Angular → TypeScript → Java → Spring Boot). Positions are % of the ring box.
 const ORBIT = { start: 68, step: 30, radius: 1.02, size: 24, shrink: 0.92 };
-const orbit = skills.core.map((s, i) => {
+// Spring Boot is left out of the orbit on purpose (Michal: "skúsme bez toho springu"); it stays in the Tech stack.
+const ORBIT_TECH = ['angular', 'typescript', 'java'] as const;
+const orbit = ORBIT_TECH.map((tech, i) => {
   const a = ((ORBIT.start - ORBIT.step * i) * Math.PI) / 180;
   return {
-    tech: s.tech,
+    tech,
     left: 50 + 50 * ORBIT.radius * Math.cos(a),
     top: 50 + 50 * ORBIT.radius * Math.sin(a),
     size: ORBIT.size * Math.pow(ORBIT.shrink, i),
     opacity: 1 - 0.1 * i,
     delay: 0.15 + 0.12 * i,
     // Optical correction: the thin Java cup looks smaller than the solid logos at the same box size.
-    pad: s.tech === 'java' ? 8 : 22,
+    pad: tech === 'java' ? 8 : 22,
   };
 });
 ---
