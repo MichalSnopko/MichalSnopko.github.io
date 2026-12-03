@@ -1,0 +1,36 @@
+import { expect, test } from '@playwright/test';
+
+test('contact shows one card per channel with its address', async ({ page }) => {
+  await page.goto('/');
+  const cards = page.locator('#contact [data-contact-card]');
+  await expect(cards).toHaveCount(3);
+  const mail = page.locator('#contact [data-contact-card="E-mail"]');
+  await expect(mail).toHaveAttribute('href', /^mailto:/);
+  await expect(mail).toContainText('hello@example.com');
+  const li = page.locator('#contact [data-contact-card="LinkedIn"]');
+  await expect(li).toContainText('linkedin.com/in/');
+  await expect(li).toHaveAttribute('target', '_blank');
+  await expect(li).toHaveAttribute('rel', /noopener/);
+});
+
+test('contact headline and footer', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('[data-contact-headline]')).toContainText('that lasts');
+  const footer = page.locator('[data-site-footer]');
+  await expect(footer).toContainText(`© ${new Date().getFullYear()}`);
+  await expect(footer).toContainText('Astro');
+  await page.goto('/sk/');
+  await expect(page.locator('[data-contact-headline]')).not.toContainText('that lasts');
+});
+
+test('cards sit beside the text on desktop and below it on phones', async ({ page }, info) => {
+  await page.goto('/');
+  const head = (await page.locator('[data-contact-headline]').boundingBox())!;
+  const card = (await page.locator('#contact [data-contact-card]').first().boundingBox())!;
+  if (info.project.name === 'mobile') {
+    expect(card.y).toBeGreaterThan(head.y + head.height);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  } else {
+    expect(card.x).toBeGreaterThan(head.x + 200);
+  }
+});
