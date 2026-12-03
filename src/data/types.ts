@@ -1,2 +1,52 @@
+import type { TechId } from '../lib/tech';
+
 /** User-facing prose in both languages. `sk` falls back to `en`. `skDraft` = Slovak written by an agent, to be rewritten by Michal. */
 export type Localized = { en: string; sk?: string; skDraft?: boolean };
+
+export type Job = {
+  period: { from: number; to: number | 'present' };
+  role: Localized;
+  company: string;
+  bullets: Localized[];
+  tech: TechId[];
+};
+
+export type ProjectTier = 'own' | 'selected' | 'more';
+export type ProjectDomain =
+  | 'fintech'
+  | 'egov'
+  | 'education'
+  | 'healthcare'
+  | 'documents'
+  | 'internal'
+  | 'devtools'
+  | 'personal-finance';
+
+export type Project = {
+  id: string;
+  tier: ProjectTier;
+  name: string;
+  period: string;
+  domain: ProjectDomain;
+  summary: Localized;
+  role?: Localized;
+  bullets?: Localized[];
+  tech: TechId[];
+  links?: { github?: string; demo?: string; site?: string };
+  /** Path under public/ to a screenshot. */
+  image?: string;
+};
+
+export type Conference = { name: string; year: number; place?: string; takeaway: Localized };
+export type Article = { title: string; url: string; date: string; minutes: number };
+export type Hobby = {
+  id: 'running' | 'hiking' | 'sport' | 'cooking' | 'learning';
+  title: Localized;
+  text: Localized;
+  /** Path under public/. */
+  photo?: string;
+};
+export type Education = { period: string; school: Localized; field: Localized };
+export type CoreSkill = { tech: TechId; since: number };
+export type SkillGroups = { core: CoreSkill[]; also: TechId[]; learning: TechId[] };
+export type AiTool = { name: string; tech: TechId; text: Localized };

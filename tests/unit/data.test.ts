@@ -1,0 +1,111 @@
+import { describe, expect, test } from 'vitest';
+import { SITE } from '../../src/config';
+import { aiExperiments, aiTools, aiWorkshop } from '../../src/data/ai';
+import { articles } from '../../src/data/articles';
+import { conferences } from '../../src/data/conferences';
+import { education, languages } from '../../src/data/education';
+import { jobs } from '../../src/data/experience';
+import { family, hobbies } from '../../src/data/hobbies';
+import { profile } from '../../src/data/profile';
+import { projects } from '../../src/data/projects';
+import { skills } from '../../src/data/skills';
+import { TECH, isTechId, techIcon } from '../../src/lib/tech';
+
+function walkLocalized(node: unknown, visit: (l: { en: string; sk?: string }) => void): void {
+  if (Array.isArray(node)) return node.forEach((n) => walkLocalized(n, visit));
+  if (node && typeof node === 'object') {
+    const o = node as Record<string, unknown>;
+    if (typeof o.en === 'string') return visit(o as { en: string; sk?: string });
+    Object.values(o).forEach((v) => walkLocalized(v, visit));
+  }
+}
+
+describe('tech registry', () => {
+  test('every referenced tech id exists', () => {
+    const all = [
+      ...skills.core.map((s) => s.tech),
+      ...skills.also,
+      ...skills.learning,
+      ...jobs.flatMap((j) => j.tech),
+      ...projects.flatMap((p) => p.tech),
+    ];
+    for (const id of all) expect(isTechId(id), id).toBe(true);
+  });
+  test('rejects unknown ids', () => {
+    expect(isTechId('angluar')).toBe(false);
+    expect(isTechId('')).toBe(false);
+    expect(isTechId('toString')).toBe(false);
+  });
+  test('techIcon never throws and returns an svg path or null', () => {
+    for (const id of Object.keys(TECH)) {
+      const icon = techIcon(id as keyof typeof TECH);
+      if (icon) expect(icon.svgPath.length).toBeGreaterThan(10);
+    }
+    expect(techIcon('angular')).not.toBeNull();
+  });
+});
+
+describe('projects', () => {
+  test('ids are unique', () => {
+    expect(new Set(projects.map((p) => p.id)).size).toBe(projects.length);
+  });
+  test('own projects are MS-uikit and HomeTogether, in that order', () => {
+    expect(projects.filter((p) => p.tier === 'own').map((p) => p.id)).toEqual(['ms-uikit', 'hometogether']);
+  });
+  test('six selected work projects', () => {
+    expect(projects.filter((p) => p.tier === 'selected')).toHaveLength(6);
+  });
+  test('no live demos yet', () => {
+    expect(projects.some((p) => p.links?.demo)).toBe(false);
+  });
+  test('all CV projects are present', () => {
+    const names = projects.map((p) => p.name);
+    for (const n of [
+      'DacoSiDe Assessment', 'Digital Coalition', 'EduQ', 'DocuArt Signer',
+      'Central Economic System of Social Security', 'Central Integration Platform',
+      'Internal Attendance and Tracking System', 'Banking Platform', 'Personal Data Management',
+      'Military Social Security System', 'Business Register Demo',
+      'Register of Records of Guaranteed Conversion', 'Healthcare provider portal', 'Pyjamas Academy',
+    ]) expect(names, n).toContain(n);
+  });
+});
+
+describe('content', () => {
+  test('core stack is Angular, TypeScript, Java, Spring Boot', () => {
+    expect(skills.core.map((s) => s.tech)).toEqual(['angular', 'typescript', 'java', 'spring-boot']);
+  });
+  test('four jobs, newest first', () => {
+    expect(jobs).toHaveLength(4);
+    expect(jobs[0].company).toBe('Prvá stavebná sporiteľňa');
+    expect(jobs[0].period.to).toBe('present');
+  });
+  test('four conferences', () => {
+    expect(conferences.map((c) => c.name)).toEqual([
+      'NgRome 24', 'Angular Architecture Workshop', 'JSDays 26', 'AI workshop',
+    ]);
+  });
+  test('five hobbies, only running has a photo', () => {
+    expect(hobbies.map((h) => h.id)).toEqual(['running', 'hiking', 'sport', 'cooking', 'learning']);
+    expect(hobbies.filter((h) => h.photo).map((h) => h.id)).toEqual(['running']);
+  });
+  test('AI section mentions the tools', () => {
+    expect(aiTools.map((a) => a.name)).toEqual(['Claude Code', 'Codex', 'Cursor']);
+    expect(aiExperiments.en).toMatch(/Ollama/);
+    expect(aiExperiments.en).toMatch(/Spring AI/);
+  });
+  test('articles start empty', () => {
+    expect(articles).toEqual([]);
+  });
+  test('no real personal contact data', () => {
+    const blob = JSON.stringify({ profile, SITE });
+    expect(blob).not.toMatch(/\+421|@gmail/i);
+  });
+  test('every Localized has non-empty English', () => {
+    let count = 0;
+    walkLocalized(
+      { profile, jobs, projects, conferences, hobbies, family, education, languages, aiTools, aiExperiments, aiWorkshop },
+      (l) => { count++; expect(l.en.trim()).not.toBe(''); },
+    );
+    expect(count).toBeGreaterThan(50);
+  });
+});

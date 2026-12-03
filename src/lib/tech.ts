@@ -1,0 +1,102 @@
+import * as simpleIcons from 'simple-icons';
+
+type TechDef = { name: string; icon: string | null };
+
+/**
+ * Every technology the site can mention. Ids are lowercase kebab-case.
+ * `icon` is a simple-icons slug (bundled at build time) or null → monogram fallback.
+ */
+export const TECH = {
+  angular: { name: 'Angular', icon: 'angular' },
+  angularjs: { name: 'AngularJS', icon: 'angular' },
+  typescript: { name: 'TypeScript', icon: 'typescript' },
+  javascript: { name: 'JavaScript', icon: 'javascript' },
+  html: { name: 'HTML', icon: 'html5' },
+  css: { name: 'CSS', icon: 'css' },
+  rxjs: { name: 'RxJS', icon: 'reactivex' },
+  ngrx: { name: 'NgRx', icon: 'ngrx' },
+  signals: { name: 'Angular Signals', icon: 'angular' },
+  nx: { name: 'Nx', icon: 'nx' },
+  pnpm: { name: 'pnpm', icon: 'pnpm' },
+  react: { name: 'React', icon: 'react' },
+  redux: { name: 'Redux', icon: 'redux' },
+  tailwind: { name: 'Tailwind CSS', icon: 'tailwindcss' },
+  bootstrap: { name: 'Bootstrap', icon: 'bootstrap' },
+  primeng: { name: 'PrimeNG', icon: 'primeng' },
+  'taiga-ui': { name: 'Taiga UI', icon: null },
+  storybook: { name: 'Storybook', icon: 'storybook' },
+  cypress: { name: 'Cypress', icon: 'cypress' },
+  d3: { name: 'D3.js', icon: 'd3' },
+  jquery: { name: 'jQuery', icon: 'jquery' },
+  pwa: { name: 'Progressive Web App', icon: 'pwa' },
+  idsk: { name: 'ID-SK design system', icon: null },
+  thymeleaf: { name: 'Thymeleaf', icon: 'thymeleaf' },
+  freemarker: { name: 'FreeMarker', icon: null },
+  markdown: { name: 'Markdown', icon: 'markdown' },
+  figma: { name: 'Figma', icon: 'figma' },
+  java: { name: 'Java', icon: 'openjdk' },
+  'spring-boot': { name: 'Spring Boot', icon: 'springboot' },
+  'spring-security': { name: 'Spring Security', icon: 'springsecurity' },
+  'spring-ai': { name: 'Spring AI', icon: 'spring' },
+  quarkus: { name: 'Quarkus', icon: 'quarkus' },
+  'apache-camel': { name: 'Apache Camel', icon: null },
+  liferay: { name: 'Liferay', icon: null },
+  hibernate: { name: 'Hibernate / JPA', icon: 'hibernate' },
+  mapstruct: { name: 'MapStruct', icon: null },
+  maven: { name: 'Maven', icon: 'apachemaven' },
+  'rest-api': { name: 'REST API', icon: null },
+  openapi: { name: 'OpenAPI', icon: 'openapiinitiative' },
+  soap: { name: 'SOAP', icon: null },
+  graphql: { name: 'GraphQL', icon: 'graphql' },
+  websockets: { name: 'WebSockets', icon: 'socketdotio' },
+  webrtc: { name: 'WebRTC', icon: 'webrtc' },
+  kurento: { name: 'Kurento', icon: null },
+  postgresql: { name: 'PostgreSQL', icon: 'postgresql' },
+  mariadb: { name: 'MariaDB', icon: 'mariadb' },
+  mongodb: { name: 'MongoDB', icon: 'mongodb' },
+  neo4j: { name: 'Neo4j', icon: 'neo4j' },
+  kafka: { name: 'Kafka', icon: 'apachekafka' },
+  activemq: { name: 'ActiveMQ', icon: null },
+  keycloak: { name: 'Keycloak', icon: 'keycloak' },
+  oauth2: { name: 'OAuth2', icon: null },
+  'd-signer': { name: 'D.Signer', icon: null },
+  'payment-gateway': { name: 'Payment gateway', icon: null },
+  docker: { name: 'Docker', icon: 'docker' },
+  'docker-swarm': { name: 'Docker Swarm', icon: 'docker' },
+  kubernetes: { name: 'Kubernetes', icon: 'kubernetes' },
+  'github-actions': { name: 'GitHub Actions', icon: 'githubactions' },
+  'ci-cd': { name: 'CI/CD', icon: null },
+  'self-hosting': { name: 'Self-hosting', icon: null },
+  jenkins: { name: 'Jenkins', icon: 'jenkins' },
+  sonarqube: { name: 'SonarQube', icon: 'sonar' },
+  kibana: { name: 'Kibana', icon: 'kibana' },
+  linux: { name: 'Linux', icon: 'linux' },
+  git: { name: 'Git', icon: 'git' },
+  ollama: { name: 'Ollama', icon: 'ollama' },
+  'claude-code': { name: 'Claude Code', icon: 'claude' },
+  codex: { name: 'Codex', icon: null },
+  cursor: { name: 'Cursor', icon: 'cursor' },
+} as const satisfies Record<string, TechDef>;
+
+export type TechId = keyof typeof TECH;
+
+export function isTechId(x: string): x is TechId {
+  return Object.prototype.hasOwnProperty.call(TECH, x);
+}
+
+export function techName(id: TechId): string {
+  return TECH[id].name;
+}
+
+const bySlug = new Map<string, { path: string; hex: string }>();
+for (const icon of Object.values(simpleIcons) as Array<{ slug?: string; path?: string; hex?: string }>) {
+  if (icon && icon.slug && icon.path && icon.hex) bySlug.set(icon.slug, { path: icon.path, hex: icon.hex });
+}
+
+/** Brand SVG path (24×24 viewBox) and hex colour, or null when no logo exists. */
+export function techIcon(id: TechId): { svgPath: string; hex: string } | null {
+  const slug = TECH[id].icon;
+  if (!slug) return null;
+  const icon = bySlug.get(slug);
+  return icon ? { svgPath: icon.path, hex: `#${icon.hex}` } : null;
+}
