@@ -2,9 +2,9 @@
 import { articles } from '../data/articles';
 import { t, type Lang } from '../lib/i18n';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import MobileHeader from './MobileHeader.astro';
+import Hero from './Hero.astro';
 import Section from './Section.astro';
-import Sidebar from './Sidebar.astro';
+import TopBar from './TopBar.astro';
 import About from './sections/About.astro';
 import AiWorkflow from './sections/AiWorkflow.astro';
 import Experience from './sections/Experience.astro';
@@ -27,8 +27,8 @@ const CONTENT: Record<SectionId, (props: { lang: Lang }) => unknown> = { about: 
 };
 ---
 <BaseLayout lang={lang} title={t(lang, 'meta.title')} description={t(lang, 'meta.description')}>
-  <MobileHeader slot="mobile-header" lang={lang} sections={sections} />
-  <Sidebar slot="sidebar" lang={lang} sections={sections} />
+  <TopBar slot="header" lang={lang} sections={sections} />
+  <Hero lang={lang} />
   {sections.map((id) => (
     <Section id={id} lang={lang}>
       {(() => {

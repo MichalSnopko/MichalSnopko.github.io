@@ -38,11 +38,11 @@ test.describe('mobile menu focus', () => {
 });
 
 test('language switch keeps the section reached by scrolling', async ({ page, isMobile }) => {
-  test.skip(isMobile, 'uses the desktop sidebar switch');
+  test.skip(isMobile, 'uses the desktop top-bar switch');
   await page.goto('/');
   await page.locator('#experience h2').evaluate((el) => el.scrollIntoView({ block: 'start' }));
-  await expect(page.locator('aside[data-sidebar] nav a[href="#experience"]')).toHaveAttribute('aria-current', 'true');
-  await page.locator('aside[data-sidebar] [data-lang-switch]').click();
+  await expect(page.locator('#top-nav a[href="#experience"]')).toHaveAttribute('aria-current', 'true');
+  await page.locator('header[data-top-bar] [data-lang-switch]:visible').click();
   await expect(page).toHaveURL(/\/sk\/#experience$/);
 });
 

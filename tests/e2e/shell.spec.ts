@@ -1,22 +1,56 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('desktop shell', () => {
+test.describe('desktop', () => {
   test.skip(({ isMobile }) => isMobile, 'desktop only');
 
-  test('sidebar shows core stack icons and AI badge', async ({ page }) => {
+  test('no sidebar; top bar has section links and language switch', async ({ page }) => {
     await page.goto('/');
-    const aside = page.locator('aside[data-sidebar]');
-    for (const name of ['Angular', 'TypeScript', 'Java', 'Spring Boot']) {
-      await expect(aside.getByRole('img', { name, exact: true })).toBeVisible();
-    }
-    await expect(aside.getByText('AI-assisted development')).toBeVisible();
+    await expect(page.locator('aside[data-sidebar]')).toHaveCount(0);
+    const bar = page.locator('header[data-top-bar]');
+    await expect(bar.locator('#top-nav a[href="#projects"]')).toBeVisible();
+    await expect(bar.locator('[data-lang-switch]:visible')).toHaveCount(1);
+    await expect(bar.locator('[data-menu-toggle]')).toBeHidden();
   });
 
   test('active section highlighted on scroll', async ({ page }) => {
     await page.goto('/');
-    await page.locator('#projects').scrollIntoViewIfNeeded();
     await page.locator('#projects h2').evaluate((el) => el.scrollIntoView({ block: 'start' }));
-    await expect(page.locator('aside[data-sidebar] nav a[href="#projects"]')).toHaveAttribute('aria-current', 'true');
+    await expect(page.locator('#top-nav a[href="#projects"]')).toHaveAttribute('aria-current', 'true');
+  });
+
+  test('top bar stays visible after scrolling', async ({ page }) => {
+    await page.goto('/');
+    await page.evaluate(() => window.scrollTo(0, 3000));
+    const box = await page.locator('header[data-top-bar]').boundingBox();
+    expect(box!.y).toBe(0);
+  });
+});
+
+test.describe('hero', () => {
+  test('shows degree, full name, core stack, AI badge and icon links', async ({ page }) => {
+    await page.goto('/');
+    const hero = page.locator('[data-hero]');
+    await expect(hero.locator('[data-degree]')).toHaveText('Mgr.');
+    await expect(hero.locator('h1')).toHaveText('Michal Surname');
+    for (const name of ['Angular', 'TypeScript', 'Java', 'Spring Boot']) {
+      await expect(hero.getByRole('img', { name, exact: true })).toBeVisible();
+    }
+    await expect(hero.getByText('AI-assisted development')).toBeVisible();
+    const row = hero.locator('[data-social-row]');
+    for (const name of ['GitHub', 'LinkedIn', 'E-mail']) {
+      const link = row.getByRole('link', { name, exact: true });
+      await expect(link).toBeVisible();
+      await expect(link).not.toContainText(name);
+    }
+  });
+
+  test('photo is right of the text on desktop, above it on mobile', async ({ page, isMobile }) => {
+    await page.goto('/');
+    const photo = (await page.locator('[data-hero-photo]').boundingBox())!;
+    const text = (await page.locator('[data-hero-text]').boundingBox())!;
+    if (isMobile) expect(photo.y + photo.height).toBeLessThanOrEqual(text.y + 1);
+    else expect(photo.x).toBeGreaterThan(text.x + text.width - 1);
+    expect(photo.width).toBeGreaterThanOrEqual(isMobile ? 140 : 200);
   });
 });
 
@@ -28,13 +62,6 @@ test('CV button hidden when no CV configured', async ({ page }) => {
 test('Medium link hidden when empty', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('link', { name: 'Medium' })).toHaveCount(0);
-});
-
-test('GitHub and LinkedIn links present', async ({ page, isMobile }) => {
-  await page.goto('/');
-  if (isMobile) await page.locator('[data-menu-toggle]').click();
-  await expect(page.getByRole('link', { name: 'GitHub' }).first()).toHaveAttribute('href', /github\.com/);
-  await expect(page.getByRole('link', { name: 'LinkedIn' }).first()).toHaveAttribute('href', /linkedin\.com/);
 });
 
 test('language switch EN → SK keeps hash', async ({ page, isMobile }) => {
@@ -55,29 +82,28 @@ test('language switch SK → EN', async ({ page, isMobile }) => {
 
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
-  test('nav anchors still work', async ({ page, isMobile }) => {
-    test.skip(isMobile, 'mobile nav needs the menu button');
+  test('section links still work', async ({ page, isMobile }) => {
     await page.goto('/');
-    await page.locator('aside[data-sidebar] nav a[href="#experience"]').click();
+    const nav = isMobile ? '#mobile-nav' : '#top-nav';
+    await page.locator(`${nav} a[href="#experience"]`).click();
     await expect(page).toHaveURL(/#experience$/);
   });
 });
 
-test.describe('mobile header', () => {
+test.describe('mobile menu', () => {
   test.skip(({ isMobile }) => !isMobile, 'mobile only');
-  test('menu toggles', async ({ page }) => {
+  test('toggles and closes on link click', async ({ page }) => {
     await page.goto('/');
     const btn = page.locator('[data-menu-toggle]');
     await expect(btn).toHaveAttribute('aria-expanded', 'false');
     await btn.click();
     await expect(btn).toHaveAttribute('aria-expanded', 'true');
-    await expect(page.locator('#mobile-nav a[href="#about"]')).toBeVisible();
     await page.locator('#mobile-nav a[href="#about"]').click();
     await expect(btn).toHaveAttribute('aria-expanded', 'false');
   });
-  test('sidebar is hidden on mobile', async ({ page }) => {
+  test('desktop section links are hidden on mobile', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('aside[data-sidebar]')).toBeHidden();
+    await expect(page.locator('#top-nav')).toBeHidden();
   });
 });
 

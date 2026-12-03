@@ -74,6 +74,8 @@ html.js #mobile-menu:not([data-open]) {
 html:not(.js) [data-menu-toggle] {
   display: none;
 }
-html:not(.js) [data-mobile-header] {
-  position: static;
+@media (width < 64rem) {
+  html:not(.js) [data-mobile-header] {
+    position: static;
+  }
 }

@@ -8,7 +8,7 @@ interface Props {
 }
 const { id, lang } = Astro.props;
 ---
-<section id={id} aria-labelledby={`${id}-title`} class="scroll-mt-24 lg:scroll-mt-16">
+<section id={id} aria-labelledby={`${id}-title`} class="scroll-mt-20">
   <h2 id={`${id}-title`} class="mb-6 text-sm font-semibold tracking-wide text-heading uppercase">
     {t(lang, TITLE_KEY[id])}
   </h2>

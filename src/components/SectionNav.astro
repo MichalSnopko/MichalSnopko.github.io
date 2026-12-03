@@ -6,24 +6,37 @@ interface Props {
   ids: readonly SectionId[];
   lang: Lang;
   id?: string;
-  variant?: 'sidebar' | 'mobile';
+  variant?: 'sidebar' | 'mobile' | 'top';
 }
 const { ids, lang, id, variant = 'sidebar' } = Astro.props;
 ---
 <nav id={id} aria-label={t(lang, 'nav.label')} data-section-nav>
-  <ul class={variant === 'sidebar' ? 'space-y-1' : 'grid grid-cols-2 gap-x-4 gap-y-1'}>
-    {ids.map((s) => (
-      <li>
-        <a
-          href={`#${s}`}
-          class="nav-link group flex items-center gap-3 py-1.5 text-xs font-medium tracking-widest text-muted uppercase transition-colors hover:text-heading aria-[current=true]:text-heading"
-        >
-          <span class="nav-line h-px w-4 bg-muted transition-all duration-200 group-hover:w-9 group-hover:bg-heading group-aria-[current=true]:w-9 group-aria-[current=true]:bg-heading" aria-hidden="true" />
-          {t(lang, NAV_KEY[s])}
-        </a>
-      </li>
-    ))}
-  </ul>
+  {variant === 'top' ? (
+    <ul class="flex items-center gap-0.5">
+      {ids.map((s) => (
+        <li>
+          <a
+            href={`#${s}`}
+            class="nav-link rounded-full px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:bg-surface hover:text-heading aria-[current=true]:bg-surface-2 aria-[current=true]:text-heading"
+          >{t(lang, NAV_KEY[s])}</a>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <ul class={variant === 'sidebar' ? 'space-y-1' : 'grid grid-cols-2 gap-x-4 gap-y-1'}>
+      {ids.map((s) => (
+        <li>
+          <a
+            href={`#${s}`}
+            class="nav-link group flex items-center gap-3 py-1.5 text-xs font-medium tracking-widest text-muted uppercase transition-colors hover:text-heading aria-[current=true]:text-heading"
+          >
+            <span class="nav-line h-px w-4 bg-muted transition-all duration-200 group-hover:w-9 group-hover:bg-heading group-aria-[current=true]:w-9 group-aria-[current=true]:bg-heading" aria-hidden="true" />
+            {t(lang, NAV_KEY[s])}
+          </a>
+        </li>
+      ))}
+    </ul>
+  )}
 </nav>
 
 <script>

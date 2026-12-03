@@ -34,8 +34,7 @@ test('filtering by a tech outside the filter bar shows an active chip', async ({
   await expect(page.locator('[data-filter-bar] [data-filter-extra]')).toBeHidden();
 });
 
-test('sidebar has an e-mail link (desktop)', async ({ page, isMobile }) => {
-  test.skip(isMobile, 'desktop sidebar');
+test('hero has an e-mail link', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('aside[data-sidebar] a[href^="mailto:"]')).toHaveCount(1);
+  await expect(page.locator('[data-hero] a[href^="mailto:"]')).toHaveCount(1);
 });

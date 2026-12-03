@@ -4,6 +4,8 @@ export const profile = {
   degree: 'Mgr.',
   firstName: 'Michal',
   surname: 'Surname', // TODO(michal): real surname
+  /** Photo in src/assets, e.g. 'profile/michal.jpg'. Until set, the hero shows the initial. */
+  photo: undefined as string | undefined, // TODO(michal): add a profile photo
   title: { en: 'Senior Developer', sk: 'Senior Developer' } satisfies Localized,
   role: { en: 'Frontend-focused · Angular & Java', sk: 'Zameraný na frontend · Angular a Java', skDraft: true } satisfies Localized,
   tagline: {
