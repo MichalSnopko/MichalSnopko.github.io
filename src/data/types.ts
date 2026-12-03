@@ -47,7 +47,14 @@ export type Hobby = {
   /** Photo in src/assets, e.g. 'hobbies/running.jpg' (optimized by Astro). */
   photo?: string;
 };
-export type Education = { period: string; school: Localized; field: Localized };
+export type Education = {
+  period: { from: number; to: number };
+  kind: 'university' | 'school';
+  /** Academic degree shown as a badge, e.g. 'Mgr.' */
+  degree?: string;
+  school: Localized;
+  field: Localized;
+};
 /** Years are computed from the periods of active use (gaps don't count). */
 export type CoreSkill = {
   tech: TechId;

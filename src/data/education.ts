@@ -2,18 +2,21 @@ import type { Education, Localized } from './types';
 
 export const education: Education[] = [
   {
-    period: '2014 – 2019',
-    school: { en: 'University — Faculty of Natural Sciences', sk: 'Univerzita — Fakulta prírodných vied', skDraft: true },
-    field: { en: 'Applied Informatics (Mgr.)', sk: 'Aplikovaná informatika (Mgr.)', skDraft: true },
+    period: { from: 2014, to: 2019 },
+    kind: 'university',
+    degree: 'Mgr.',
+    school: { en: 'University · Faculty of Natural Sciences', sk: 'Univerzita · Fakulta prírodných vied', skDraft: true }, // TODO(michal): real university name
+    field: { en: 'Applied Informatics', sk: 'Aplikovaná informatika' },
   },
   {
-    period: '2010 – 2014',
-    school: { en: 'Secondary Industrial School', sk: 'Stredná priemyselná škola', skDraft: true },
-    field: { en: 'Information and Network Technologies', sk: 'Informačné a sieťové technológie', skDraft: true },
+    period: { from: 2010, to: 2014 },
+    kind: 'school',
+    school: { en: 'Secondary Industrial School', sk: 'Stredná priemyselná škola', skDraft: true }, // TODO(michal): real school name
+    field: { en: 'Information and Network Technologies', sk: 'Informačné a sieťové technológie' },
   },
 ];
 
-export const languages: { name: Localized; level: Localized }[] = [
-  { name: { en: 'Slovak', sk: 'Slovenčina' }, level: { en: 'native', sk: 'materinský jazyk' } },
-  { name: { en: 'English', sk: 'Angličtina' }, level: { en: 'B2', sk: 'B2' } },
+export const languages: { code: string; name: Localized; level: Localized }[] = [
+  { code: 'SK', name: { en: 'Slovak', sk: 'Slovenčina' }, level: { en: 'Native', sk: 'Materinský jazyk' } },
+  { code: 'EN', name: { en: 'English', sk: 'Angličtina' }, level: { en: 'B2 · Upper-intermediate', sk: 'B2 · Pokročilý' } },
 ];

@@ -1,0 +1,35 @@
+<style>
+.ed{font-family:Inter,system-ui,sans-serif;background:#0f1115;color:#9aa0aa;font-size:13px;line-height:1.55;padding:28px 30px}
+.ed .h{color:#f4f4f5} .big{font-size:16px} .m{color:#868b9a;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.tl{position:relative} .line{position:absolute;left:21px;top:8px;bottom:8px;width:2px;background:linear-gradient(#6366f1,#ec4899 70%,#23262e)}
+.item{position:relative;padding-left:64px;min-height:70px;margin-bottom:26px}
+.badge{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:12px;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 4px #0f1115}
+.deg{display:inline-block;margin-top:8px;font-size:11px;font-weight:600;color:#a5b4fc;background:rgba(99,102,241,.14);padding:2px 9px;border-radius:999px}
+.card2{display:flex;gap:12px;align-items:center;background:#171a21;border:1px solid #23262e;border-radius:14px;padding:14px}
+.code{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:12px;color:#fff;background:linear-gradient(135deg,#6366f1,#ec4899)}
+.card3{background:#171a21;border:1px solid #23262e;border-radius:16px;padding:20px;transition:transform .2s,border-color .2s} .card3:hover{transform:translateY(-3px);border-color:#6366f1}
+.pill{background:#171a21;border:1px solid #23262e;border-radius:999px;padding:5px 12px;color:#d4d4d8} .pill b{color:#a5b4fc;margin-right:4px}
+</style>
+<h2>Vzdelanie: dve verzie</h2>
+<p class="subtitle">Obsah je rovnaký, mení sa iba vzhľad. Názvy škôl sú zatiaľ také, aké boli v anonymizovanom CV.</p>
+<div class="mockup" data-choice="a" onclick="toggleSelect(this)" style="cursor:pointer"><div class="mockup-header">A · Timeline ako pri Skúsenostiach + jazyky v kartách</div><div class="mockup-body" style="padding:0"><div class="ed"><div class="tl">
+<div class="line"></div>
+<div class="item"><span class="badge"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#0f1115" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5L2 9Zm4 2v5c0 1.5 3 3 6 3s6-1.5 6-3v-5M22 9v6"/></svg></span>
+ <div class="m">2014 — 2019 · 5 rokov</div><b class="h big">Aplikovaná informatika</b>
+ <div>Univerzita · Fakulta prírodných vied</div><span class="deg">Mgr.</span></div>
+<div class="item"><span class="badge"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#0f1115" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V10l8-6 8 6v11M9 21v-6h6v6M4 21h16"/></svg></span>
+ <div class="m">2010 — 2014</div><b class="h big">Informačné a sieťové technológie</b>
+ <div>Stredná priemyselná škola</div></div>
+</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px">
+<div class="card2"><span class="code">SK</span><div><b class="h">Slovenčina</b><div class="m">Materinský jazyk</div></div></div>
+<div class="card2"><span class="code">EN</span><div><b class="h">Angličtina</b><div class="m">B2 · pokročilý</div></div></div></div></div></div></div>
+<p class="subtitle" style="margin:6px 0 24px">Rovnaký jazyk ako sekcia Skúsenosti: farebná čiara a biele odznaky (čiapka absolventa, budova školy). Titul „Mgr.“ je ako štítok. Jazyky sú v dvoch kartách s farebným kódom SK/EN.</p>
+<div class="mockup" data-choice="b" onclick="toggleSelect(this)" style="cursor:pointer"><div class="mockup-header">B · Dve karty vedľa seba + jazyky ako štítky</div><div class="mockup-body" style="padding:0"><div class="ed"><div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+<div class="card3"><div style="display:flex;justify-content:space-between;align-items:start"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#a5b4fc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5L2 9Zm4 2v5c0 1.5 3 3 6 3s6-1.5 6-3v-5M22 9v6"/></svg><span class="deg">Mgr.</span></div>
+ <b class="h big" style="display:block;margin-top:14px">Aplikovaná informatika</b><div>Univerzita · Fakulta prírodných vied</div><div class="m" style="margin-top:10px">2014 — 2019</div></div>
+<div class="card3"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#a5b4fc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V10l8-6 8 6v11M9 21v-6h6v6M4 21h16"/></svg>
+ <b class="h big" style="display:block;margin-top:14px">Informačné a sieťové technológie</b><div>Stredná priemyselná škola</div><div class="m" style="margin-top:10px">2010 — 2014</div></div>
+</div>
+<div style="display:flex;gap:10px;margin-top:16px;align-items:center"><span class="m" style="margin-right:6px">JAZYKY</span>
+<span class="pill"><b>SK</b> Slovenčina · materinský</span><span class="pill"><b>EN</b> Angličtina · B2</span></div></div></div></div>
+<p class="subtitle" style="margin:6px 0 0">Každá škola má vlastnú kartu s ikonou, ktorá pri prejdení myšou jemne nadskočí. Jazyky sú v jednom kompaktnom riadku pod kartami.</p>
