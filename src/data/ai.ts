@@ -1,8 +1,8 @@
 import type { AiTool, Localized } from './types';
 
 export const aiIntro: Localized = {
-  en: 'AI tools are part of my daily workflow — I use them to move faster while keeping code quality high, and I explore running models locally.',
-  sk: 'AI nástroje sú súčasťou mojej každodennej práce — pomáhajú mi pracovať rýchlejšie bez straty kvality kódu. Popri tom skúšam lokálne modely.',
+  en: 'AI tools are part of my daily workflow — I use them to move faster while keeping code quality high.',
+  sk: 'AI nástroje sú súčasťou mojej každodennej práce — pomáhajú mi pracovať rýchlejšie bez straty kvality kódu.',
   skDraft: true,
 };
 
@@ -46,15 +46,7 @@ export const aiTools: AiTool[] = [
 ];
 
 export const aiWorkshop: Localized = {
-  en: 'Completed a 5-day workshop on agentic AI development with a focus on Specification-Driven Development (SDD).',
-  sk: 'Absolvoval som 5-dňový workshop o agentovom vývoji s AI so zameraním na Specification-Driven Development (SDD).',
+  en: 'Completed a 5-day workshop in Prague on agentic AI development with a focus on Specification-Driven Development (SDD).',
+  sk: 'Absolvoval som 5-dňový workshop v Prahe o agentovom vývoji s AI so zameraním na Specification-Driven Development (SDD).',
   skDraft: true,
 };
-
-export const aiExperiments: Localized = {
-  en: 'Running local LLMs with Ollama and building small Java projects on top of them with Spring AI.',
-  sk: 'Spúšťam lokálne LLM modely cez Ollamu a stavám nad nimi menšie Java projekty so Spring AI.',
-  skDraft: true,
-};
-
-export const aiExperimentTech = ['ollama', 'spring-ai', 'java'] as const;

@@ -1,7 +1,6 @@
 ---
-import { aiExperiments, aiExperimentTech, aiIntro, aiTools, aiWorkshop } from '../../data/ai';
-import { pick, t, type Lang } from '../../lib/i18n';
-import TechChip from '../TechChip.astro';
+import { aiIntro, aiTools, aiWorkshop } from '../../data/ai';
+import { pick, type Lang } from '../../lib/i18n';
 import TechIcon from '../TechIcon.astro';
 
 interface Props {
@@ -9,30 +8,25 @@ interface Props {
 }
 const { lang } = Astro.props;
 ---
-<div class="space-y-6">
-  <p class="max-w-2xl leading-relaxed">{pick(aiIntro, lang)}</p>
-  <div class="grid gap-4 md:grid-cols-2">
-    <div class="rounded-2xl border border-line bg-surface p-5">
-      <h3 class="mb-4 text-sm font-semibold text-heading">{t(lang, 'ai.daily')}</h3>
-      <ul class="space-y-4">
-        {aiTools.map((tool) => (
-          <li data-ai-tool={tool.name} class="flex gap-3">
-            <TechIcon id={tool.tech} size={20} decorative class="mt-0.5" />
-            <div>
-              <p class="font-medium text-heading">{tool.name}</p>
-              <p class="text-sm">{pick(tool.text, lang)}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
-      <p class="mt-5 border-t border-line pt-4 text-sm">{pick(aiWorkshop, lang)}</p>
-    </div>
-    <div class="rounded-2xl border border-dashed border-muted/50 bg-surface/50 p-5">
-      <h3 class="mb-4 text-sm font-semibold text-heading">{t(lang, 'ai.experimenting')}</h3>
-      <p class="text-sm leading-relaxed">{pick(aiExperiments, lang)}</p>
-      <ul class="mt-4 flex flex-wrap gap-2">
-        {aiExperimentTech.map((id) => <li><TechChip id={id} variant="learning" /></li>)}
-      </ul>
-    </div>
+<div class="space-y-4">
+  <p class="mb-6 max-w-2xl leading-relaxed">{pick(aiIntro, lang)}</p>
+  <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    {aiTools.map((tool) => (
+      <li data-ai-tool={tool.name} class="lift flex gap-3 rounded-2xl border border-line bg-surface p-5">
+        <TechIcon id={tool.tech} size={28} decorative class="mt-0.5" />
+        <div>
+          <p class="font-semibold text-heading">{tool.name}</p>
+          <p class="mt-1 text-sm leading-relaxed">{pick(tool.text, lang)}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+  <div data-ai-workshop class="flex items-center gap-4 rounded-2xl border border-accent-1/45 bg-surface p-5">
+    <span aria-hidden="true" class="grid size-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-accent-1 to-accent-2 text-white">
+      <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 10 12 5 2 10l10 5 10-5Z M6 12v5c3 2 9 2 12 0v-5" />
+      </svg>
+    </span>
+    <p class="text-sm leading-relaxed">{pick(aiWorkshop, lang)}</p>
   </div>
 </div>

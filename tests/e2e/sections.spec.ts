@@ -19,12 +19,28 @@ test('tech stack has no progress bars', async ({ page }) => {
   await expect(page.locator('#stack [role="progressbar"], #stack progress')).toHaveCount(0);
 });
 
-test('AI section lists tools and experiments', async ({ page }) => {
+test('AI section lists tools and the Prague workshop, without experiments', async ({ page }) => {
   await page.goto('/');
   const ai = page.locator('#ai');
-  for (const s of ['Claude Code', 'Codex', 'Cursor', 'Ollama', 'Spring AI', 'Specification-Driven']) {
+  for (const s of ['Claude Code', 'Junie', 'Codex', 'Cursor', 'Specification-Driven']) {
     await expect(ai).toContainText(s);
   }
+  await expect(ai.locator('[data-ai-workshop]')).toContainText('Prague');
+  await expect(ai).not.toContainText(/Ollama|Spring AI|Experimenting/);
+});
+
+test('AI tools sit in one row on desktop and stack on phones', async ({ page }, info) => {
+  await page.goto('/');
+  const boxes = [];
+  for (const t of await page.locator('#ai [data-ai-tool]').all()) boxes.push((await t.boundingBox())!);
+  expect(boxes).toHaveLength(4);
+  if (info.project.name === 'mobile') {
+    for (let i = 1; i < boxes.length; i++) expect(boxes[i].y).toBeGreaterThanOrEqual(boxes[i - 1].y + boxes[i - 1].height);
+  } else {
+    for (const b of boxes) expect(Math.abs(b.y - boxes[0].y)).toBeLessThanOrEqual(1);
+  }
+  const workshop = (await page.locator('#ai [data-ai-workshop]').boundingBox())!;
+  expect(workshop.y).toBeGreaterThan(boxes.at(-1)!.y);
 });
 
 test('experience: four entries, newest first', async ({ page }) => {

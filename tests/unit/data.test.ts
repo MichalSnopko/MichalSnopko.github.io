@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import { SITE } from '../../src/config';
-import { aiExperiments, aiExperimentTech, aiTools, aiWorkshop } from '../../src/data/ai';
+import * as ai from '../../src/data/ai';
+import { aiIntro, aiTools, aiWorkshop } from '../../src/data/ai';
 import { articles } from '../../src/data/articles';
 import { conferences } from '../../src/data/conferences';
 import { education, languages } from '../../src/data/education';
@@ -33,7 +34,6 @@ describe('tech registry', () => {
       ...jobs.flatMap((j) => j.tech),
       ...projects.flatMap((p) => p.tech),
       ...aiTools.map((a) => a.tech),
-      ...aiExperimentTech,
     ];
     for (const id of all) expect(isTechId(id), id).toBe(true);
   });
@@ -151,8 +151,10 @@ describe('content', () => {
   test('AI section mentions the tools', () => {
     expect(aiTools.map((a) => a.name)).toEqual(['Claude Code', 'Junie', 'Codex', 'Cursor']);
     expect(aiTools.find((a) => a.name === 'Junie')!.text.en).toMatch(/PSS|current|daily/i);
-    expect(aiExperiments.en).toMatch(/Ollama/);
-    expect(aiExperiments.en).toMatch(/Spring AI/);
+    expect(aiWorkshop.en).toMatch(/Prague/);
+    expect(aiWorkshop.sk).toMatch(/Prahe/);
+    expect(Object.keys(ai)).not.toContain('aiExperiments');
+    expect(JSON.stringify({ aiIntro, aiTools, aiWorkshop })).not.toMatch(/Ollama|Spring AI|locally|lokáln/i);
   });
   test('articles start empty', () => {
     expect(articles).toEqual([]);
@@ -166,7 +168,7 @@ describe('content', () => {
   test('every Localized has non-empty English', () => {
     let count = 0;
     walkLocalized(
-      { profile, jobs, projects, conferences, hobbies, family, education, languages, aiTools, aiExperiments, aiWorkshop },
+      { profile, jobs, projects, conferences, hobbies, family, education, languages, aiTools, aiIntro, aiWorkshop },
       (l) => { count++; expect(l.en.trim()).not.toBe(''); },
     );
     expect(count).toBeGreaterThan(50);
