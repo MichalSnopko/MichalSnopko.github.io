@@ -8,3 +8,16 @@ test('counts full calendar years since start', () => {
 test('is at least 1 in the starting year', () => {
   expect(yearsSince(2026, new Date('2026-01-01'))).toBe(1);
 });
+
+import { yearsLabel } from '../../src/lib/years';
+
+test('English year labels', () => {
+  expect(yearsLabel(1, 'en')).toBe('1 year');
+  expect(yearsLabel(9, 'en')).toBe('9 years');
+});
+
+test('Slovak year labels use plural forms', () => {
+  expect(yearsLabel(1, 'sk')).toBe('1 rok');
+  expect(yearsLabel(3, 'sk')).toBe('3 roky');
+  expect(yearsLabel(7, 'sk')).toBe('7 rokov');
+});

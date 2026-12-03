@@ -1,0 +1,41 @@
+---
+import { skills } from '../../data/skills';
+import { t, type Lang } from '../../lib/i18n';
+import { techName } from '../../lib/tech';
+import { yearsLabel, yearsSince } from '../../lib/years';
+import TechChip from '../TechChip.astro';
+import TechIcon from '../TechIcon.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+<div class="space-y-8">
+  <div>
+    <h3 class="mb-3 text-xs font-medium text-muted">{t(lang, 'stack.core')}</h3>
+    <ul class="grid grid-cols-2 gap-3 md:grid-cols-4">
+      {skills.core.map((s) => (
+        <li data-core-tile class="lift flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4">
+          <TechIcon id={s.tech} size={32} decorative />
+          <div>
+            <p class="font-semibold text-heading">{techName(s.tech)}</p>
+            <p class="text-xs text-muted">{yearsLabel(yearsSince(s.since), lang)}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <div>
+    <h3 class="mb-3 text-xs font-medium text-muted">{t(lang, 'stack.also')}</h3>
+    <ul class="flex flex-wrap gap-2">
+      {skills.also.map((id) => <li><TechChip id={id} /></li>)}
+    </ul>
+  </div>
+  <div>
+    <h3 class="mb-3 text-xs font-medium text-muted">{t(lang, 'stack.learning')}</h3>
+    <ul class="flex flex-wrap gap-2">
+      {skills.learning.map((id) => <li><TechChip id={id} variant="learning" /></li>)}
+    </ul>
+  </div>
+</div>

@@ -1,0 +1,47 @@
+import { test, expect } from '@playwright/test';
+
+test('about mentions team lead experience', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#about')).toContainText('Team lead');
+});
+
+test('tech stack: four core tiles with years', async ({ page }) => {
+  await page.goto('/');
+  const tiles = page.locator('#stack [data-core-tile]');
+  await expect(tiles).toHaveCount(4);
+  await expect(tiles.filter({ hasText: 'Java' }).first()).toContainText(/\d+ years/);
+  await expect(page.locator('#stack [data-variant="learning"]').first()).toBeVisible();
+  await expect(page.locator('#stack')).toContainText('RxJS');
+});
+
+test('tech stack has no progress bars', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#stack [role="progressbar"], #stack progress')).toHaveCount(0);
+});
+
+test('AI section lists tools and experiments', async ({ page }) => {
+  await page.goto('/');
+  const ai = page.locator('#ai');
+  for (const s of ['Claude Code', 'Codex', 'Cursor', 'Ollama', 'Spring AI', 'Specification-Driven']) {
+    await expect(ai).toContainText(s);
+  }
+});
+
+test('experience: four entries, newest first', async ({ page }) => {
+  await page.goto('/');
+  const jobs = page.locator('#experience [data-job]');
+  await expect(jobs).toHaveCount(4);
+  await expect(jobs.first()).toContainText('Prvá stavebná sporiteľňa');
+  await expect(jobs.first()).toContainText(/present/i);
+});
+
+test('SK: core tile uses Slovak years', async ({ page }) => {
+  await page.goto('/sk/');
+  await expect(page.locator('#stack [data-core-tile]').first()).toContainText(/rok|roky|rokov/);
+  await expect(page.locator('#experience [data-job]').first()).toContainText(/súčasnosť/);
+});
+
+test('SK page never prints undefined', async ({ page }) => {
+  await page.goto('/sk/');
+  await expect(page.locator('body')).not.toContainText('undefined');
+});

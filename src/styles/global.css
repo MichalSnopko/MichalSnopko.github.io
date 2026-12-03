@@ -51,3 +51,13 @@ body {
     scroll-behavior: auto;
   }
 }
+
+/* Subtle hover lift for cards (disabled under reduced motion by the rule above). */
+.lift {
+  transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+}
+.lift:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-accent-1);
+  box-shadow: 0 10px 30px -12px rgb(99 102 241 / 0.5);
+}

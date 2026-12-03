@@ -1,0 +1,24 @@
+---
+import { techName, type TechId } from '../lib/tech';
+import TechIcon from './TechIcon.astro';
+
+interface Props {
+  id: TechId;
+  variant?: 'solid' | 'learning';
+  /** Render as a link that filters the projects list (see Projects section). */
+  asFilter?: boolean;
+}
+const { id, variant = 'solid', asFilter = false } = Astro.props;
+const cls = `inline-flex items-center gap-2 rounded-full border bg-surface py-1 pr-3 pl-2 text-xs text-heading/90 transition-colors ${
+  variant === 'learning' ? 'border-dashed border-muted/60' : 'border-line'
+} ${asFilter ? 'hover:border-accent-1 hover:text-heading aria-pressed:border-accent-1 aria-pressed:bg-tag-bg' : ''}`;
+---
+{asFilter ? (
+  <a href={`?tech=${id}#projects`} data-tech={id} data-filter-chip data-variant={variant} class={cls}>
+    <TechIcon id={id} size={14} decorative />{techName(id)}
+  </a>
+) : (
+  <span data-variant={variant} class={cls}>
+    <TechIcon id={id} size={14} decorative />{techName(id)}
+  </span>
+)}

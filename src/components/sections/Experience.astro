@@ -1,0 +1,28 @@
+---
+import { jobs } from '../../data/experience';
+import { pick, t, type Lang } from '../../lib/i18n';
+import Tag from '../Tag.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const period = (j: (typeof jobs)[number]) =>
+  `${j.period.from} — ${j.period.to === 'present' ? t(lang, 'experience.present') : j.period.to}`;
+---
+<ol class="space-y-2">
+  {jobs.map((job) => (
+    <li data-job class="grid gap-1 rounded-xl border border-transparent p-4 transition-colors hover:border-line hover:bg-surface sm:grid-cols-[120px_1fr] sm:gap-4">
+      <p class="pt-0.5 text-xs font-medium tracking-wide text-muted uppercase">{period(job)}</p>
+      <div>
+        <h3 class="font-semibold text-heading">{pick(job.role, lang)} · <span class="text-heading/80">{job.company}</span></h3>
+        <ul class="mt-2 list-disc space-y-1 pl-4 text-sm marker:text-muted">
+          {job.bullets.map((b) => <li>{pick(b, lang)}</li>)}
+        </ul>
+        <ul class="mt-3 flex flex-wrap gap-1.5">
+          {job.tech.map((id) => <li><Tag id={id} /></li>)}
+        </ul>
+      </div>
+    </li>
+  ))}
+</ol>

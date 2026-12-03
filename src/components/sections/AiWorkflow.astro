@@ -1,0 +1,38 @@
+---
+import { aiExperiments, aiExperimentTech, aiIntro, aiTools, aiWorkshop } from '../../data/ai';
+import { pick, t, type Lang } from '../../lib/i18n';
+import TechChip from '../TechChip.astro';
+import TechIcon from '../TechIcon.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+<div class="space-y-6">
+  <p class="max-w-2xl leading-relaxed">{pick(aiIntro, lang)}</p>
+  <div class="grid gap-4 md:grid-cols-2">
+    <div class="rounded-2xl border border-line bg-surface p-5">
+      <h3 class="mb-4 text-sm font-semibold text-heading">{t(lang, 'ai.daily')}</h3>
+      <ul class="space-y-4">
+        {aiTools.map((tool) => (
+          <li class="flex gap-3">
+            <TechIcon id={tool.tech} size={20} decorative class="mt-0.5" />
+            <div>
+              <p class="font-medium text-heading">{tool.name}</p>
+              <p class="text-sm">{pick(tool.text, lang)}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-5 border-t border-line pt-4 text-sm">{pick(aiWorkshop, lang)}</p>
+    </div>
+    <div class="rounded-2xl border border-dashed border-muted/50 bg-surface/50 p-5">
+      <h3 class="mb-4 text-sm font-semibold text-heading">{t(lang, 'ai.experimenting')}</h3>
+      <p class="text-sm leading-relaxed">{pick(aiExperiments, lang)}</p>
+      <ul class="mt-4 flex flex-wrap gap-2">
+        {aiExperimentTech.map((id) => <li><TechChip id={id} variant="learning" /></li>)}
+      </ul>
+    </div>
+  </div>
+</div>

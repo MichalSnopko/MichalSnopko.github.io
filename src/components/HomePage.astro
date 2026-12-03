@@ -5,6 +5,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import MobileHeader from './MobileHeader.astro';
 import Section from './Section.astro';
 import Sidebar from './Sidebar.astro';
+import About from './sections/About.astro';
+import AiWorkflow from './sections/AiWorkflow.astro';
+import Experience from './sections/Experience.astro';
+import TechStack from './sections/TechStack.astro';
 import { SECTIONS, type SectionId } from './sections/index';
 
 interface Props {
@@ -12,13 +16,17 @@ interface Props {
 }
 const { lang } = Astro.props;
 const sections: SectionId[] = SECTIONS.filter((s) => s !== 'articles' || articles.length > 0);
+const CONTENT: Partial<Record<SectionId, any>> = { about: About, stack: TechStack, ai: AiWorkflow, experience: Experience };
 ---
 <BaseLayout lang={lang} title={t(lang, 'meta.title')} description={t(lang, 'meta.description')}>
   <MobileHeader slot="mobile-header" lang={lang} sections={sections} />
   <Sidebar slot="sidebar" lang={lang} sections={sections} />
   {sections.map((id) => (
     <Section id={id} lang={lang}>
-      <div class="min-h-[40vh]" />
+      {(() => {
+        const Content = CONTENT[id];
+        return Content ? <Content lang={lang} /> : <div class="min-h-[40vh]" />;
+      })()}
     </Section>
   ))}
 </BaseLayout>
