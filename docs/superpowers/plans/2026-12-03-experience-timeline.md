@@ -18,6 +18,7 @@
 - CoreTEQ logo: use the supplied 512×512 PNG unchanged.
 - Badge: 44px, white, rounded. Show initials when a company has no logo. Alt text = company name.
 - Current role (`to: 'present'`): filled, glowing dot, marked with `data-current`.
+- **Dots and logo badges are centred on the line** (Michal's correction after the mockup): line, dots and badges all derive their x position from one CSS custom property `--axis` (line centre); every element uses `box-sizing: border-box` and `left: calc(var(--axis) - <own width>/2)` relative to the same container. Mark them `data-axis-line`, `data-axis-dot`, `data-axis-badge`.
 - Years: `yearsLabel()`, so Slovak plurals work.
 - Commit messages: no `Co-Authored-By` trailer.
 
