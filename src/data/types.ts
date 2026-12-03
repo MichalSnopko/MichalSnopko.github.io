@@ -23,12 +23,16 @@ export type ProjectDomain =
   | 'devtools'
   | 'personal-finance';
 
+/** What the project mainly was for Michal: frontend-only work, both sides, or backend-only. */
+export type ProjectFocus = 'frontend' | 'fullstack' | 'backend';
+
 export type Project = {
   id: string;
   tier: ProjectTier;
   name: string;
   period: { from: number; to: number | 'present' };
   domain: ProjectDomain;
+  focus: ProjectFocus;
   summary: Localized;
   role?: Localized;
   bullets?: Localized[];

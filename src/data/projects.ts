@@ -7,6 +7,7 @@ export const projects: Project[] = [
     id: 'ms-uikit',
     tier: 'own',
     name: 'MS-uikit',
+    focus: 'frontend',
     period: { from: 2026, to: 'present' }, // TODO(michal): real start year
     domain: 'devtools',
     // TODO(michal): real description, GitHub URL and screenshot (src/assets/projects/ms-uikit.png → image: 'projects/ms-uikit.png')
@@ -21,6 +22,7 @@ export const projects: Project[] = [
     id: 'hometogether',
     tier: 'own',
     name: 'HomeTogether',
+    focus: 'fullstack',
     period: { from: 2026, to: 'present' }, // TODO(michal): real start year
     domain: 'personal-finance',
     // TODO(michal): real description, GitHub URL and screenshot (src/assets/projects/hometogether.png → image: 'projects/hometogether.png')
@@ -37,6 +39,7 @@ export const projects: Project[] = [
     id: 'dacoside-assessment',
     tier: 'selected',
     name: 'DacoSiDe Assessment',
+    focus: 'frontend',
     period: { from: 2025, to: 2026 },
     domain: 'education',
     summary: draft(
@@ -56,6 +59,7 @@ export const projects: Project[] = [
     id: 'eduq',
     tier: 'selected',
     name: 'EduQ',
+    focus: 'frontend',
     period: { from: 2021, to: 2026 },
     domain: 'education',
     summary: draft(
@@ -74,6 +78,7 @@ export const projects: Project[] = [
     id: 'docuart-signer',
     tier: 'selected',
     name: 'DocuArt Signer',
+    focus: 'frontend',
     period: { from: 2025, to: 2025 },
     domain: 'documents',
     summary: draft(
@@ -91,6 +96,7 @@ export const projects: Project[] = [
     id: 'central-integration-platform',
     tier: 'selected',
     name: 'Central Integration Platform',
+    focus: 'frontend',
     period: { from: 2023, to: 2023 },
     domain: 'egov',
     summary: draft(
@@ -108,6 +114,7 @@ export const projects: Project[] = [
     id: 'banking-platform',
     tier: 'selected',
     name: 'Banking Platform',
+    focus: 'fullstack',
     period: { from: 2026, to: 'present' },
     domain: 'fintech',
     summary: draft(
@@ -121,6 +128,7 @@ export const projects: Project[] = [
     id: 'pyjamas-academy',
     tier: 'selected',
     name: 'Pyjamas Academy',
+    focus: 'fullstack',
     period: { from: 2017, to: 2019 },
     domain: 'education',
     summary: draft(
@@ -141,6 +149,7 @@ export const projects: Project[] = [
     id: 'digital-coalition',
     tier: 'more',
     name: 'Digital Coalition',
+    focus: 'frontend',
     period: { from: 2024, to: 2026 },
     domain: 'education',
     summary: draft('Competency assessment, testing and surveys for companies; legacy frontend modernisation.', 'Hodnotenie kompetencií, testovanie a prieskumy pre firmy; modernizácia staršieho frontendu.'),
@@ -150,6 +159,7 @@ export const projects: Project[] = [
     id: 'cess',
     tier: 'more',
     name: 'Central Economic System of Social Security',
+    focus: 'frontend',
     period: { from: 2023, to: 2024 },
     domain: 'egov',
     summary: draft('E-government system tracking social security for customs officers; frontend team lead.', 'E-government systém sociálneho zabezpečenia colníkov; vedenie frontend tímu.'),
@@ -159,6 +169,7 @@ export const projects: Project[] = [
     id: 'attendance-system',
     tier: 'more',
     name: 'Internal Attendance and Tracking System',
+    focus: 'frontend',
     period: { from: 2020, to: 2020 },
     domain: 'internal',
     summary: draft('Internal Angular app for attendance and company processes.', 'Interná Angular aplikácia na dochádzku a firemné procesy.'),
@@ -168,6 +179,7 @@ export const projects: Project[] = [
     id: 'personal-data-management',
     tier: 'more',
     name: 'Personal Data Management',
+    focus: 'backend',
     period: { from: 2021, to: 2021 },
     domain: 'egov',
     summary: draft('GDPR-compliant personal data management: SOAP integrations, Spring Boot microservices and Apache Camel routes.', 'Správa osobných údajov podľa GDPR: SOAP integrácie, Spring Boot mikroslužby a Apache Camel routy.'),
@@ -177,6 +189,7 @@ export const projects: Project[] = [
     id: 'military-social-security',
     tier: 'more',
     name: 'Military Social Security System',
+    focus: 'fullstack',
     period: { from: 2021, to: 2021 },
     domain: 'egov',
     summary: draft('Social security platform for the Slovak military; Angular development and REST/OpenAPI design.', 'Platforma sociálneho zabezpečenia pre slovenskú armádu; vývoj v Angulari a návrh REST/OpenAPI.'),
@@ -186,6 +199,7 @@ export const projects: Project[] = [
     id: 'business-register-demo',
     tier: 'more',
     name: 'Business Register Demo',
+    focus: 'fullstack',
     period: { from: 2020, to: 2021 },
     domain: 'egov',
     summary: draft('Proof of concept of a new Slovak Business Register as a progressive web app.', 'Proof of concept nového slovenského Obchodného registra ako progresívna webová aplikácia.'),
@@ -195,6 +209,7 @@ export const projects: Project[] = [
     id: 'guaranteed-conversion-register',
     tier: 'more',
     name: 'Register of Records of Guaranteed Conversion',
+    focus: 'fullstack',
     period: { from: 2019, to: 2020 },
     domain: 'egov',
     summary: draft('Portal for uploading records and generating evidence numbers, with eID signing via D.Signer.', 'Portál na nahrávanie záznamov a generovanie evidenčných čísel s podpisom cez eID (D.Signer).'),
@@ -204,6 +219,7 @@ export const projects: Project[] = [
     id: 'healthcare-provider-portal',
     tier: 'more',
     name: 'Healthcare provider portal',
+    focus: 'fullstack',
     period: { from: 2019, to: 2019 },
     domain: 'healthcare',
     summary: draft('Dashboard and electronic mailbox for healthcare providers of a health insurance company (Liferay portlets).', 'Dashboard a elektronická schránka pre poskytovateľov zdravotnej starostlivosti zdravotnej poisťovne (Liferay portlety).'),
