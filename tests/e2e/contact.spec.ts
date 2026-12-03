@@ -34,3 +34,22 @@ test('cards sit beside the text on desktop and below it on phones', async ({ pag
     expect(card.x).toBeGreaterThan(head.x + 200);
   }
 });
+
+test('contact is a full-width band with its own background, down to the page end', async ({ page }) => {
+  await page.goto('/');
+  const band = await page.locator('#contact').evaluate((el) => {
+    const before = getComputedStyle(el, '::before');
+    const r = el.getBoundingClientRect();
+    return {
+      bandBg: before.backgroundColor,
+      bodyBg: getComputedStyle(document.body).backgroundColor,
+      bandWidth: parseFloat(before.width),
+      viewport: document.documentElement.clientWidth,
+      gapBelow: document.documentElement.scrollHeight - (r.bottom + scrollY),
+    };
+  });
+  expect(band.bandBg).not.toBe(band.bodyBg);
+  expect(band.bandWidth).toBeGreaterThanOrEqual(band.viewport - 1);
+  expect(Math.abs(band.gapBelow)).toBeLessThanOrEqual(1);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});

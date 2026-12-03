@@ -7,8 +7,14 @@ interface Props {
   lang: Lang;
 }
 const { id, lang } = Astro.props;
+// Contact closes the page: a full-bleed band (surface background + gradient hairline) that runs to the
+// bottom edge, cancelling main's bottom padding.
+const band =
+  id === 'contact'
+    ? 'relative -mb-12 pt-16 pb-10 lg:-mb-16 before:absolute before:inset-y-0 before:left-1/2 before:-z-10 before:w-screen before:-translate-x-1/2 before:bg-surface after:absolute after:top-0 after:left-1/2 after:h-px after:w-screen after:-translate-x-1/2 after:bg-gradient-to-r after:from-transparent after:via-accent-1/70 after:to-transparent'
+    : '';
 ---
-<section id={id} aria-labelledby={`${id}-title`} class="scroll-mt-20">
+<section id={id} aria-labelledby={`${id}-title`} class:list={['scroll-mt-20', band]}>
   <h2 id={`${id}-title`} class="mb-6 text-sm font-semibold tracking-wide text-heading uppercase">
     {t(lang, TITLE_KEY[id])}
   </h2>
