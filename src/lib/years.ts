@@ -24,3 +24,8 @@ export function yearsLabel(n: number, lang: Lang): string {
   const key = n === 1 ? 'stack.years.one' : n >= 2 && n <= 4 ? 'stack.years.few' : 'stack.years.many';
   return `${n} ${t(lang, key)}`;
 }
+
+/** Fills every `{years}` token in a template with an already localized label. */
+export function fillYears(template: string, label: string): string {
+  return template.replaceAll('{years}', label);
+}

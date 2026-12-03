@@ -32,3 +32,10 @@ test('sums only the active periods', () => {
 test('a single ongoing period equals yearsSince', () => {
   expect(yearsInPeriods([{ from: 2019, to: 'present' }], new Date('2026-12-03'))).toBe(7);
 });
+
+import { fillYears } from '../../src/lib/years';
+
+test('fillYears replaces the {years} token', () => {
+  expect(fillYears('— {years} across', '9 years')).toBe('— 9 years across');
+  expect(fillYears('no token', '9 years')).toBe('no token');
+});

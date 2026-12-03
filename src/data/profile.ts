@@ -1,5 +1,8 @@
 import type { Localized } from './types';
 
+export type AboutPillarId = 'lasting' | 'lead' | 'e2e' | 'ai';
+export type AboutPillar = { id: AboutPillarId; title: Localized; text: Localized };
+
 export const profile = {
   degree: 'Mgr.',
   firstName: 'Michal',
@@ -13,21 +16,53 @@ export const profile = {
     sk: 'Staviam rýchle a prístupné rozhrania — aj Java backendy, ktoré za nimi stoja.',
     skDraft: true,
   } satisfies Localized,
-  about: [
-    {
-      en: "I'm a senior developer with 9 years of experience, focused on the frontend. Most of my work is large-scale Angular applications for fintech, e-government and education — built in agile teams, in close collaboration with UX designers and backend developers.",
-      sk: 'Som senior developer s 9 rokmi praxe a so zameraním na frontend. Väčšinou robím na rozsiahlych Angular aplikáciách pre fintech, e-government a vzdelávanie — v agilných tímoch a v úzkej spolupráci s UX dizajnérmi a backend vývojármi.',
-      skDraft: true,
+  about: {
+    headline: {
+      before: { en: 'Frontend developer who builds ', sk: 'Frontend developer, ktorý stavia ', skDraft: true },
+      highlight: { en: 'large systems that stay maintainable', sk: 'veľké systémy, ktoré sa dajú dlhodobo udržiavať', skDraft: true },
+      after: {
+        en: ' — {years} across e-government, education and lately fintech.',
+        sk: ' — {years} v e-governmente, vzdelávaní a naposledy vo fintechu.',
+        skDraft: true,
+      },
     },
-    {
-      en: 'I started as a Java developer, so I am at home on both sides: Spring Boot services, REST/OpenAPI design and the integrations between frontend and backend. Lately I have been learning DevOps to ship my own side projects end-to-end.',
-      sk: 'Začínal som ako Java developer, takže sa vyznám na oboch stranách: Spring Boot služby, návrh REST/OpenAPI a integrácie medzi frontendom a backendom. Posledné obdobie sa učím DevOps, aby som vlastné projekty dokázal dotiahnuť od kódu až po nasadenie.',
-      skDraft: true,
-    },
-  ] satisfies Localized[],
-  teamLead: {
-    en: 'Team lead of small frontend teams — mentoring, code reviews and task coordination.',
-    sk: 'Viedol som malé frontendové tímy — mentoring, code review a koordinácia úloh.',
-    skDraft: true,
-  } satisfies Localized,
+    pillars: [
+      {
+        id: 'lasting',
+        title: { en: 'Built to last', sk: 'Stavané na roky', skDraft: true },
+        text: {
+          en: 'Large Angular systems with clear architecture, reusable component libraries and upgrades that keep them healthy for years.',
+          sk: 'Veľké Angular systémy s jasnou architektúrou, znovupoužiteľnými knižnicami komponentov a upgradmi, vďaka ktorým vydržia roky.',
+          skDraft: true,
+        },
+      },
+      {
+        id: 'lead',
+        title: { en: 'Mentor & team lead', sk: 'Mentor a team lead', skDraft: true },
+        text: {
+          en: 'Led frontend teams: mentoring developers, code reviews and coordinating with UX and backend so the team ships together.',
+          sk: 'Viedol som frontendové tímy: mentoring vývojárov, code review a koordinácia s UX a backendom, aby tím dodával spolu.',
+          skDraft: true,
+        },
+      },
+      {
+        id: 'e2e',
+        title: { en: 'End to end', sk: 'Od začiatku do konca', skDraft: true },
+        text: {
+          en: 'Java and Spring Boot backends, REST/OpenAPI contracts, DevOps for my own projects — I know how the whole app works, not just the UI.',
+          sk: 'Java a Spring Boot backendy, REST/OpenAPI kontrakty, DevOps pre vlastné projekty — viem, ako funguje celá aplikácia, nielen UI.',
+          skDraft: true,
+        },
+      },
+      {
+        id: 'ai',
+        title: { en: 'AI as a teammate', sk: 'AI ako kolega', skDraft: true },
+        text: {
+          en: 'I work with AI agents like with a colleague: Claude Code and Junie pair with me daily, I set direction and review.',
+          sk: 'S AI agentmi pracujem ako s kolegom: Claude Code a Junie so mnou denne pracujú v pároch, ja určujem smer a robím review.',
+          skDraft: true,
+        },
+      },
+    ] satisfies AboutPillar[],
+  },
 };

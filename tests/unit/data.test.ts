@@ -172,3 +172,18 @@ describe('content', () => {
     expect(count).toBeGreaterThan(50);
   });
 });
+
+describe('About pillars', () => {
+  test('has four pillars in the agreed order', () => {
+    expect(profile.about.pillars.map((p) => p.id)).toEqual(['lasting', 'lead', 'e2e', 'ai']);
+  });
+  test('headline carries a {years} token in both languages and lists fintech last', () => {
+    const after = profile.about.headline.after;
+    expect(after.en).toContain('{years}');
+    expect(after.sk).toContain('{years}');
+    expect(after.en.indexOf('fintech')).toBeGreaterThan(after.en.indexOf('education'));
+  });
+  test('does not mention Spring AI or Ollama', () => {
+    expect(JSON.stringify(profile.about)).not.toMatch(/Spring AI|Ollama/);
+  });
+});
