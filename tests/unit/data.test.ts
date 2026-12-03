@@ -41,6 +41,10 @@ describe('tech registry', () => {
     expect(isTechId('')).toBe(false);
     expect(isTechId('toString')).toBe(false);
   });
+  test('Angular uses the classic red shield logo', () => {
+    for (const id of ['angular', 'angularjs', 'signals'] as const) expect(techLogoFile(id), id).toBe('tech/angular.svg');
+    expect(() => assetImage('tech/angular.svg')).not.toThrow();
+  });
   test('Junie uses its official logo file', () => {
     expect(techLogoFile('junie')).toBe('tech/junie.svg');
     expect(() => assetImage(techLogoFile('junie')!)).not.toThrow();

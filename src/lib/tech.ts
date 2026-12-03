@@ -8,15 +8,15 @@ type TechDef = { name: string; icon: string | null; logo?: string };
  * `icon` is a simple-icons slug (bundled at build time) or null → monogram fallback.
  */
 export const TECH = {
-  angular: { name: 'Angular', icon: 'angular' },
-  angularjs: { name: 'AngularJS', icon: 'angular' },
+  angular: { name: 'Angular', icon: 'angular', logo: 'tech/angular.svg' },
+  angularjs: { name: 'AngularJS', icon: 'angular', logo: 'tech/angular.svg' },
   typescript: { name: 'TypeScript', icon: 'typescript' },
   javascript: { name: 'JavaScript', icon: 'javascript' },
   html: { name: 'HTML', icon: 'html5' },
   css: { name: 'CSS', icon: 'css' },
   rxjs: { name: 'RxJS', icon: 'reactivex' },
   ngrx: { name: 'NgRx', icon: 'ngrx' },
-  signals: { name: 'Angular Signals', icon: 'angular' },
+  signals: { name: 'Angular Signals', icon: 'angular', logo: 'tech/angular.svg' },
   nx: { name: 'Nx', icon: 'nx' },
   pnpm: { name: 'pnpm', icon: 'pnpm' },
   react: { name: 'React', icon: 'react' },
