@@ -1,0 +1,103 @@
+<style>
+  .tl{font-family:"Inter",system-ui,sans-serif;background:#0f1115;color:#9aa0aa;font-size:13px;line-height:1.55;padding:28px 32px}
+  .tl .h{color:#f4f4f5}
+  .tl .m{color:#868b9a;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+  .tag{display:inline-block;font-size:11px;padding:1px 9px;border-radius:999px;background:rgba(99,102,241,.14);color:#a5b4fc;margin:6px 4px 0 0}
+  .logo{width:44px;height:44px;border-radius:12px;background:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;flex:none;box-shadow:0 0 0 4px #0f1115}
+  .lift{transition:transform .2s,border-color .2s}
+  .lift:hover{transform:translateY(-2px);border-color:#6366f1!important}
+  /* A */
+  .a-wrap{position:relative;padding-left:64px}
+  .a-wrap::before{content:"";position:absolute;left:21px;top:8px;bottom:8px;width:2px;background:linear-gradient(#6366f1,#ec4899 60%,#23262e)}
+  .a-co{position:relative;margin-bottom:28px}
+  .a-co .logo{position:absolute;left:-64px;top:0}
+  .a-role{position:relative;margin-top:14px;padding:12px 14px;border:1px solid #23262e;border-radius:12px;background:#171a21}
+  .a-role::before{content:"";position:absolute;left:-48px;top:18px;width:10px;height:10px;border-radius:50%;background:#0f1115;border:2px solid #6366f1}
+  .a-role.cur::before{background:#6366f1;box-shadow:0 0 0 4px rgba(99,102,241,.25)}
+  /* B */
+  .b-co{display:grid;grid-template-columns:44px 1fr;gap:16px;margin-bottom:22px;padding:16px;border:1px solid #23262e;border-radius:16px;background:#171a21}
+  .b-steps{position:relative;margin-top:10px;padding-left:18px}
+  .b-steps::before{content:"";position:absolute;left:4px;top:6px;bottom:6px;width:2px;background:#23262e}
+  .b-step{position:relative;padding:6px 0}
+  .b-step::before{content:"";position:absolute;left:-18px;top:12px;width:10px;height:10px;border-radius:50%;background:#171a21;border:2px solid #a5b4fc}
+  .b-step.cur::before{background:#a5b4fc}
+  .bar{height:6px;border-radius:3px;background:#23262e;position:relative;margin:10px 0 2px}
+  .bar span{position:absolute;top:0;bottom:0;border-radius:3px;background:linear-gradient(90deg,#6366f1,#ec4899)}
+</style>
+
+<h2>Skúsenosti ako timeline: ktorá verzia?</h2>
+<p class="subtitle">V oboch sú tri pozície v CoreTEQ zoskupené pod jedno logo ako kariérny postup. Biele štvorce zatiaľ zastupujú logá firiem. Prejdi myšou po položkách.</p>
+
+<div class="mockup" data-choice="a-axis" onclick="toggleSelect(this)" style="cursor:pointer">
+  <div class="mockup-header">A · Súvislá zvislá os s logami na nej</div>
+  <div class="mockup-body" style="padding:0">
+    <div class="tl">
+      <div class="a-wrap">
+        <div class="a-co">
+          <div class="logo" style="color:#c8102e">PSS</div>
+          <div class="h" style="font-weight:600;font-size:15px">Prvá stavebná sporiteľňa</div>
+          <div class="m">2026 — present · fintech</div>
+          <div class="a-role cur lift">
+            <div class="h" style="font-weight:600">Fullstack Developer / Analyst</div>
+            <div>Migration of enterprise Angular apps; Spring Boot + Angular fintech development.</div>
+            <span class="tag">Angular</span><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Kafka</span>
+          </div>
+        </div>
+        <div class="a-co">
+          <div class="logo" style="color:#1f6feb">CT</div>
+          <div class="h" style="font-weight:600;font-size:15px">CoreTEQ Technology s.r.o.</div>
+          <div class="m">2017 — 2026 · 9 years</div>
+          <div class="a-role lift">
+            <div class="m">2021 — 2026</div>
+            <div class="h" style="font-weight:600">Frontend Developer · Team Lead</div>
+            <div>Large-scale Angular apps, custom UI components, mentoring and code reviews.</div>
+            <span class="tag">Angular</span><span class="tag">NgRx</span><span class="tag">Storybook</span>
+          </div>
+          <div class="a-role lift">
+            <div class="m">2019 — 2021</div>
+            <div class="h" style="font-weight:600">Fullstack Developer</div>
+            <div>Angular frontends, Spring Boot services, REST/OpenAPI design.</div>
+          </div>
+          <div class="a-role lift">
+            <div class="m">2017 — 2019</div>
+            <div class="h" style="font-weight:600">Java Developer</div>
+            <div>Java & Spring Boot backends with REST integrations.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="subtitle" style="margin:6px 0 26px">Klasická časová os so súvislou farebnou čiarou zhora nadol. Logo firmy sedí priamo na čiare a každá pozícia má na nej vlastný bod. Aktuálna pozícia má plný bod. Pôsobí najviac ako „cesta“.</p>
+
+<div class="mockup" data-choice="b-cards" onclick="toggleSelect(this)" style="cursor:pointer">
+  <div class="mockup-header">B · Karta pre každú firmu, vnútri mini-timeline pozícií</div>
+  <div class="mockup-body" style="padding:0">
+    <div class="tl">
+      <div class="b-co lift">
+        <div class="logo" style="color:#c8102e">PSS</div>
+        <div>
+          <div style="display:flex;justify-content:space-between;gap:12px"><span class="h" style="font-weight:600;font-size:15px">Prvá stavebná sporiteľňa</span><span class="m">2026 — present</span></div>
+          <div class="bar"><span style="left:89%;right:0"></span></div>
+          <div class="b-steps">
+            <div class="b-step cur"><div class="h" style="font-weight:600">Fullstack Developer / Analyst</div><div>Migration of enterprise Angular apps; Spring Boot + Angular fintech development.</div>
+            <span class="tag">Angular</span><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Kafka</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="b-co lift">
+        <div class="logo" style="color:#1f6feb">CT</div>
+        <div>
+          <div style="display:flex;justify-content:space-between;gap:12px"><span class="h" style="font-weight:600;font-size:15px">CoreTEQ Technology s.r.o.</span><span class="m">2017 — 2026</span></div>
+          <div class="bar"><span style="left:0;right:11%"></span></div>
+          <div class="b-steps">
+            <div class="b-step"><span class="m">2021 — 2026</span> <span class="h" style="font-weight:600">Frontend Developer · Team Lead</span><div>Large-scale Angular apps, custom UI components, mentoring and code reviews.</div></div>
+            <div class="b-step"><span class="m">2019 — 2021</span> <span class="h" style="font-weight:600">Fullstack Developer</span></div>
+            <div class="b-step"><span class="m">2017 — 2019</span> <span class="h" style="font-weight:600">Java Developer</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="subtitle" style="margin:6px 0 0">Každá firma má vlastnú kartu s logom a pod názvom malý pruh, ktorý ukazuje, akú časť tvojej kariéry (2017 → dnes) v nej si strávil. Pozície sú vnútri ako menšia os. Pôsobí kompaktnejšie a viac ako „CV“.</p>
