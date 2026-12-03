@@ -9,7 +9,7 @@ Status: approved by Michal on 2026-12-03 ("tak potom oboje"). He wants both the 
   - Backend: Personal Data Management.
 - **Badge:** a small pill on every project card and every "More" row, marked `data-focus-badge`.
   - Frontend uses the indigo tag style.
-  - Fullstack uses an indigo→pink gradient border and text.
+  - Fullstack uses an indigo→pink gradient border with heading-colour text. Gradient text was dropped for contrast (review ruling).
   - Backend is neutral.
   - The label is localized.
 - **Switch:** a segmented control `All · Frontend · Fullstack` above the tech chips, in `role="group"`.
