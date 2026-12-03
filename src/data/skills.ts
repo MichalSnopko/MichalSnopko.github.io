@@ -14,7 +14,7 @@ export const skills: SkillGroups = {
     { id: 'backend', title: { en: 'Backend', sk: 'Backend' }, tech: ['spring-security', 'hibernate', 'quarkus', 'openapi', 'graphql', 'keycloak', 'thymeleaf', 'freemarker'] },
     { id: 'data', title: { en: 'Data & messaging', sk: 'Dáta a messaging' }, tech: ['postgresql', 'mongodb', 'mariadb', 'kafka', 'rabbitmq'] },
     { id: 'testing', title: { en: 'Testing & docs', sk: 'Testovanie a dokumentácia' }, tech: ['junit', 'mockito', 'cypress', 'storybook'] },
-    { id: 'tools', title: { en: 'Tools & infrastructure', sk: 'Nástroje a infraštruktúra' }, tech: ['nx', 'docker', 'git', 'jenkins', 'sonarqube'] },
+    { id: 'tools', title: { en: 'Tools & infrastructure', sk: 'Nástroje a infraštruktúra' }, tech: ['nx', 'npm', 'maven', 'docker', 'git', 'jenkins', 'sonarqube'] },
     { id: 'other', title: { en: 'Other frameworks', sk: 'Ďalšie frameworky' }, tech: ['angularjs', 'react', 'redux', 'astro'] },
   ],
   learning: ['github-actions', 'ci-cd', 'kubernetes', 'self-hosting'],

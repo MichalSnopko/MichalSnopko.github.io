@@ -196,3 +196,8 @@ describe('testing skills', () => {
     expect(testing.tech).toEqual(['junit', 'mockito', 'cypress', 'storybook']);
   });
 });
+
+test('tools group lists Maven and npm', () => {
+  const tools = skills.also.find((g) => g.id === 'tools')!;
+  expect(tools.tech).toEqual(['nx', 'npm', 'maven', 'docker', 'git', 'jenkins', 'sonarqube']);
+});

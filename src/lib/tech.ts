@@ -20,6 +20,7 @@ export const TECH = {
   signals: { name: 'Angular Signals', icon: 'angular', logo: 'tech/angular.svg' },
   nx: { name: 'Nx', icon: 'nx' },
   pnpm: { name: 'pnpm', icon: 'pnpm' },
+  npm: { name: 'npm', icon: 'npm' },
   react: { name: 'React', icon: 'react' },
   redux: { name: 'Redux', icon: 'redux' },
   tailwind: { name: 'Tailwind CSS', icon: 'tailwindcss' },
