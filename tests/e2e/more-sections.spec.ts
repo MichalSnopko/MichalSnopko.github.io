@@ -24,9 +24,8 @@ test('beyond code: family text and five hobbies, only running has a photo', asyn
 
 test('education lists university and languages', async ({ page }) => {
   await page.goto('/');
-  const edu = page.locator('#education');
-  await expect(edu).toContainText('Applied Informatics');
-  await expect(edu).toContainText('B2');
+  await expect(page.locator('#experience')).toContainText('Applied Informatics');
+  await expect(page.locator('#about')).toContainText('B2');
 });
 
 test('contact has a mailto link', async ({ page }) => {

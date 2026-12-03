@@ -13,7 +13,6 @@ import Articles from './sections/Articles.astro';
 import BeyondCode from './sections/BeyondCode.astro';
 import Conferences from './sections/Conferences.astro';
 import Contact from './sections/Contact.astro';
-import Education from './sections/Education.astro';
 import TechStack from './sections/TechStack.astro';
 import { SECTIONS, type SectionId } from './sections/index';
 
@@ -23,7 +22,7 @@ interface Props {
 const { lang } = Astro.props;
 const sections: SectionId[] = SECTIONS.filter((s) => s !== 'articles' || articles.length > 0);
 const CONTENT: Record<SectionId, (props: { lang: Lang }) => unknown> = { about: About, stack: TechStack, ai: AiWorkflow, experience: Experience, projects: Projects,
-  conferences: Conferences, articles: Articles, beyond: BeyondCode, education: Education, contact: Contact,
+  conferences: Conferences, articles: Articles, beyond: BeyondCode, contact: Contact,
 };
 ---
 <BaseLayout lang={lang} title={t(lang, 'meta.title')} description={t(lang, 'meta.description')}>

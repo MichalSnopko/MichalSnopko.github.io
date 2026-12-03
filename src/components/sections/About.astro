@@ -1,6 +1,7 @@
 ---
 import { profile } from '../../data/profile';
-import { pick, type Lang } from '../../lib/i18n';
+import { languages } from '../../data/education';
+import { pick, t, type Lang } from '../../lib/i18n';
 
 interface Props {
   lang: Lang;
@@ -13,4 +14,18 @@ const { lang } = Astro.props;
     <span aria-hidden="true" class="mt-0.5 text-tag-fg">★</span>
     <span>{pick(profile.teamLead, lang)}</span>
   </p>
+  <div>
+    <h3 class="mb-3 text-xs font-medium text-muted">{t(lang, 'education.languages')}</h3>
+    <ul class="grid gap-3 sm:grid-cols-2">
+      {languages.map((l) => (
+        <li data-lang-card class="lift flex items-center gap-3 rounded-2xl border border-line bg-surface p-4">
+          <span aria-hidden="true" class="grid size-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-accent-1 to-accent-2 text-xs font-extrabold text-white">{l.code}</span>
+          <span>
+            <span class="block font-semibold text-heading"><span class="sr-only">{l.code} </span>{pick(l.name, lang)}</span>
+            <span class="block text-sm">{pick(l.level, lang)}</span>
+          </span>
+        </li>
+      ))}
+    </ul>
+  </div>
 </div>

@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { COMPANIES } from '../../data/companies';
+import { education } from '../../data/education';
 import { jobs } from '../../data/experience';
 import type { Job } from '../../data/types';
 import { assetImage } from '../../lib/images';
@@ -18,6 +19,10 @@ const end = (to: number | 'present') => (to === 'present' ? t(lang, 'experience.
 const span = (from: number, to: number | 'present') =>
   yearsLabel(yearsSince(from, to === 'present' ? new Date() : new Date(`${to}-07-01`)), lang);
 const isCurrent = (j: Job) => j.period.to === 'present';
+const EDU_ICON = {
+  university: 'M2 9l10-5 10 5-10 5L2 9Zm4 2v5c0 1.5 3 3 6 3s6-1.5 6-3v-5M22 9v6',
+  school: 'M4 21V10l8-6 8 6v11M9 21v-6h6v6M4 21h16',
+} as const;
 ---
 <!--
   All axis elements (line, badges, dots) are positioned from the same container edge using --axis,
@@ -80,5 +85,22 @@ const isCurrent = (j: Job) => j.period.to === 'present';
         </li>
       );
     })}
+    {education.map((e) => (
+      <li data-edu class="relative flex min-h-11 items-start pl-14 sm:pl-16">
+        <span data-axis-badge aria-hidden="true" class="absolute top-0 left-[calc(var(--axis)-22px)] grid size-11 place-items-center rounded-xl bg-white ring-4 ring-bg">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#0f1115" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d={EDU_ICON[e.kind]} /></svg>
+        </span>
+        <div>
+          <h3 class="font-semibold text-heading">
+            {pick(e.field, lang)}
+            {e.degree && <span data-degree-badge class="ml-2 inline-block rounded-full bg-tag-bg px-2.5 py-0.5 align-middle text-xs font-semibold text-tag-fg">{e.degree}</span>}
+          </h3>
+          <p class="text-sm">{pick(e.school, lang)}</p>
+          <p class="text-xs font-medium tracking-wide text-muted uppercase">
+            {e.period.from} — {e.period.to} · {yearsLabel(e.period.to - e.period.from, lang)}
+          </p>
+        </div>
+      </li>
+    ))}
   </ol>
 </div>
