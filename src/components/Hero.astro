@@ -38,10 +38,10 @@ const fullName = `${profile.firstName} ${profile.surname}`;
           </div>
         )}
       </div>
-      <ul class="mt-6 flex flex-wrap justify-center gap-2.5" aria-label={t(lang, 'stack.core')}>
+      <ul class="mt-7 flex flex-wrap justify-center gap-3" aria-label={t(lang, 'stack.core')}>
         {skills.core.map((s) => (
-          <li class="grid size-11 place-items-center rounded-xl border border-line bg-surface">
-            <TechIcon id={s.tech} size={22} />
+          <li class="grid size-14 place-items-center rounded-2xl border border-line bg-surface lg:size-16">
+            <TechIcon id={s.tech} size={30} />
           </li>
         ))}
       </ul>

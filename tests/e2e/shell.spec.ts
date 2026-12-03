@@ -112,3 +112,11 @@ test('skip link is the first focusable element', async ({ page }) => {
   await page.keyboard.press('Tab');
   await expect(page.locator(':focus')).toHaveAttribute('href', '#main');
 });
+
+test('hero core-tech tiles are large', async ({ page }) => {
+  await page.goto('/');
+  const tile = (await page.locator('[data-hero] ul[aria-label] li').first().boundingBox())!;
+  expect(tile.width).toBeGreaterThanOrEqual(56);
+  const icon = (await page.locator('[data-hero] ul[aria-label] li').first().locator('svg, img').first().boundingBox())!;
+  expect(icon.width).toBeGreaterThanOrEqual(28);
+});
