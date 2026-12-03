@@ -3,6 +3,7 @@ import { periodLabel } from '../../lib/years';
 import type { Project } from '../../data/types';
 import { pick, type Lang } from '../../lib/i18n';
 import Tag from '../Tag.astro';
+import FocusBadge from './FocusBadge.astro';
 
 interface Props {
   projects: Project[];
@@ -12,9 +13,9 @@ const { projects, lang } = Astro.props;
 ---
 <ul class="divide-y divide-line rounded-2xl border border-line">
   {projects.map((p) => (
-    <li data-project={p.id} data-tech={p.tech.join(' ')} class="grid gap-1 px-4 py-3 sm:grid-cols-[1fr_auto] sm:gap-4">
+    <li data-project={p.id} data-focus={p.focus} data-tech={p.tech.join(' ')} class="grid gap-1 px-4 py-3 sm:grid-cols-[1fr_auto] sm:gap-4">
       <div>
-        <h4 class="font-medium text-heading">{p.name}</h4>
+        <h4 class="flex flex-wrap items-center gap-2 font-medium text-heading">{p.name}<FocusBadge focus={p.focus} lang={lang} /></h4>
         <p class="text-sm">{pick(p.summary, lang)}</p>
         <ul class="mt-2 flex flex-wrap gap-1.5">
           {p.tech.map((id) => <li><Tag id={id} asFilter /></li>)}

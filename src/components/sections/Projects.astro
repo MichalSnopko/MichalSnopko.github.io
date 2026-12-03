@@ -4,6 +4,7 @@ import type { ProjectTier } from '../../data/types';
 import { t, type Lang } from '../../lib/i18n';
 import MoreProjects from '../projects/MoreProjects.astro';
 import ProjectCard from '../projects/ProjectCard.astro';
+import FocusFilter from '../projects/FocusFilter.astro';
 import TechFilter from '../projects/TechFilter.astro';
 
 interface Props {
@@ -16,7 +17,10 @@ const selected = tier('selected');
 const more = tier('more');
 ---
 <div class="space-y-10" data-projects-root>
-  <TechFilter lang={lang} />
+  <div class="space-y-4">
+    <FocusFilter lang={lang} />
+    <TechFilter lang={lang} />
+  </div>
   <p data-empty hidden class="rounded-xl border border-dashed border-line p-6 text-center text-sm">{t(lang, 'projects.noResults')}</p>
 
   {own.length > 0 && (
@@ -55,20 +59,29 @@ const more = tier('more');
     const allBtn = root.querySelector<HTMLElement>('[data-filter-all]');
     const barChips = Array.from(root.querySelectorAll<HTMLElement>('[data-filter-bar] [data-tech]'));
     const extra = root.querySelector<HTMLButtonElement>('[data-filter-extra]');
+    const focusBtns = Array.from(root.querySelectorAll<HTMLElement>('[data-focus-filter]'));
+    const FOCI = ['frontend', 'fullstack'];
+    let state: { tech: string | null; focus: string | null } = { tech: null, focus: null };
     const nameOf = (tech: string) =>
       root.querySelector<HTMLElement>(`[data-tech="${CSS.escape(tech)}"]:not([data-project])`)?.textContent?.trim() || tech;
     const known = new Set(items.flatMap((el) => (el.dataset.tech ?? '').split(' ')));
     const techOf = (el: HTMLElement) => (el.dataset.tech ?? '').split(' ');
 
-    for (const b of [allBtn, ...barChips]) b?.setAttribute('role', 'button');
+    for (const b of [allBtn, ...barChips, ...focusBtns]) b?.setAttribute('role', 'button');
 
     const parse = (search: string) => {
-      const v = new URLSearchParams(search).get('tech')?.trim() ?? '';
-      return v && known.has(v) ? v : null;
+      const q = new URLSearchParams(search);
+      const tech = q.get('tech')?.trim() ?? '';
+      const focus = q.get('focus')?.trim() ?? '';
+      return { tech: tech && known.has(tech) ? tech : null, focus: FOCI.includes(focus) ? focus : null };
     };
 
-    const apply = (tech: string | null) => {
-      for (const el of items) el.hidden = !!tech && !techOf(el).includes(tech);
+    const apply = ({ tech, focus }: typeof state) => {
+      state = { tech, focus };
+      for (const el of items) {
+        el.hidden = (!!tech && !techOf(el).includes(tech)) || (!!focus && el.dataset.focus !== focus);
+      }
+      for (const b of focusBtns) b.setAttribute('aria-pressed', String((b.dataset.focusFilter === 'all' ? null : b.dataset.focusFilter) === focus));
       for (const tier of tiers) tier.hidden = !tier.querySelector('[data-project]:not([hidden])');
       if (empty) empty.hidden = items.some((el) => !el.hidden);
       allBtn?.setAttribute('aria-pressed', String(!tech));
@@ -82,10 +95,12 @@ const more = tier('more');
       }
     };
 
-    const setUrl = (tech: string | null) => {
+    const setUrl = ({ tech, focus }: typeof state) => {
       const url = new URL(location.href);
       if (tech) url.searchParams.set('tech', tech);
       else url.searchParams.delete('tech');
+      if (focus) url.searchParams.set('focus', focus);
+      else url.searchParams.delete('focus');
       url.hash = 'projects';
       history.replaceState(null, '', url);
     };
@@ -101,15 +116,21 @@ const more = tier('more');
     root.addEventListener('click', (e) => {
       // Let the browser handle "open in new tab/window".
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;
-      const target = (e.target as HTMLElement).closest<HTMLElement>('[data-tech], [data-filter-all], [data-filter-extra]');
+      const target = (e.target as HTMLElement).closest<HTMLElement>('[data-tech], [data-filter-all], [data-filter-extra], [data-focus-filter]');
       if (!target || !root.contains(target)) return;
       if (target.matches('[data-project]')) return;
       e.preventDefault();
-      const clear = target.hasAttribute('data-filter-all') || target.hasAttribute('data-filter-extra');
-      const tech = clear ? null : (target.dataset.tech ?? null);
-      apply(tech);
-      setUrl(tech);
-      if (!target.closest('[data-filter-bar]')) {
+      let next: typeof state;
+      if (target.dataset.focusFilter) {
+        const f = target.dataset.focusFilter;
+        next = { ...state, focus: f === 'all' ? null : f };
+      } else {
+        const clear = target.hasAttribute('data-filter-all') || target.hasAttribute('data-filter-extra');
+        next = { ...state, tech: clear ? null : (target.dataset.tech ?? null) };
+      }
+      apply(next);
+      setUrl(next);
+      if (!target.closest('[data-filter-bar], [data-focus-bar]')) {
         document.getElementById('projects')?.scrollIntoView({ block: 'start' });
       }
     });

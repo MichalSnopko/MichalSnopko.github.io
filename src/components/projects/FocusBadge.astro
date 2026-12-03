@@ -1,0 +1,18 @@
+---
+import type { ProjectFocus } from '../../data/types';
+import { t, type Lang } from '../../lib/i18n';
+
+interface Props {
+  focus: ProjectFocus;
+  lang: Lang;
+}
+const { focus, lang } = Astro.props;
+const STYLE: Record<ProjectFocus, string> = {
+  frontend: 'border-accent-1/40 bg-tag-bg text-tag-fg',
+  fullstack: 'border-accent-2/50 bg-accent-2/10 text-heading',
+  backend: 'border-line bg-surface-2 text-body',
+};
+---
+<span data-focus-badge={focus} class={`inline-flex shrink-0 items-center rounded-full border px-2 py-0.5 text-[11px] font-semibold ${STYLE[focus]}`}>
+  {t(lang, `focus.${focus}`)}
+</span>

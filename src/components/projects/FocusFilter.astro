@@ -1,0 +1,27 @@
+---
+import { t, type Lang } from '../../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const OPTIONS = [
+  { id: 'all', href: './#projects', label: t(lang, 'projects.filterAll') },
+  { id: 'frontend', href: '?focus=frontend#projects', label: t(lang, 'focus.frontend') },
+  { id: 'fullstack', href: '?focus=fullstack#projects', label: t(lang, 'focus.fullstack') },
+] as const;
+---
+<div
+  data-focus-bar
+  role="group"
+  aria-label={t(lang, 'projects.focusLabel')}
+  class="inline-flex rounded-full border border-line bg-surface p-1"
+>
+  {OPTIONS.map((o) => (
+    <a
+      href={o.href}
+      data-focus-filter={o.id}
+      class="rounded-full px-4 py-1.5 text-sm font-medium text-body transition-colors hover:text-heading aria-pressed:bg-gradient-to-r aria-pressed:from-accent-1 aria-pressed:to-accent-2 aria-pressed:text-white"
+    >{o.label}</a>
+  ))}
+</div>
