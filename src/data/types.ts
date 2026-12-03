@@ -49,6 +49,12 @@ export type Hobby = {
 };
 export type Education = { period: string; school: Localized; field: Localized };
 /** Years are computed from the periods of active use (gaps don't count). */
-export type CoreSkill = { tech: TechId; periods: { from: number; to: number | 'present' }[] };
-export type SkillGroups = { core: CoreSkill[]; also: TechId[]; learning: TechId[] };
+export type CoreSkill = {
+  tech: TechId;
+  periods: { from: number; to: number | 'present' }[];
+  /** Ecosystem shown inside the core tile (e.g. RxJS under Angular). */
+  related?: TechId[];
+};
+export type SkillGroup = { id: string; title: Localized; tech: TechId[] };
+export type SkillGroups = { core: CoreSkill[]; also: SkillGroup[]; learning: TechId[] };
 export type AiTool = { name: string; tech: TechId; text: Localized };

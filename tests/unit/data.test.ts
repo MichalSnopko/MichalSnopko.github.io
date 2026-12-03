@@ -26,7 +26,8 @@ describe('tech registry', () => {
   test('every referenced tech id exists', () => {
     const all = [
       ...skills.core.map((s) => s.tech),
-      ...skills.also,
+      ...skills.also.flatMap((g) => g.tech),
+      ...skills.core.flatMap((c) => c.related ?? []),
       ...skills.learning,
       ...jobs.flatMap((j) => j.tech),
       ...projects.flatMap((p) => p.tech),
@@ -92,6 +93,22 @@ describe('content', () => {
       const s = skills.core.find((c) => c.tech === id)!;
       expect(yearsInPeriods(s.periods, now), id).toBe(5);
     }
+  });
+  test('Angular ecosystem lives under the Angular tile, not in "also"', () => {
+    const angular = skills.core.find((c) => c.tech === 'angular')!;
+    expect(angular.related).toEqual(['rxjs', 'ngrx', 'signals']);
+    const also = skills.also.flatMap((g) => g.tech);
+    for (const id of ['rxjs', 'ngrx', 'signals'] as const) expect(also).not.toContain(id);
+  });
+  test('"also working with" is grouped, every group non-empty, no duplicates', () => {
+    expect(skills.also.map((g) => g.id)).toEqual(['ui', 'testing', 'backend', 'data', 'tools', 'other']);
+    const all = skills.also.flatMap((g) => g.tech);
+    expect(new Set(all).size).toBe(all.length);
+    for (const g of skills.also) {
+      expect(g.tech.length, g.id).toBeGreaterThan(0);
+      expect(g.title.sk, g.id).toBeTruthy();
+    }
+    expect(skills.also.find((g) => g.id === 'tools')!.tech).toContain('nx');
   });
   test('core stack is Angular, TypeScript, Java, Spring Boot', () => {
     expect(skills.core.map((s) => s.tech)).toEqual(['angular', 'typescript', 'java', 'spring-boot']);
