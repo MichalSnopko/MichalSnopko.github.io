@@ -61,13 +61,14 @@ test('SK project periods are localized', async ({ page }) => {
   await expect(page.locator('[data-project="eduq"]')).toContainText('2021 – 2026');
 });
 
-test('Angular tile lists its ecosystem; "also" is grouped', async ({ page }) => {
+test('Angular ecosystem is a separate group; tile has no extra tags', async ({ page }) => {
   await page.goto('/');
   const angular = page.locator('#stack [data-core-tile]').filter({ hasText: 'Angular' }).first();
-  for (const s of ['RxJS', 'NgRx', 'Angular Signals']) await expect(angular).toContainText(s);
+  await expect(angular).not.toContainText('RxJS');
   const groups = page.locator('#stack [data-skill-group]');
-  await expect(groups).toHaveCount(6);
-  await expect(groups.first().locator('h4')).toBeVisible();
+  await expect(groups).toHaveCount(7);
+  await expect(page.locator('#stack [data-skill-group="angular"]')).toContainText('NgRx');
+  await expect(page.locator('#stack [data-skill-group="other"]')).toContainText('Astro');
 });
 
 test('SK skill group titles are Slovak', async ({ page }) => {

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import { SITE } from '../../src/config';
 import { aiExperiments, aiExperimentTech, aiTools, aiWorkshop } from '../../src/data/ai';
@@ -98,21 +99,25 @@ describe('content', () => {
       expect(yearsInPeriods(s.periods, now), id).toBe(5);
     }
   });
-  test('Angular ecosystem lives under the Angular tile, not in "also"', () => {
-    const angular = skills.core.find((c) => c.tech === 'angular')!;
-    expect(angular.related).toEqual(['rxjs', 'ngrx', 'signals']);
-    const also = skills.also.flatMap((g) => g.tech);
-    for (const id of ['rxjs', 'ngrx', 'signals'] as const) expect(also).not.toContain(id);
+  test('Angular ecosystem is its own "also" group, not inside the core tile', () => {
+    expect(skills.core.every((c) => !c.related)).toBe(true);
+    expect(skills.also[0]).toMatchObject({ id: 'angular', tech: ['rxjs', 'ngrx', 'signals'] });
   });
   test('"also working with" is grouped, every group non-empty, no duplicates', () => {
-    expect(skills.also.map((g) => g.id)).toEqual(['ui', 'testing', 'backend', 'data', 'tools', 'other']);
+    expect(skills.also.map((g) => g.id)).toEqual(['angular', 'ui', 'testing', 'backend', 'data', 'tools', 'other']);
     const all = skills.also.flatMap((g) => g.tech);
     expect(new Set(all).size).toBe(all.length);
     for (const g of skills.also) {
       expect(g.tech.length, g.id).toBeGreaterThan(0);
       expect(g.title.sk, g.id).toBeTruthy();
     }
-    expect(skills.also.find((g) => g.id === 'tools')!.tech).toContain('nx');
+    for (const id of ['astro', 'javascript', 'jquery', 'freemarker', 'thymeleaf', 'rabbitmq', 'nx'] as const) {
+      expect(all, id).toContain(id);
+    }
+  });
+  test('classic Angular logo is cropped to the shield (no empty margin)', () => {
+    const svg = readFileSync('src/assets/tech/angular.svg', 'utf8');
+    expect(svg).toMatch(/viewBox="31 29 188 202"/);
   });
   test('core stack is Angular, TypeScript, Java, Spring Boot', () => {
     expect(skills.core.map((s) => s.tech)).toEqual(['angular', 'typescript', 'java', 'spring-boot']);
