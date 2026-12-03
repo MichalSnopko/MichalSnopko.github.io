@@ -37,7 +37,7 @@ const { lang, sections } = Astro.props;
     <div id="mobile-menu" class="space-y-5 border-t border-line px-4 pt-4 pb-6">
       <SectionNav id="mobile-nav" ids={sections} lang={lang} variant="mobile" />
       <div class="flex items-center justify-between gap-4">
-        <SocialLinks />
+        <SocialLinks variant="icons" />
         <LangSwitch lang={lang} />
       </div>
     </div>

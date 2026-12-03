@@ -16,7 +16,8 @@ const Heading = headingLevel;
   <div class="grid size-14 place-items-center rounded-full bg-gradient-to-br from-accent-1 to-accent-2 text-xl font-bold text-white" aria-hidden="true">
     {profile.firstName[0]}
   </div>
-  <Heading class="mt-4 text-3xl font-bold tracking-tight text-heading">{profile.firstName}</Heading>
+  <p data-degree class="mt-4 text-xs font-medium text-heading/80">{profile.degree}</p>
+  <Heading class="text-3xl leading-tight font-bold tracking-tight text-heading">{`${profile.firstName} ${profile.surname}`}</Heading>
   <p class="mt-1 text-base text-heading/85">{pick(profile.title, lang)}</p>
   <p class="text-sm text-muted">{pick(profile.role, lang)}</p>
   <p class="mt-3 max-w-xs text-sm leading-relaxed">{pick(profile.tagline, lang)}</p>

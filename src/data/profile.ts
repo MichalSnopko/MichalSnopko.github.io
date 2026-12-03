@@ -1,6 +1,7 @@
 import type { Localized } from './types';
 
 export const profile = {
+  degree: 'Mgr.',
   firstName: 'Michal',
   surname: 'Surname', // TODO(michal): real surname
   title: { en: 'Senior Developer', sk: 'Senior Developer' } satisfies Localized,

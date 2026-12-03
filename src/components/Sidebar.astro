@@ -22,8 +22,8 @@ const { lang, sections } = Astro.props;
   </div>
   <div class="mt-8 space-y-5">
     <CvButton lang={lang} />
-    <div class="flex items-center justify-between gap-4 pr-2">
-      <SocialLinks />
+    <div data-social-row class="flex items-center justify-between gap-4 pr-2">
+      <SocialLinks variant="icons" />
       <LangSwitch lang={lang} />
     </div>
   </div>
