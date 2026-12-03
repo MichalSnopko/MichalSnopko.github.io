@@ -4,7 +4,9 @@ export default defineConfig({
   testDir: 'tests/e2e',
   fullyParallel: true,
   reporter: 'list',
-  use: { baseURL: 'http://localhost:4321' },
+  // Reduced motion by default, so the scroll reveal never moves elements under geometry checks;
+  // motion tests (reveal.spec, a11y hover) opt back in with emulateMedia / test.use.
+  use: { baseURL: 'http://localhost:4321', contextOptions: { reducedMotion: 'reduce' } },
   webServer: {
     command: 'npm run build && npm run preview -- --port 4321 --ignore-lock',
     url: 'http://localhost:4321',

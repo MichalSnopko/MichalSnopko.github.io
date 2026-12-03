@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
 
+test.use({ contextOptions: { reducedMotion: 'no-preference' } });
+
 const opacity = (page: import('@playwright/test').Page, sel: string) =>
   page.locator(sel).first().evaluate((el) => Number(getComputedStyle(el).opacity));
 

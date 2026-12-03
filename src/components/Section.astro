@@ -1,6 +1,6 @@
 ---
 import { t, type Lang } from '../lib/i18n';
-import { TITLE_KEY, type SectionId } from './sections/index';
+import { HIDDEN_TITLE, TITLE_KEY, type SectionId } from './sections/index';
 
 interface Props {
   id: SectionId;
@@ -15,7 +15,10 @@ const band =
     : '';
 ---
 <section id={id} aria-labelledby={`${id}-title`} class:list={['scroll-mt-20', band]}>
-  <h2 id={`${id}-title`} class="mb-6 text-sm font-semibold tracking-wide text-heading uppercase">
+  <h2
+    id={`${id}-title`}
+    class={HIDDEN_TITLE.has(id) ? 'sr-only' : 'mb-6 text-sm font-semibold tracking-wide text-heading uppercase'}
+  >
     {t(lang, TITLE_KEY[id])}
   </h2>
   <slot />

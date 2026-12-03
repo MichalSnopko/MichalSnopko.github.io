@@ -15,3 +15,6 @@ export const TITLE_KEY: Record<SectionId, UiKey> = {
   projects: 'section.projects', conferences: 'section.conferences', articles: 'section.articles',
   beyond: 'section.beyond', contact: 'section.contact',
 };
+
+/** Sections whose content introduces itself; their heading is kept for screen readers only. */
+export const HIDDEN_TITLE: ReadonlySet<SectionId> = new Set<SectionId>(['about', 'ai', 'contact']);
