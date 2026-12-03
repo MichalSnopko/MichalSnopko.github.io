@@ -117,3 +117,26 @@ html:not(.js) [data-menu-toggle] {
 html:not([data-theme='light']) img[data-logo='java'] {
   filter: brightness(1.45);
 }
+
+/* Scroll reveal (src/scripts/reveal.ts). `html.reveal` is set before paint only when JS runs and the user
+   has not asked for reduced motion, so content is never hidden otherwise. Targets: each section's blocks
+   without cards, the non-card children of blocks with cards, and every card (.lift). The hero is excluded.
+   The animation uses `translate`, so it does not fight the .lift hover `transform`. */
+html.reveal main > section:not([data-hero]) > :not(:has(.lift)):not([data-revealed]),
+html.reveal main > section:not([data-hero]) > :has(.lift) > :not(:has(.lift)):not(.lift):not([data-revealed]),
+html.reveal main > section:not([data-hero]) .lift:not([data-revealed]) {
+  opacity: 0;
+}
+html.reveal [data-revealed] {
+  animation: reveal-in 550ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) both;
+}
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}

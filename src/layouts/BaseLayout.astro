@@ -14,7 +14,7 @@ const { lang, title, description } = Astro.props;
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
-    <script is:inline>document.documentElement.classList.add('js');try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+    <script is:inline>document.documentElement.classList.add('js');try{if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('reveal')}catch(e){}try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0f1115" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -31,5 +31,8 @@ const { lang, title, description } = Astro.props;
     <main id="main" tabindex="-1" class="mx-auto max-w-[1100px] space-y-24 px-4 py-12 outline-none sm:px-8 lg:py-16">
       <slot />
     </main>
-  </body>
+    <script>
+    import '../scripts/reveal';
+  </script>
+</body>
 </html>

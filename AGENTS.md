@@ -59,8 +59,10 @@ When an agent starts the dev server, use background mode: `npx astro dev --backg
   finished. Never push local `backup/*` branches.
 - **Commit identity:** use the GitHub noreply e-mail set in this repo's git config, never a personal address.
 - **Look:** dark theme only, with a clean sans-serif font (Inter). Do not use a terminal or monospace aesthetic,
-  progress bars or flashy effects. Motion is limited to a subtle hover lift (≤3px) and the nav line growing,
-  and it must be disabled under `prefers-reduced-motion`.
+  progress bars or flashy effects. Motion is limited to a subtle hover lift (≤3px), the nav line growing,
+  and a one-time scroll reveal (fade + 16px slide, staggered cards; `src/scripts/reveal.ts`, which
+  excludes the hero). All of it must be disabled under `prefers-reduced-motion`, and content must
+  stay visible without JS.
 - Design tokens are defined in `src/styles/global.css` (`@theme`). Use them, not ad-hoc hex values.
 
 ## Content & i18n conventions
