@@ -31,14 +31,15 @@ test('experience: four entries, newest first', async ({ page }) => {
   await page.goto('/');
   const jobs = page.locator('#experience [data-job]');
   await expect(jobs).toHaveCount(4);
-  await expect(jobs.first()).toContainText('Prvá stavebná sporiteľňa');
-  await expect(jobs.first()).toContainText(/present/i);
+  const first = page.locator('#experience [data-company]').first();
+  await expect(first).toContainText('Prvá stavebná sporiteľňa');
+  await expect(first).toContainText(/present/i);
 });
 
 test('SK: core tile uses Slovak years', async ({ page }) => {
   await page.goto('/sk/');
   await expect(page.locator('#stack [data-core-tile]').first()).toContainText(/rok|roky|rokov/);
-  await expect(page.locator('#experience [data-job]').first()).toContainText(/súčasnosť/);
+  await expect(page.locator('#experience [data-company]').first()).toContainText(/súčasnosť/);
 });
 
 test('SK page never prints undefined', async ({ page }) => {
