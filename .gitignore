@@ -12,3 +12,9 @@ dist/
 
 # Editor lock files
 .~lock.*#
+.env.production
+npm-debug.log*
+.DS_Store
+.idea/
+test-results/
+playwright-report/

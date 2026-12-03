@@ -30,6 +30,10 @@ npm run check        # astro check (types)
 
 A change is done only when `npm test && npm run check && npm run test:e2e` all pass.
 
+When an agent starts the dev server, use background mode: `npx astro dev --background`
+(manage it with `npx astro dev stop|status|logs`). Astro docs: https://docs.astro.build
+(see the routing, i18n and styling guides).
+
 ## Where things live
 
 - `src/config.ts`: site URL, CV PDF paths, social links, contact placeholders

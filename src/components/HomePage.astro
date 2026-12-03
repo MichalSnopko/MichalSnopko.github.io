@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+interface Props {
+  lang: 'en' | 'sk';
+}
+const { lang } = Astro.props;
+---
+<BaseLayout lang={lang} title="Michal — Senior Developer" description="Frontend-focused senior developer.">
+  <p>Michal</p>
+</BaseLayout>
