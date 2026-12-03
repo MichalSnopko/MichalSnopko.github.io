@@ -42,7 +42,7 @@ export type Project = {
   image?: string;
 };
 
-export type Conference = { name: string; year: number; place?: string; takeaway: Localized };
+export type Conference = { name: string; year: number; kind: 'conference' | 'workshop'; place: string; takeaway: Localized };
 export type Article = { title: string; url: string; date: string; minutes: number };
 export type Hobby = {
   id: 'running' | 'hiking' | 'sport' | 'cooking' | 'learning';
