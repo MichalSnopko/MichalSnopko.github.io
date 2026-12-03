@@ -1,0 +1,16 @@
+---
+import { SITE } from '../config';
+
+const links = [
+  { name: 'GitHub', href: SITE.links.github },
+  { name: 'LinkedIn', href: SITE.links.linkedin },
+  { name: 'Medium', href: SITE.links.medium },
+].filter((l) => l.href);
+---
+<ul class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
+  {links.map((l) => (
+    <li>
+      <a href={l.href} rel="me noopener" target="_blank" class="text-body transition-colors hover:text-heading">{l.name}</a>
+    </li>
+  ))}
+</ul>

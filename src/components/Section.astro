@@ -1,0 +1,16 @@
+---
+import { t, type Lang } from '../lib/i18n';
+import { TITLE_KEY, type SectionId } from './sections/index';
+
+interface Props {
+  id: SectionId;
+  lang: Lang;
+}
+const { id, lang } = Astro.props;
+---
+<section id={id} aria-labelledby={`${id}-title`} class="scroll-mt-24 lg:scroll-mt-16">
+  <h2 id={`${id}-title`} class="mb-6 text-sm font-semibold tracking-wide text-heading uppercase">
+    {t(lang, TITLE_KEY[id])}
+  </h2>
+  <slot />
+</section>

@@ -6,9 +6,9 @@ export default defineConfig({
   reporter: 'list',
   use: { baseURL: 'http://localhost:4321' },
   webServer: {
-    command: 'npm run build && npm run preview -- --port 4321',
+    command: 'npm run build && npm run preview -- --port 4321 --ignore-lock',
     url: 'http://localhost:4321',
-    reuseExistingServer: true,
+    reuseExistingServer: false,
     timeout: 180_000,
   },
   projects: [

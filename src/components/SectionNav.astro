@@ -1,0 +1,54 @@
+---
+import { t, type Lang } from '../lib/i18n';
+import { NAV_KEY, type SectionId } from './sections/index';
+
+interface Props {
+  ids: readonly SectionId[];
+  lang: Lang;
+  id?: string;
+  variant?: 'sidebar' | 'mobile';
+}
+const { ids, lang, id, variant = 'sidebar' } = Astro.props;
+---
+<nav id={id} aria-label={t(lang, 'nav.label')} data-section-nav>
+  <ul class={variant === 'sidebar' ? 'space-y-1' : 'grid grid-cols-2 gap-x-4 gap-y-1'}>
+    {ids.map((s) => (
+      <li>
+        <a
+          href={`#${s}`}
+          class="nav-link group flex items-center gap-3 py-1.5 text-xs font-medium tracking-widest text-muted uppercase transition-colors hover:text-heading aria-[current=true]:text-heading"
+        >
+          <span class="nav-line h-px w-4 bg-muted transition-all duration-200 group-hover:w-9 group-hover:bg-heading group-aria-[current=true]:w-9 group-aria-[current=true]:bg-heading" aria-hidden="true" />
+          {t(lang, NAV_KEY[s])}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<script>
+  function initActiveSection() {
+    const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-section-nav] a[href^="#"]'));
+    const ids = Array.from(new Set(links.map((a) => a.hash.slice(1))));
+    const sections = ids.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => !!el);
+    if (!sections.length) return;
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const line = window.innerHeight * 0.35;
+      let current = sections[0].id;
+      for (const s of sections) if (s.getBoundingClientRect().top <= line) current = s.id;
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      if (atBottom) current = sections[sections.length - 1].id;
+      for (const a of links) {
+        if (a.hash === `#${current}`) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      }
+    };
+    window.addEventListener('scroll', () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+  }
+  initActiveSection();
+</script>
