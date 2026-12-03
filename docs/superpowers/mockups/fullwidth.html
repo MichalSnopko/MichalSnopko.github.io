@@ -1,0 +1,77 @@
+<style>
+.pg{font-family:Inter,system-ui,sans-serif;background:#0f1115;color:#9aa0aa;font-size:13px;line-height:1.5;position:relative;overflow:hidden}
+.pg .h{color:#f4f4f5} .pg a{cursor:pointer}
+.top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px 32px;background:rgba(15,17,21,.85);backdrop-filter:blur(8px);border-bottom:1px solid #23262e}
+.tn{padding:6px 11px;border-radius:999px;font-size:12px;color:#868b9a;transition:all .2s} .tn:hover{color:#f4f4f5;background:#171a21} .tn.on{color:#f4f4f5;background:#1f232c}
+.hero{position:relative;text-align:center;padding:90px 32px 70px}
+.glow{position:absolute;left:50%;top:40px;width:520px;height:520px;transform:translateX(-50%);background:radial-gradient(circle,rgba(99,102,241,.22),rgba(236,72,153,.08) 45%,transparent 70%);pointer-events:none}
+.ring{position:relative;display:inline-block;padding:4px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#ec4899);box-shadow:0 20px 60px -20px rgba(99,102,241,.6)}
+.av{width:150px;height:150px;border-radius:50%;border:4px solid #0f1115;background:linear-gradient(135deg,#2a2d45,#1f232c);display:grid;place-items:center;color:#f4f4f5;font-size:52px;font-weight:700}
+.sq{width:42px;height:42px;border-radius:12px;border:1px solid #23262e;background:#171a21;display:grid;place-items:center;color:#f4f4f5}
+.ai{font-size:12px;color:#a5b4fc;background:rgba(99,102,241,.14);padding:4px 12px;border-radius:999px}
+.so{color:#868b9a;transition:all .2s} .so:hover{color:#f4f4f5;transform:translateY(-2px)}
+.cv{background:#f4f4f5;color:#0f1115;font-weight:600;font-size:12px;padding:8px 16px;border-radius:999px}
+.scroll{margin-top:36px;color:#868b9a;font-size:18px;animation:b 2s infinite} @keyframes b{50%{transform:translateY(6px)}}
+.sec{max-width:1100px;margin:0 auto;padding:30px 32px} .st{color:#f4f4f5;font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+.tile{background:#171a21;border:1px solid #23262e;border-radius:16px;padding:14px;min-height:70px}
+</style>
+<h2>Celá šírka: úvod v strede obrazovky</h2>
+<p class="subtitle">Sidebar zmizne. Navigácia je v tenkej hornej lište, ktorá ostáva prilepená pri scrollovaní, a obsah využíva celú šírku (projekty v 3 stĺpcoch a podobne). Dve verzie úvodu:</p>
+<div class="mockup" data-choice="a" onclick="toggleSelect(this)" style="cursor:pointer"><div class="mockup-header">A · Všetko vycentrované pod sebou</div><div class="mockup-body" style="padding:0"><div class="pg">
+ <header class="top"><b class="h">Michal Priezvisko</b><nav style="display:flex;gap:4px"><a class="tn on">About</a><a class="tn">Stack</a><a class="tn">AI</a><a class="tn">Experience</a><a class="tn">Projects</a><a class="tn">Conferences</a><a class="tn">Beyond code</a><a class="tn">Contact</a></nav><span style="display:inline-flex;border:1px solid #23262e;border-radius:999px;padding:2px;font-size:11px"><b style="background:#1f232c;color:#f4f4f5;padding:1px 9px;border-radius:999px">EN</b><span style="padding:1px 9px">SK</span></span></header>
+ <section class="hero">
+  <div class="glow"></div>
+  <div class="ring"><div class="av">M</div></div>
+  <div style="font-size:13px;color:#d4d4d8;margin-top:22px;letter-spacing:.04em">Mgr.</div>
+  <div class="h" style="font-size:52px;font-weight:800;letter-spacing:-1.5px;line-height:1.05">Michal Priezvisko</div>
+  <div style="font-size:20px;color:#d4d4d8;margin-top:8px">Senior Developer <span style="color:#868b9a">· Frontend-focused · Angular &amp; Java</span></div>
+  <div style="max-width:520px;margin:14px auto 0;font-size:15px">I build fast, accessible interfaces — and the Java backends behind them.</div>
+  <div style="display:flex;gap:10px;justify-content:center;margin-top:22px"><span class="sq"><svg viewBox="31 29 188 202" width="22" height="22"><polygon fill="#DD0031" points="125,30 31.9,63.2 46.1,186.3 125,230 203.9,186.3 218.1,63.2"/><polygon fill="#C3002F" points="125,30 125,230 203.9,186.3 218.1,63.2"/><path fill="#fff" d="M125 52.1 66.8 182.6h21.7l11.7-29.2h49.4l11.7 29.2h21.7L125 52.1Zm17 83.3h-34l17-40.9 17 40.9Z"/></svg></span><span class="sq" style="background:#3178c6;color:#fff;font-weight:800;font-size:12px">TS</span><span class="sq">☕</span><span class="sq" style="color:#6db33f;font-size:18px">⏻</span></div>
+  <div style="margin-top:14px"><span class="ai">✦ AI-assisted development</span></div>
+  <div style="display:flex;gap:22px;justify-content:center;align-items:center;margin-top:26px"><a class="so"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a><a class="so"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></a><a class="so"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg></a><span class="cv">Download CV ↓</span></div>
+  <div class="scroll">↓</div>
+</section>
+ <section class="sec"><div class="st">Tech stack</div>
+ <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px">
+  <div class="tile"><b class="h">Angular</b><div>7 years</div></div><div class="tile"><b class="h">TypeScript</b><div>7 years</div></div><div class="tile"><b class="h">Java</b><div>5 years</div></div><div class="tile"><b class="h">Spring Boot</b><div>5 years</div></div>
+ </div>
+ <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px">
+  <div class="tile" style="height:90px"><b class="h" style="font-size:11px;letter-spacing:.1em">UI &amp; STYLING</b></div><div class="tile" style="height:90px"><b class="h" style="font-size:11px;letter-spacing:.1em">BACKEND</b></div><div class="tile" style="height:90px"><b class="h" style="font-size:11px;letter-spacing:.1em">DATA &amp; MESSAGING</b></div>
+ </div></section>
+<section class="sec"><div class="st">Projects</div>
+ <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px">
+  <div class="tile" style="height:180px"></div><div class="tile" style="height:180px"></div><div class="tile" style="height:180px"></div>
+ </div></section>
+</div></div></div>
+<p class="subtitle" style="margin:6px 0 26px">Veľká okrúhla profilovka s farebným prstencom a jemnou žiarou za ňou. Pod ňou je meno veľkým písmom, titul, technológie a odkazy s tlačidlom CV. Šípka láka scrollovať ďalej.</p>
+<div class="mockup" data-choice="b" onclick="toggleSelect(this)" style="cursor:pointer"><div class="mockup-header">B · Text vľavo, veľká profilovka vpravo</div><div class="mockup-body" style="padding:0"><div class="pg">
+ <header class="top"><b class="h">Michal Priezvisko</b><nav style="display:flex;gap:4px"><a class="tn on">About</a><a class="tn">Stack</a><a class="tn">AI</a><a class="tn">Experience</a><a class="tn">Projects</a><a class="tn">Conferences</a><a class="tn">Beyond code</a><a class="tn">Contact</a></nav><span style="display:inline-flex;border:1px solid #23262e;border-radius:999px;padding:2px;font-size:11px"><b style="background:#1f232c;color:#f4f4f5;padding:1px 9px;border-radius:999px">EN</b><span style="padding:1px 9px">SK</span></span></header>
+ <section class="hero" style="text-align:left;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;padding:70px 60px">
+  <div class="glow" style="left:60%"></div>
+  <div>
+    <div style="font-size:13px;color:#d4d4d8;letter-spacing:.04em">Mgr.</div>
+    <div class="h" style="font-size:52px;font-weight:800;letter-spacing:-1.5px;line-height:1.05">Michal<br>Priezvisko</div>
+    <div style="font-size:20px;color:#d4d4d8;margin-top:10px">Senior Developer</div>
+    <div style="color:#868b9a">Frontend-focused · Angular &amp; Java</div>
+    <div style="max-width:440px;margin-top:14px;font-size:15px">I build fast, accessible interfaces — and the Java backends behind them.</div>
+    <div style="display:flex;gap:22px;align-items:center;margin-top:24px"><a class="so"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a><a class="so"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></a><a class="so"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg></a><span class="cv">Download CV ↓</span></div>
+  </div>
+  <div style="display:grid;place-items:center;position:relative">
+    <div class="ring" style="padding:4px"><div class="av" style="width:220px;height:220px;font-size:64px">M</div></div>
+    <div style="display:flex;gap:10px;margin-top:22px"><span class="sq"><svg viewBox="31 29 188 202" width="22" height="22"><polygon fill="#DD0031" points="125,30 31.9,63.2 46.1,186.3 125,230 203.9,186.3 218.1,63.2"/><polygon fill="#C3002F" points="125,30 125,230 203.9,186.3 218.1,63.2"/><path fill="#fff" d="M125 52.1 66.8 182.6h21.7l11.7-29.2h49.4l11.7 29.2h21.7L125 52.1Zm17 83.3h-34l17-40.9 17 40.9Z"/></svg></span><span class="sq" style="background:#3178c6;color:#fff;font-weight:800;font-size:12px">TS</span><span class="sq">☕</span><span class="sq" style="color:#6db33f;font-size:18px">⏻</span></div>
+    <div style="margin-top:12px"><span class="ai">✦ AI-assisted development</span></div>
+  </div>
+</section>
+ <section class="sec"><div class="st">Tech stack</div>
+ <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px">
+  <div class="tile"><b class="h">Angular</b><div>7 years</div></div><div class="tile"><b class="h">TypeScript</b><div>7 years</div></div><div class="tile"><b class="h">Java</b><div>5 years</div></div><div class="tile"><b class="h">Spring Boot</b><div>5 years</div></div>
+ </div>
+ <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px">
+  <div class="tile" style="height:90px"><b class="h" style="font-size:11px;letter-spacing:.1em">UI &amp; STYLING</b></div><div class="tile" style="height:90px"><b class="h" style="font-size:11px;letter-spacing:.1em">BACKEND</b></div><div class="tile" style="height:90px"><b class="h" style="font-size:11px;letter-spacing:.1em">DATA &amp; MESSAGING</b></div>
+ </div></section>
+<section class="sec"><div class="st">Projects</div>
+ <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px">
+  <div class="tile" style="height:180px"></div><div class="tile" style="height:180px"></div><div class="tile" style="height:180px"></div>
+ </div></section>
+</div></div></div>
+<p class="subtitle" style="margin:6px 0 0">Klasický „hero“: meno a text naľavo, veľká fotka (asi 220 px) s technológiami napravo. Profilovka je tu najvýraznejšia.</p>
