@@ -14,9 +14,8 @@ const other = otherLang(lang);
     hreflang={other}
     lang={other}
     data-lang-switch
-    aria-label={t(lang, 'lang.switch')}
     class="rounded-full px-2.5 py-0.5 text-muted transition-colors hover:text-heading"
-  >{t(lang, 'lang.switchShort')}</a>
+  >{t(lang, 'lang.switchShort')}<span class="sr-only"> – {t(lang, 'lang.switch')}</span></a>
 </span>
 
 <script>
