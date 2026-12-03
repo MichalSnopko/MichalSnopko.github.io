@@ -1,6 +1,6 @@
 ---
-import { family, hobbies } from '../../data/hobbies';
 import { Image } from 'astro:assets';
+import { beyondHeadline, beyondMosaic, family, hobbies } from '../../data/hobbies';
 import type { Hobby } from '../../data/types';
 import { assetImage } from '../../lib/images';
 import { pick, type Lang } from '../../lib/i18n';
@@ -16,30 +16,46 @@ const ICONS: Record<Hobby['id'], string> = {
   cooking: 'M6 14h12v3a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4v-3Zm-2 0h16M9 10c0-2 2-2 2-4m3 4c0-2 2-2 2-4',
   learning: 'M4 5h7a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4V5Zm16 0h-7a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h7V5Z',
 };
+// Placeholder backgrounds until Michal adds photos (token-based, one per tile).
+const TILE_BG = [
+  'bg-gradient-to-br from-accent-1/45 to-accent-2/35',
+  'bg-gradient-to-br from-accent-2/30 via-surface-2 to-accent-1/20',
+  'bg-gradient-to-br from-accent-1/25 via-surface-2 to-accent-2/30',
+];
+const tiles = beyondMosaic.map((id) => hobbies.find((h) => h.id === id)!);
 ---
-<div class="space-y-6">
-  <p class="max-w-2xl leading-relaxed">{pick(family, lang)}</p>
-  <ul data-hobby-grid class="grid grid-cols-2 gap-4 md:grid-cols-3 md:grid-rows-2">
-    {hobbies.map((h) => (
+<div class="grid items-center gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-12">
+  <div data-beyond-story>
+    <p data-beyond-headline class="text-2xl leading-snug font-extrabold text-heading">{pick(beyondHeadline, lang)}</p>
+    <p class="mt-3 leading-relaxed">{pick(family, lang)}</p>
+    <ul class="mt-5 flex flex-wrap gap-2">
+      {hobbies.map((h) => (
+        <li data-hobby-chip={h.id} class="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5 text-sm text-heading">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="text-tag-fg">
+            <path d={ICONS[h.id]} />
+          </svg>
+          {pick(h.title, lang)}
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <ul data-hobby-grid class="grid grid-cols-[1.3fr_1fr] grid-rows-[9rem_9rem] gap-3 sm:grid-rows-[11rem_11rem]">
+    {tiles.map((h, i) => (
       <li
         data-hobby={h.id}
-        class:list={[
-          'lift flex flex-col overflow-hidden rounded-2xl border border-line bg-surface',
-          h.photo && 'col-span-2 md:col-span-1 md:row-span-2',
-        ]}
+        title={pick(h.text, lang)}
+        class:list={['relative overflow-hidden rounded-2xl border border-line', i === 0 && 'row-span-2', !h.photo && TILE_BG[i]]}
       >
-        {h.photo && (
-          <Image src={assetImage(h.photo)} alt={pick(h.title, lang)} width={600} height={400} class="h-44 w-full flex-1 object-cover md:h-auto md:min-h-48" />
+        {h.photo ? (
+          <Image src={assetImage(h.photo)} alt={pick(h.title, lang)} width={600} height={600} class="absolute inset-0 size-full object-cover" />
+        ) : (
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="absolute inset-0 m-auto size-14 text-heading/40">
+            <path d={ICONS[h.id]} />
+          </svg>
         )}
-        <div class="p-5">
-          {!h.photo && (
-            <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="mb-3 text-tag-fg">
-              <path d={ICONS[h.id]} />
-            </svg>
-          )}
-          <h3 class="font-semibold text-heading">{pick(h.title, lang)}</h3>
-          <p class="mt-1.5 text-sm leading-relaxed">{pick(h.text, lang)}</p>
-        </div>
+        {h.photo && <span data-scrim aria-hidden="true" class="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/65 to-transparent"></span>}
+        <span data-caption class:list={['absolute bottom-3 left-4 font-semibold', h.photo ? 'text-white' : 'text-heading']}>{pick(h.title, lang)}</span>
       </li>
     ))}
   </ul>

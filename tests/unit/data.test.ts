@@ -7,7 +7,7 @@ import { articles } from '../../src/data/articles';
 import { conferences } from '../../src/data/conferences';
 import { education, languages } from '../../src/data/education';
 import { jobs } from '../../src/data/experience';
-import { family, hobbies } from '../../src/data/hobbies';
+import { beyondHeadline, beyondMosaic, family, hobbies } from '../../src/data/hobbies';
 import { profile } from '../../src/data/profile';
 import { projects } from '../../src/data/projects';
 import { skills } from '../../src/data/skills';
@@ -147,6 +147,8 @@ describe('content', () => {
   test('five hobbies, only running has a photo', () => {
     expect(hobbies.map((h) => h.id)).toEqual(['running', 'hiking', 'sport', 'cooking', 'learning']);
     expect(hobbies.filter((h) => h.photo).map((h) => h.id)).toEqual(['running']);
+    expect(beyondMosaic).toEqual(['running', 'hiking', 'cooking']);
+    expect(beyondHeadline.en).toMatch(/^Family first/);
   });
   test('AI section mentions the tools', () => {
     expect(aiTools.map((a) => a.name)).toEqual(['Claude Code', 'Junie', 'Codex', 'Cursor']);

@@ -6,6 +6,16 @@ export const family: Localized = {
   skDraft: true,
 };
 
+/** Personal headline that opens the Beyond code section. */
+export const beyondHeadline: Localized = {
+  en: 'Family first. Then trails, kitchen and a lot of curiosity.',
+  sk: 'Na prvom mieste rodina. Potom chodníky, kuchyňa a veľa zvedavosti.',
+  skDraft: true,
+};
+
+/** Hobbies shown as photo tiles (first one is the tall tile). Tiles without a photo show a gradient + icon. */
+export const beyondMosaic: Hobby['id'][] = ['running', 'hiking', 'cooking'];
+
 export const hobbies: Hobby[] = [
   {
     id: 'running',
@@ -15,6 +25,7 @@ export const hobbies: Hobby[] = [
   },
   {
     id: 'hiking',
+    // TODO(michal): add a hiking photo (src/assets/hobbies/hiking.jpg → photo: 'hobbies/hiking.jpg')
     title: { en: 'Hiking', sk: 'Turistika' },
     text: { en: 'Mountains, trails and long days outside.', sk: 'Hory, chodníky a dlhé dni vonku.', skDraft: true },
   },
@@ -25,6 +36,7 @@ export const hobbies: Hobby[] = [
   },
   {
     id: 'cooking',
+    // TODO(michal): add a cooking/baking photo (src/assets/hobbies/cooking.jpg → photo: 'hobbies/cooking.jpg')
     title: { en: 'Cooking & baking', sk: 'Varenie a pečenie' },
     text: { en: 'Trying new recipes — the kitchen is my other playground.', sk: 'Skúšam nové recepty — kuchyňa je moje druhé ihrisko.', skDraft: true },
   },

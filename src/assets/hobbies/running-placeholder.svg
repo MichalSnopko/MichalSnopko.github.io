@@ -11,5 +11,4 @@
     <circle cx="38" cy="8" r="8" fill="#f4f4f5" fill-opacity=".7" stroke="none"/>
     <path d="M30 24 18 52l20 12-6 34M18 52 0 46M30 24l18 16 16-6M38 64l22 10 6 22"/>
   </g>
-  <text x="200" y="210" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#f4f4f5" fill-opacity=".55">Photo coming soon</text>
 </svg>
