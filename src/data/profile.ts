@@ -17,12 +17,13 @@ export const profile = {
     skDraft: true,
   } satisfies Localized,
   about: {
+    /** Rendered as `before highlight after`; the component adds the spaces (pick() trims). */
     headline: {
-      before: { en: 'Frontend developer who builds ', sk: 'Frontend developer, ktorý stavia ', skDraft: true },
+      before: { en: 'Frontend developer who builds', sk: 'Frontend developer, ktorý stavia', skDraft: true },
       highlight: { en: 'large systems that stay maintainable', sk: 'veľké systémy, ktoré sa dajú dlhodobo udržiavať', skDraft: true },
       after: {
-        en: ' — {years} across e-government, education and lately fintech.',
-        sk: ' — {years} v e-governmente, vzdelávaní a naposledy vo fintechu.',
+        en: '— {years} across e-government, education and lately fintech.',
+        sk: '— {years} v e-governmente, vzdelávaní a naposledy vo fintechu.',
         skDraft: true,
       },
     },

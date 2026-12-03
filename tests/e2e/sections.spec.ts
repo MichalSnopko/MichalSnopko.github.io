@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test('about mentions team lead experience', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#about')).toContainText('Team lead');
+  await expect(page.locator('#about')).toContainText(/team lead/i);
 });
 
 test('tech stack: four core tiles with years', async ({ page }) => {

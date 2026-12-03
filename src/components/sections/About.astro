@@ -1,29 +1,65 @@
 ---
-import { profile } from '../../data/profile';
+import { profile, type AboutPillarId } from '../../data/profile';
 import { languages } from '../../data/education';
+import { jobs } from '../../data/experience';
 import { pick, t, type Lang } from '../../lib/i18n';
+import { fillYears, yearsLabel, yearsSince } from '../../lib/years';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
+const { headline, pillars } = profile.about;
+
+const careerStart = Math.min(...jobs.map((j) => j.period.from));
+const after = fillYears(pick(headline.after, lang), yearsLabel(yearsSince(careerStart), lang));
+
+// Stroke icons (24×24), drawn with currentColor.
+const ICONS: Record<AboutPillarId, string> = {
+  lasting: 'M12 3 3 7.5l9 4.5 9-4.5L12 3Z M3 12l9 4.5 9-4.5 M3 16.5 12 21l9-4.5',
+  lead: 'M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20 M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.35 M15.5 4.15a3.5 3.5 0 0 1 0 6.7',
+  e2e: 'M4 8h13l-3.5-3.5 M20 16H7l3.5 3.5',
+  ai: 'M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3Z M18.5 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1Z',
+};
 ---
-<div class="max-w-2xl space-y-4 leading-relaxed">
-  {profile.about.map((p) => <p>{pick(p, lang)}</p>)}
-  <p class="flex gap-3 rounded-xl border border-line bg-surface px-4 py-3 text-heading/90">
-    <span aria-hidden="true" class="mt-0.5 text-tag-fg">★</span>
-    <span>{pick(profile.teamLead, lang)}</span>
+<div class="space-y-6">
+  <p data-about-headline class="max-w-[860px] text-xl leading-snug font-semibold text-heading sm:text-2xl">
+    {pick(headline.before, lang)}{' '}<span data-highlight class="bg-gradient-to-r from-accent-1 to-accent-2 bg-clip-text text-transparent">{pick(headline.highlight, lang)}</span>{' '}{after}
   </p>
-  <div>
-    <h3 class="mb-3 text-xs font-medium text-muted">{t(lang, 'education.languages')}</h3>
-    <ul class="grid gap-3 sm:grid-cols-2">
+
+  <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    {pillars.map((p) => (
+      <li
+        data-pillar={p.id}
+        class:list={[
+          'lift rounded-2xl border bg-surface p-5',
+          p.id === 'ai' ? 'border-accent-1/45' : 'border-line',
+        ]}
+      >
+        <span
+          aria-hidden="true"
+          class:list={[
+            'mb-3 grid size-10 place-items-center rounded-xl',
+            p.id === 'ai' ? 'bg-gradient-to-br from-accent-1 to-accent-2 text-white' : 'bg-accent-1/15 text-tag-fg',
+          ]}
+        >
+          <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d={ICONS[p.id]} />
+          </svg>
+        </span>
+        <h3 class="font-semibold text-heading">{pick(p.title, lang)}</h3>
+        <p class="mt-1 text-sm leading-relaxed">{pick(p.text, lang)}</p>
+      </li>
+    ))}
+  </ul>
+
+  <div class="flex flex-wrap items-center gap-2">
+    <h3 class="mr-1 text-xs font-medium text-muted">{t(lang, 'education.languages')}</h3>
+    <ul class="flex flex-wrap gap-2">
       {languages.map((l) => (
-        <li data-lang-card class="lift flex items-center gap-3 rounded-2xl border border-line bg-surface p-4">
-          <span aria-hidden="true" class="grid size-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-accent-1 to-accent-2 text-xs font-extrabold text-white">{l.code}</span>
-          <span>
-            <span class="block font-semibold text-heading"><span class="sr-only">{l.code} </span>{pick(l.name, lang)}</span>
-            <span class="block text-sm">{pick(l.level, lang)}</span>
-          </span>
+        <li data-lang-chip class="inline-flex items-center gap-2 rounded-full border border-line bg-surface py-1 pr-3 pl-1 text-xs">
+          <span aria-hidden="true" class="grid size-6 place-items-center rounded-full bg-gradient-to-br from-accent-1 to-accent-2 text-[10px] font-bold text-white">{l.code}</span>
+          <span><span class="font-medium text-heading">{pick(l.name, lang)}</span> · {pick(l.level, lang)}</span>
         </li>
       ))}
     </ul>

@@ -34,7 +34,7 @@ test('all badges and dots share one centred line', async ({ page }) => {
 
 test('languages moved to About', async ({ page }) => {
   await page.goto('/sk/');
-  const cards = page.locator('#about [data-lang-card]');
+  const cards = page.locator('#about [data-lang-chip]');
   await expect(cards).toHaveCount(2);
   await expect(cards.first()).toContainText('Slovenčina');
   await expect(cards.nth(1)).toContainText('B2');
