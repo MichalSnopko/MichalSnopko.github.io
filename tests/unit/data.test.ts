@@ -111,6 +111,7 @@ describe('content', () => {
       expect(g.tech.length, g.id).toBeGreaterThan(0);
       expect(g.title.sk, g.id).toBeTruthy();
     }
+    expect(skills.also.find((g) => g.id === 'other')!.tech).toContain('angularjs');
     for (const id of ['astro', 'javascript', 'jquery', 'freemarker', 'thymeleaf', 'rabbitmq', 'nx'] as const) {
       expect(all, id).toContain(id);
     }
