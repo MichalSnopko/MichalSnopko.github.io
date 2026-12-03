@@ -1,0 +1,48 @@
+---
+import type { Project } from '../../data/types';
+import { pick, t, type Lang } from '../../lib/i18n';
+import Tag from '../Tag.astro';
+import ProjectCover from './ProjectCover.astro';
+
+interface Props {
+  project: Project;
+  lang: Lang;
+  large?: boolean;
+}
+const { project: p, lang, large = false } = Astro.props;
+const links = [
+  p.links?.github && { href: p.links.github, label: t(lang, 'projects.code') },
+  p.links?.site && { href: p.links.site, label: t(lang, 'projects.site') },
+  p.links?.demo && { href: p.links.demo, label: t(lang, 'projects.demo') },
+].filter(Boolean) as { href: string; label: string }[];
+---
+<article data-project={p.id} data-tech={p.tech.join(' ')} class="lift flex flex-col rounded-2xl border border-line bg-surface p-3">
+  {p.image ? (
+    <img src={p.image} alt={`${p.name} — screenshot`} loading="lazy" decoding="async" class={`w-full rounded-xl border border-line object-cover ${large ? 'h-40' : 'h-28'}`} />
+  ) : (
+    <ProjectCover domain={p.domain} name={p.name} tall={large} />
+  )}
+  <div class="flex flex-1 flex-col px-1 pt-3">
+    <div class="flex items-baseline justify-between gap-3">
+      <h4 class="font-semibold text-heading">{p.name}</h4>
+      <span class="shrink-0 text-xs text-muted">{p.period}</span>
+    </div>
+    {p.role && <p class="text-xs text-muted">{t(lang, 'projects.role')}: {pick(p.role, lang)}</p>}
+    <p class="mt-2 text-sm leading-relaxed">{pick(p.summary, lang)}</p>
+    {p.bullets && (
+      <ul class="mt-2 list-disc space-y-0.5 pl-4 text-sm marker:text-muted">
+        {p.bullets.map((b) => <li>{pick(b, lang)}</li>)}
+      </ul>
+    )}
+    <ul class="mt-3 flex flex-wrap gap-1.5">
+      {p.tech.map((id) => <li><Tag id={id} asFilter /></li>)}
+    </ul>
+    {links.length > 0 && (
+      <p class="mt-auto flex gap-4 pt-4 text-sm">
+        {links.map((l) => (
+          <a href={l.href} target="_blank" rel="noopener" class="font-medium text-heading hover:text-tag-fg">{l.label} ↗</a>
+        ))}
+      </p>
+    )}
+  </div>
+</article>

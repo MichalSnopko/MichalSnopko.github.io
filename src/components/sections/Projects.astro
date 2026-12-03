@@ -1,0 +1,94 @@
+---
+import { projects } from '../../data/projects';
+import type { ProjectTier } from '../../data/types';
+import { t, type Lang } from '../../lib/i18n';
+import MoreProjects from '../projects/MoreProjects.astro';
+import ProjectCard from '../projects/ProjectCard.astro';
+import TechFilter from '../projects/TechFilter.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const tier = (x: ProjectTier) => projects.filter((p) => p.tier === x);
+const own = tier('own');
+const selected = tier('selected');
+const more = tier('more');
+---
+<div class="space-y-10" data-projects-root>
+  <TechFilter lang={lang} />
+  <p data-empty hidden class="rounded-xl border border-dashed border-line p-6 text-center text-sm">{t(lang, 'projects.noResults')}</p>
+
+  {own.length > 0 && (
+    <div data-tier="own">
+      <h3 class="mb-4 text-xs font-medium text-muted">{t(lang, 'projects.own')}</h3>
+      <div class="grid gap-4 md:grid-cols-2">
+        {own.map((p) => <ProjectCard project={p} lang={lang} large />)}
+      </div>
+    </div>
+  )}
+
+  <div data-tier="selected">
+    <h3 class="mb-4 text-xs font-medium text-muted">{t(lang, 'projects.selected')}</h3>
+    <div class="grid gap-4 md:grid-cols-2">
+      {selected.map((p) => <ProjectCard project={p} lang={lang} />)}
+    </div>
+  </div>
+
+  <div data-tier="more">
+    <h3 class="mb-4 text-xs font-medium text-muted">{t(lang, 'projects.more')}</h3>
+    <MoreProjects projects={more} lang={lang} />
+  </div>
+</div>
+
+<script>
+  // Vanilla filter. Reads valid tech ids from the DOM so no data/registry is shipped to the browser.
+  const root = document.querySelector<HTMLElement>('[data-projects-root]');
+  if (root) {
+    const items = Array.from(root.querySelectorAll<HTMLElement>('[data-project]'));
+    const tiers = Array.from(root.querySelectorAll<HTMLElement>('[data-tier]'));
+    const empty = root.querySelector<HTMLElement>('[data-empty]');
+    const allBtn = root.querySelector<HTMLElement>('[data-filter-all]');
+    const barChips = Array.from(root.querySelectorAll<HTMLElement>('[data-filter-bar] [data-tech]'));
+    const known = new Set(items.flatMap((el) => (el.dataset.tech ?? '').split(' ')));
+    const techOf = (el: HTMLElement) => (el.dataset.tech ?? '').split(' ');
+
+    for (const b of [allBtn, ...barChips]) b?.setAttribute('role', 'button');
+
+    const parse = (search: string) => {
+      const v = new URLSearchParams(search).get('tech')?.trim() ?? '';
+      return v && known.has(v) ? v : null;
+    };
+
+    const apply = (tech: string | null) => {
+      for (const el of items) el.hidden = !!tech && !techOf(el).includes(tech);
+      for (const tier of tiers) tier.hidden = !tier.querySelector('[data-project]:not([hidden])');
+      if (empty) empty.hidden = items.some((el) => !el.hidden);
+      allBtn?.setAttribute('aria-pressed', String(!tech));
+      for (const c of barChips) c.setAttribute('aria-pressed', String(c.dataset.tech === tech));
+    };
+
+    const setUrl = (tech: string | null) => {
+      const url = new URL(location.href);
+      if (tech) url.searchParams.set('tech', tech);
+      else url.searchParams.delete('tech');
+      url.hash = 'projects';
+      history.replaceState(null, '', url);
+    };
+
+    root.addEventListener('click', (e) => {
+      const target = (e.target as HTMLElement).closest<HTMLElement>('[data-tech], [data-filter-all]');
+      if (!target || !root.contains(target)) return;
+      if (target.matches('[data-project]')) return;
+      e.preventDefault();
+      const tech = target.hasAttribute('data-filter-all') ? null : (target.dataset.tech ?? null);
+      apply(tech);
+      setUrl(tech);
+      if (!target.closest('[data-filter-bar]')) {
+        document.getElementById('projects')?.scrollIntoView({ block: 'start' });
+      }
+    });
+
+    apply(parse(location.search));
+  }
+</script>

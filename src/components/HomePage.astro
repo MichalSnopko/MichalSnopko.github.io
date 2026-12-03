@@ -8,6 +8,7 @@ import Sidebar from './Sidebar.astro';
 import About from './sections/About.astro';
 import AiWorkflow from './sections/AiWorkflow.astro';
 import Experience from './sections/Experience.astro';
+import Projects from './sections/Projects.astro';
 import TechStack from './sections/TechStack.astro';
 import { SECTIONS, type SectionId } from './sections/index';
 
@@ -16,7 +17,7 @@ interface Props {
 }
 const { lang } = Astro.props;
 const sections: SectionId[] = SECTIONS.filter((s) => s !== 'articles' || articles.length > 0);
-const CONTENT: Partial<Record<SectionId, any>> = { about: About, stack: TechStack, ai: AiWorkflow, experience: Experience };
+const CONTENT: Partial<Record<SectionId, any>> = { about: About, stack: TechStack, ai: AiWorkflow, experience: Experience, projects: Projects };
 ---
 <BaseLayout lang={lang} title={t(lang, 'meta.title')} description={t(lang, 'meta.description')}>
   <MobileHeader slot="mobile-header" lang={lang} sections={sections} />

@@ -1,0 +1,77 @@
+import { test, expect, type Page } from '@playwright/test';
+
+const visibleProjects = (page: Page) => page.locator('#projects [data-project]:visible');
+
+test('own projects first: MS-uikit then HomeTogether', async ({ page }) => {
+  await page.goto('/');
+  const own = page.locator('[data-tier="own"] [data-project]');
+  await expect(own).toHaveCount(2);
+  await expect(own.nth(0)).toContainText('MS-uikit');
+  await expect(own.nth(1)).toContainText('HomeTogether');
+});
+
+test('six selected work projects and no demo links', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('[data-tier="selected"] [data-project]')).toHaveCount(6);
+  await expect(page.locator('#projects').getByRole('link', { name: /demo/i })).toHaveCount(0);
+});
+
+test('more projects list contains the rest of the CV', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('[data-tier="more"]')).toContainText('Healthcare provider portal');
+});
+
+test('filter by Kafka shows only Kafka projects and updates URL', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('[data-filter-bar] [data-tech="kafka"]').click();
+  await expect(page).toHaveURL(/\?tech=kafka/);
+  const n = await visibleProjects(page).count();
+  expect(n).toBeGreaterThan(0);
+  for (let i = 0; i < n; i++) {
+    await expect(visibleProjects(page).nth(i)).toHaveAttribute('data-tech', /(^| )kafka( |$)/);
+  }
+  await expect(page.locator('[data-filter-bar] [data-tech="kafka"]')).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('All resets the filter', async ({ page }) => {
+  await page.goto('/?tech=kafka#projects');
+  await page.locator('[data-filter-bar] [data-filter-all]').click();
+  await expect(page).not.toHaveURL(/tech=/);
+  await expect(visibleProjects(page)).toHaveCount(await page.locator('#projects [data-project]').count());
+});
+
+test('deep link ?tech=react shows React projects', async ({ page }) => {
+  await page.goto('/?tech=react#projects');
+  await expect(visibleProjects(page).filter({ hasText: 'Central Integration Platform' })).toHaveCount(1);
+  await expect(visibleProjects(page).filter({ hasText: 'EduQ' })).toHaveCount(0);
+});
+
+test('tiers with no match are hidden', async ({ page }) => {
+  await page.goto('/?tech=react#projects');
+  await expect(page.locator('[data-tier="own"]')).toBeHidden();
+});
+
+test('garbage filter shows everything without errors', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto('/?tech=foo');
+  await expect(visibleProjects(page)).toHaveCount(await page.locator('#projects [data-project]').count());
+  await expect(page.locator('[data-filter-bar] [data-filter-all]')).toHaveAttribute('aria-pressed', 'true');
+  expect(errors).toEqual([]);
+});
+
+test('project tag links filter too', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('[data-tier="selected"] [data-project] [data-tech="react"]').first().click();
+  await expect(page).toHaveURL(/\?tech=react/);
+  await expect(visibleProjects(page).filter({ hasText: 'EduQ' })).toHaveCount(0);
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+  test('all projects visible even with a filter in the URL', async ({ page }) => {
+    await page.goto('/?tech=java');
+    await expect(visibleProjects(page)).toHaveCount(await page.locator('#projects [data-project]').count());
+  });
+});
