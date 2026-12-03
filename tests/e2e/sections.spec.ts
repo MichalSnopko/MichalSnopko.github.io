@@ -11,7 +11,7 @@ test('tech stack: four core tiles with years', async ({ page }) => {
   await expect(tiles).toHaveCount(4);
   await expect(tiles.filter({ hasText: 'Java' }).first()).toContainText(/\d+ years/);
   await expect(page.locator('#stack [data-variant="learning"]').first()).toBeVisible();
-  await expect(page.locator('#stack')).toContainText('RxJS');
+  await expect(page.locator('#stack')).toContainText('Spring Security');
 });
 
 test('tech stack has no progress bars', async ({ page }) => {
@@ -61,14 +61,15 @@ test('SK project periods are localized', async ({ page }) => {
   await expect(page.locator('[data-project="eduq"]')).toContainText('2021 – 2026');
 });
 
-test('Angular ecosystem is a separate group; tile has no extra tags', async ({ page }) => {
+test('UI and Backend cards sit side by side; six groups', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'desktop grid');
   await page.goto('/');
-  const angular = page.locator('#stack [data-core-tile]').filter({ hasText: 'Angular' }).first();
-  await expect(angular).not.toContainText('RxJS');
-  const groups = page.locator('#stack [data-skill-group]');
-  await expect(groups).toHaveCount(7);
-  await expect(page.locator('#stack [data-skill-group="angular"]')).toContainText('NgRx');
-  await expect(page.locator('#stack [data-skill-group="other"]')).toContainText('Astro');
+  await expect(page.locator('#stack [data-skill-group]')).toHaveCount(6);
+  await expect(page.locator('#stack [data-skill-group="angular"]')).toHaveCount(0);
+  const ui = await page.locator('#stack [data-skill-group="ui"]').boundingBox();
+  const be = await page.locator('#stack [data-skill-group="backend"]').boundingBox();
+  expect(Math.abs(ui!.y - be!.y)).toBeLessThanOrEqual(1);
+  expect(be!.x).toBeGreaterThan(ui!.x);
 });
 
 test('SK skill group titles are Slovak', async ({ page }) => {

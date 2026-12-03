@@ -99,12 +99,14 @@ describe('content', () => {
       expect(yearsInPeriods(s.periods, now), id).toBe(5);
     }
   });
-  test('Angular ecosystem is its own "also" group, not inside the core tile', () => {
+  test('no Angular ecosystem group in "also"; RxJS/NgRx/Signals not listed there', () => {
+    const all = skills.also.flatMap((g) => g.tech);
+    for (const id of ['rxjs', 'ngrx', 'signals'] as const) expect(all).not.toContain(id);
     expect(skills.core.every((c) => !c.related)).toBe(true);
-    expect(skills.also[0]).toMatchObject({ id: 'angular', tech: ['rxjs', 'ngrx', 'signals'] });
   });
   test('"also working with" is grouped, every group non-empty, no duplicates', () => {
-    expect(skills.also.map((g) => g.id)).toEqual(['angular', 'ui', 'testing', 'backend', 'data', 'tools', 'other']);
+    // UI and Backend first so they sit side by side; 6 groups fill two rows of three.
+    expect(skills.also.map((g) => g.id)).toEqual(['ui', 'backend', 'data', 'testing', 'tools', 'other']);
     const all = skills.also.flatMap((g) => g.tech);
     expect(new Set(all).size).toBe(all.length);
     for (const g of skills.also) {
