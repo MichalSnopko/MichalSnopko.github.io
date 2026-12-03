@@ -9,7 +9,8 @@ import { family, hobbies } from '../../src/data/hobbies';
 import { profile } from '../../src/data/profile';
 import { projects } from '../../src/data/projects';
 import { skills } from '../../src/data/skills';
-import { TECH, isTechId, techIcon } from '../../src/lib/tech';
+import { TECH, isTechId, techIcon, techLogoFile } from '../../src/lib/tech';
+import { assetImage } from '../../src/lib/images';
 import { yearsInPeriods } from '../../src/lib/years';
 
 function walkLocalized(node: unknown, visit: (l: { en: string; sk?: string }) => void): void {
@@ -39,6 +40,10 @@ describe('tech registry', () => {
     expect(isTechId('')).toBe(false);
     expect(isTechId('toString')).toBe(false);
   });
+  test('Junie uses its official logo file', () => {
+    expect(techLogoFile('junie')).toBe('tech/junie.svg');
+    expect(() => assetImage(techLogoFile('junie')!)).not.toThrow();
+  });
   test('techIcon never throws and returns an svg path or null', () => {
     for (const id of Object.keys(TECH)) {
       const icon = techIcon(id as keyof typeof TECH);
@@ -57,6 +62,13 @@ describe('projects', () => {
   });
   test('six selected work projects', () => {
     expect(projects.filter((p) => p.tier === 'selected')).toHaveLength(6);
+  });
+  test('only Banking Platform is ongoing among work projects; the rest ended by 2026', () => {
+    const ongoing = projects.filter((p) => p.tier !== 'own' && p.period.to === 'present').map((p) => p.id);
+    expect(ongoing).toEqual(['banking-platform']);
+    for (const id of ['dacoside-assessment', 'eduq', 'digital-coalition']) {
+      expect(projects.find((p) => p.id === id)!.period.to, id).toBe(2026);
+    }
   });
   test('no live demos yet', () => {
     expect(projects.some((p) => p.links?.demo)).toBe(false);
@@ -99,7 +111,8 @@ describe('content', () => {
     expect(hobbies.filter((h) => h.photo).map((h) => h.id)).toEqual(['running']);
   });
   test('AI section mentions the tools', () => {
-    expect(aiTools.map((a) => a.name)).toEqual(['Claude Code', 'Codex', 'Cursor']);
+    expect(aiTools.map((a) => a.name)).toEqual(['Claude Code', 'Junie', 'Codex', 'Cursor']);
+    expect(aiTools.find((a) => a.name === 'Junie')!.text.en).toMatch(/PSS|current|daily/i);
     expect(aiExperiments.en).toMatch(/Ollama/);
     expect(aiExperiments.en).toMatch(/Spring AI/);
   });

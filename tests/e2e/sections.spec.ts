@@ -46,3 +46,17 @@ test('SK page never prints undefined', async ({ page }) => {
   await page.goto('/sk/');
   await expect(page.locator('body')).not.toContainText('undefined');
 });
+
+test('AI tools include Junie with its logo', async ({ page }) => {
+  await page.goto('/');
+  const junie = page.locator('#ai [data-ai-tool="Junie"]');
+  await expect(junie).toBeVisible();
+  await expect(junie.locator('img')).toHaveAttribute('src', /\/_astro\//);
+});
+
+test('SK project periods are localized', async ({ page }) => {
+  await page.goto('/sk/');
+  await expect(page.locator('[data-project="banking-platform"]')).toContainText('súčasnosť');
+  await expect(page.locator('#projects')).not.toContainText('present');
+  await expect(page.locator('[data-project="eduq"]')).toContainText('2021 – 2026');
+});

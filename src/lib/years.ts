@@ -13,6 +13,12 @@ export function yearsInPeriods(periods: Period[], now = new Date()): number {
   return periods.reduce((sum, p) => sum + Math.max(1, (p.to === 'present' ? year : p.to) - p.from), 0);
 }
 
+/** "2021 – 2026", "2026 – present" / "2026 – súčasnosť", or a single year "2025". */
+export function periodLabel(p: Period, lang: Lang): string {
+  if (p.to === p.from) return String(p.from);
+  return `${p.from} – ${p.to === 'present' ? t(lang, 'experience.present') : p.to}`;
+}
+
 /** "9 years" / "9 rokov" with correct Slovak plural (1 rok, 2–4 roky, 5+ rokov). */
 export function yearsLabel(n: number, lang: Lang): string {
   const key = n === 1 ? 'stack.years.one' : n >= 2 && n <= 4 ? 'stack.years.few' : 'stack.years.many';

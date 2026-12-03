@@ -1,4 +1,5 @@
 ---
+import { periodLabel } from '../../lib/years';
 import { Image } from 'astro:assets';
 import type { Project } from '../../data/types';
 import { assetImage } from '../../lib/images';
@@ -27,7 +28,7 @@ const links = [
   <div class="flex flex-1 flex-col px-1 pt-3">
     <div class="flex items-baseline justify-between gap-3">
       <h4 class="font-semibold text-heading">{p.name}</h4>
-      <span class="shrink-0 text-xs text-muted">{p.period}</span>
+      <span class="shrink-0 text-xs text-muted">{periodLabel(p.period, lang)}</span>
     </div>
     {p.role && <p class="text-xs text-muted">{t(lang, 'projects.role')}: {pick(p.role, lang)}</p>}
     <p class="mt-2 text-sm leading-relaxed">{pick(p.summary, lang)}</p>

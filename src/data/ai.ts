@@ -17,6 +17,15 @@ export const aiTools: AiTool[] = [
     },
   },
   {
+    name: 'Junie',
+    tech: 'junie',
+    text: {
+      en: 'My everyday coding agent at PSS — working right inside IntelliJ IDEA and WebStorm on Java and Angular code.',
+      sk: 'Môj každodenný coding agent v PSS — pracuje priamo v IntelliJ IDEA a WebStorme nad Java aj Angular kódom.',
+      skDraft: true,
+    },
+  },
+  {
     name: 'Codex',
     tech: 'codex',
     text: {

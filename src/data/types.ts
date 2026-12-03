@@ -27,7 +27,7 @@ export type Project = {
   id: string;
   tier: ProjectTier;
   name: string;
-  period: string;
+  period: { from: number; to: number | 'present' };
   domain: ProjectDomain;
   summary: Localized;
   role?: Localized;

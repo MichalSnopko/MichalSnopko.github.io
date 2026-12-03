@@ -16,7 +16,7 @@ const { lang } = Astro.props;
       <h3 class="mb-4 text-sm font-semibold text-heading">{t(lang, 'ai.daily')}</h3>
       <ul class="space-y-4">
         {aiTools.map((tool) => (
-          <li class="flex gap-3">
+          <li data-ai-tool={tool.name} class="flex gap-3">
             <TechIcon id={tool.tech} size={20} decorative class="mt-0.5" />
             <div>
               <p class="font-medium text-heading">{tool.name}</p>

@@ -1,6 +1,7 @@
 import * as simpleIcons from 'simple-icons';
 
-type TechDef = { name: string; icon: string | null };
+/** `icon`: simple-icons slug; `logo`: official logo file in src/assets (used when simple-icons has none). */
+type TechDef = { name: string; icon: string | null; logo?: string };
 
 /**
  * Every technology the site can mention. Ids are lowercase kebab-case.
@@ -75,6 +76,7 @@ export const TECH = {
   ollama: { name: 'Ollama', icon: 'ollama' },
   'claude-code': { name: 'Claude Code', icon: 'claude' },
   codex: { name: 'Codex', icon: null },
+  junie: { name: 'Junie', icon: null, logo: 'tech/junie.svg' },
   cursor: { name: 'Cursor', icon: 'cursor' },
 } as const satisfies Record<string, TechDef>;
 
@@ -86,6 +88,12 @@ export function isTechId(x: string): x is TechId {
 
 export function techName(id: TechId): string {
   return TECH[id].name;
+}
+
+/** Official logo file (src/assets/…) for techs that simple-icons doesn't cover, else null. */
+export function techLogoFile(id: TechId): string | null {
+  const def: TechDef = TECH[id];
+  return def.logo ?? null;
 }
 
 const bySlug = new Map<string, { path: string; hex: string }>();
