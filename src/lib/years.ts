@@ -5,6 +5,14 @@ export function yearsSince(since: number, now = new Date()): number {
   return Math.max(1, now.getFullYear() - since);
 }
 
+export type Period = { from: number; to: number | 'present' };
+
+/** Total years across active periods; each period counts at least 1 year (e.g. 2017–2021 + 2026–now = 5 in 2026). */
+export function yearsInPeriods(periods: Period[], now = new Date()): number {
+  const year = now.getFullYear();
+  return periods.reduce((sum, p) => sum + Math.max(1, (p.to === 'present' ? year : p.to) - p.from), 0);
+}
+
 /** "9 years" / "9 rokov" with correct Slovak plural (1 rok, 2–4 roky, 5+ rokov). */
 export function yearsLabel(n: number, lang: Lang): string {
   const key = n === 1 ? 'stack.years.one' : n >= 2 && n <= 4 ? 'stack.years.few' : 'stack.years.many';

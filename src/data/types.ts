@@ -48,6 +48,7 @@ export type Hobby = {
   photo?: string;
 };
 export type Education = { period: string; school: Localized; field: Localized };
-export type CoreSkill = { tech: TechId; since: number };
+/** Years are computed from the periods of active use (gaps don't count). */
+export type CoreSkill = { tech: TechId; periods: { from: number; to: number | 'present' }[] };
 export type SkillGroups = { core: CoreSkill[]; also: TechId[]; learning: TechId[] };
 export type AiTool = { name: string; tech: TechId; text: Localized };

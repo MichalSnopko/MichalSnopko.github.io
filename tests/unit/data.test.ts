@@ -10,6 +10,7 @@ import { profile } from '../../src/data/profile';
 import { projects } from '../../src/data/projects';
 import { skills } from '../../src/data/skills';
 import { TECH, isTechId, techIcon } from '../../src/lib/tech';
+import { yearsInPeriods } from '../../src/lib/years';
 
 function walkLocalized(node: unknown, visit: (l: { en: string; sk?: string }) => void): void {
   if (Array.isArray(node)) return node.forEach((n) => walkLocalized(n, visit));
@@ -73,6 +74,13 @@ describe('projects', () => {
 });
 
 describe('content', () => {
+  test('Java and Spring Boot count only active years (2017–2021, 2026–)', () => {
+    const now = new Date('2026-12-03');
+    for (const id of ['java', 'spring-boot'] as const) {
+      const s = skills.core.find((c) => c.tech === id)!;
+      expect(yearsInPeriods(s.periods, now), id).toBe(5);
+    }
+  });
   test('core stack is Angular, TypeScript, Java, Spring Boot', () => {
     expect(skills.core.map((s) => s.tech)).toEqual(['angular', 'typescript', 'java', 'spring-boot']);
   });

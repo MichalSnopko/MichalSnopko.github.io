@@ -54,7 +54,7 @@ const en = {
   'experience.present': 'present',
   'meta.title': 'Michal — Senior Developer · Angular, TypeScript, Java',
   'meta.description':
-    'Frontend-focused senior developer with 9 years of experience in Angular, TypeScript, Java and Spring Boot. Projects, experience and contact.',
+    'Senior developer with 9 years of experience, focused on Angular and TypeScript, with a Java & Spring Boot background. Projects, experience and contact.',
   'footer.built': 'Built with Astro & Tailwind. Hosted on GitHub Pages.',
 } as const;
 
@@ -115,7 +115,7 @@ const sk: Dict = {
   'experience.present': 'súčasnosť',
   'meta.title': 'Michal — Senior Developer · Angular, TypeScript, Java',
   'meta.description':
-    'Senior developer so zameraním na frontend a 9 rokmi skúseností s Angularom, TypeScriptom, Javou a Spring Bootom. Projekty, skúsenosti a kontakt.',
+    'Senior developer s 9 rokmi praxe, zameraný na Angular a TypeScript, so skúsenosťami s Javou a Spring Bootom. Projekty, skúsenosti a kontakt.',
   'footer.built': 'Postavené v Astre a Tailwinde. Hostované na GitHub Pages.',
 };
 

@@ -21,3 +21,14 @@ test('Slovak year labels use plural forms', () => {
   expect(yearsLabel(3, 'sk')).toBe('3 roky');
   expect(yearsLabel(7, 'sk')).toBe('7 rokov');
 });
+
+import { yearsInPeriods } from '../../src/lib/years';
+
+test('sums only the active periods', () => {
+  const now = new Date('2026-12-03');
+  expect(yearsInPeriods([{ from: 2017, to: 2021 }, { from: 2026, to: 'present' }], now)).toBe(5);
+});
+
+test('a single ongoing period equals yearsSince', () => {
+  expect(yearsInPeriods([{ from: 2019, to: 'present' }], new Date('2026-12-03'))).toBe(7);
+});

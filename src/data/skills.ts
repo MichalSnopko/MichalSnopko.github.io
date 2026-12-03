@@ -1,12 +1,13 @@
 import type { SkillGroups } from './types';
 
 export const skills: SkillGroups = {
-  // TODO(michal): confirm the start years (estimated from the CV)
+  // Periods of *active* use. Java/Spring: 2017–2021 (Java & fullstack dev) and again from 2026 (PSS).
+  // TODO(michal): confirm Angular/TypeScript start year (estimated from the CV)
   core: [
-    { tech: 'angular', since: 2019 },
-    { tech: 'typescript', since: 2019 },
-    { tech: 'java', since: 2017 },
-    { tech: 'spring-boot', since: 2017 },
+    { tech: 'angular', periods: [{ from: 2019, to: 'present' }] },
+    { tech: 'typescript', periods: [{ from: 2019, to: 'present' }] },
+    { tech: 'java', periods: [{ from: 2017, to: 2021 }, { from: 2026, to: 'present' }] },
+    { tech: 'spring-boot', periods: [{ from: 2017, to: 2021 }, { from: 2026, to: 'present' }] },
   ],
   also: [
     'rxjs', 'ngrx', 'signals', 'react', 'redux', 'html', 'css', 'tailwind', 'bootstrap',

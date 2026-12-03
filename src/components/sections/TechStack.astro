@@ -2,7 +2,7 @@
 import { skills } from '../../data/skills';
 import { t, type Lang } from '../../lib/i18n';
 import { techName } from '../../lib/tech';
-import { yearsLabel, yearsSince } from '../../lib/years';
+import { yearsInPeriods, yearsLabel } from '../../lib/years';
 import TechChip from '../TechChip.astro';
 import TechIcon from '../TechIcon.astro';
 
@@ -20,7 +20,7 @@ const { lang } = Astro.props;
           <TechIcon id={s.tech} size={32} decorative />
           <div>
             <p class="font-semibold text-heading">{techName(s.tech)}</p>
-            <p class="text-xs text-muted">{yearsLabel(yearsSince(s.since), lang)}</p>
+            <p class="text-xs text-muted">{yearsLabel(yearsInPeriods(s.periods), lang)}</p>
           </div>
         </li>
       ))}
