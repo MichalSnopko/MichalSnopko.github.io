@@ -1,7 +1,7 @@
 import type { UiKey } from '../../lib/i18n';
 
 export const SECTIONS = [
-  'about', 'stack', 'ai', 'experience', 'projects', 'conferences', 'articles', 'beyond', 'education', 'contact',
+  'about', 'stack', 'ai', 'experience', 'education', 'projects', 'conferences', 'articles', 'beyond', 'contact',
 ] as const;
 export type SectionId = (typeof SECTIONS)[number];
 

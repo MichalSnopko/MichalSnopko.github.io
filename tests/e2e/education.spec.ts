@@ -30,3 +30,12 @@ test('languages are cards with a code', async ({ page }) => {
   await expect(cards.first()).toContainText('Slovenčina');
   await expect(cards.nth(1)).toContainText('B2');
 });
+
+test('education comes right after experience, before projects (page and nav)', async ({ page }) => {
+  await page.goto('/');
+  const ids = await page.locator('main > section[id]').evaluateAll((els) => els.map((e) => e.id));
+  expect(ids.indexOf('education')).toBe(ids.indexOf('experience') + 1);
+  expect(ids.indexOf('education')).toBeLessThan(ids.indexOf('projects'));
+  const nav = await page.locator('#mobile-nav a').evaluateAll((els) => els.map((e) => (e as HTMLAnchorElement).hash));
+  expect(nav.indexOf('#education')).toBe(nav.indexOf('#experience') + 1);
+});
