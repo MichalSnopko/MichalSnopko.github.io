@@ -10,7 +10,7 @@ import { family, hobbies } from '../../src/data/hobbies';
 import { profile } from '../../src/data/profile';
 import { projects } from '../../src/data/projects';
 import { skills } from '../../src/data/skills';
-import { TECH, isTechId, techIcon, techLogoFile } from '../../src/lib/tech';
+import { TECH, isTechId, techIcon, techLogoFile, techLogoMask } from '../../src/lib/tech';
 import { assetImage } from '../../src/lib/images';
 import { yearsInPeriods } from '../../src/lib/years';
 
@@ -49,6 +49,11 @@ describe('tech registry', () => {
   test('Java uses the coffee-cup logo, not the Duke mascot', () => {
     expect(techLogoFile('java')).toBe('tech/java.svg');
     expect(() => assetImage('tech/java.svg')).not.toThrow();
+  });
+  test('Codex uses the OpenAI knot as a theme-coloured mask', () => {
+    expect(techLogoFile('codex')).toBe('tech/codex.png');
+    expect(techLogoMask('codex')).toBe(true);
+    expect(() => assetImage('tech/codex.png')).not.toThrow();
   });
   test('Junie uses its official logo file', () => {
     expect(techLogoFile('junie')).toBe('tech/junie.svg');

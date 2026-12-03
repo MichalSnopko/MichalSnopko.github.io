@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { assetImage } from '../lib/images';
-import { techIcon, techLogoFile, techName, type TechId } from '../lib/tech';
+import { techIcon, techLogoFile, techLogoMask, techName, type TechId } from '../lib/tech';
 
 interface Props {
   id: TechId;
@@ -15,6 +15,7 @@ interface Props {
 const { id, size = 20, class: className = '', decorative = false, fill = false } = Astro.props;
 const boxClass = fill ? 'size-full' : '';
 const logoFile = techLogoFile(id);
+const maskSrc = logoFile && techLogoMask(id) ? assetImage(logoFile).src : null;
 const icon = techIcon(id);
 const name = techName(id);
 // Very dark brand colours are invisible on the dark background → use heading colour.
@@ -29,7 +30,14 @@ const role = decorative ? undefined : 'img';
 const label = decorative ? undefined : name;
 const hidden = decorative ? true : undefined;
 ---
-{logoFile ? (
+{maskSrc ? (
+  <span
+    data-mask-logo
+    {...(decorative ? { 'aria-hidden': 'true' } : { role: 'img', 'aria-label': name })}
+    class={`inline-block shrink-0 bg-heading ${boxClass} ${className}`}
+    style={`${fill ? '' : `width:${size}px;height:${size}px;`}-webkit-mask:url(${maskSrc}) center/contain no-repeat;mask:url(${maskSrc}) center/contain no-repeat`}
+  ></span>
+) : logoFile ? (
   <Image src={assetImage(logoFile)} alt={decorative ? '' : name} width={size * 2} height={size * 2} class={`shrink-0 ${boxClass} ${className}`} style={fill ? undefined : `width:${size}px;height:${size}px`} />
 ) : icon ? (
   <svg role={role} aria-label={label} aria-hidden={hidden} viewBox="0 0 24 24" width={size} height={size} class={`shrink-0 ${boxClass} ${className}`} fill={fillColor}>

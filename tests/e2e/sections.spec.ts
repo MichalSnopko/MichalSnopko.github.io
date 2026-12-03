@@ -76,3 +76,13 @@ test('SK skill group titles are Slovak', async ({ page }) => {
   await page.goto('/sk/');
   await expect(page.locator('#stack [data-skill-group="data"] h4')).toHaveText('Dáta a messaging');
 });
+
+test('Codex logo follows the text colour in dark and light mode', async ({ page }) => {
+  await page.goto('/');
+  const logo = page.locator('#ai [data-ai-tool="Codex"] [data-mask-logo]');
+  await expect(logo).toHaveAttribute('aria-hidden', 'true');
+  const color = () => logo.evaluate((e) => getComputedStyle(e).backgroundColor);
+  expect(await color()).toBe('rgb(244, 244, 245)');
+  await page.evaluate(() => (document.documentElement.dataset.theme = 'light'));
+  expect(await color()).toBe('rgb(17, 19, 24)');
+});

@@ -1,7 +1,7 @@
 import * as simpleIcons from 'simple-icons';
 
 /** `icon`: simple-icons slug; `logo`: official logo file in src/assets (used when simple-icons has none). */
-type TechDef = { name: string; icon: string | null; logo?: string };
+type TechDef = { name: string; icon: string | null; logo?: string; mask?: boolean };
 
 /**
  * Every technology the site can mention. Ids are lowercase kebab-case.
@@ -77,7 +77,8 @@ export const TECH = {
   git: { name: 'Git', icon: 'git' },
   ollama: { name: 'Ollama', icon: 'ollama' },
   'claude-code': { name: 'Claude Code', icon: 'claude' },
-  codex: { name: 'Codex', icon: null },
+  // Monochrome logo used as a CSS mask so it takes the theme's text colour.
+  codex: { name: 'Codex', icon: null, logo: 'tech/codex.png', mask: true },
   junie: { name: 'Junie', icon: null, logo: 'tech/junie.svg' },
   cursor: { name: 'Cursor', icon: 'cursor' },
 } as const satisfies Record<string, TechDef>;
@@ -96,6 +97,12 @@ export function techName(id: TechId): string {
 export function techLogoFile(id: TechId): string | null {
   const def: TechDef = TECH[id];
   return def.logo ?? null;
+}
+
+/** True when the logo file is a monochrome mask that should be tinted with the text colour. */
+export function techLogoMask(id: TechId): boolean {
+  const def: TechDef = TECH[id];
+  return !!def.mask;
 }
 
 const bySlug = new Map<string, { path: string; hex: string }>();
