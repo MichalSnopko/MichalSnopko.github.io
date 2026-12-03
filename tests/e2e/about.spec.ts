@@ -35,3 +35,35 @@ test('pillars are one row on desktop and stacked on phones', async ({ page }, in
     for (const b of boxes) expect(Math.abs(b.y - boxes[0].y)).toBeLessThanOrEqual(1);
   }
 });
+
+// axe cannot measure gradient text (bg-clip-text), so check it here: the phrase must count as
+// WCAG large text (>= 24px, or >= 18.66px bold) and both gradient stops need >= 3:1 on the page background.
+for (const theme of ['dark', 'light'] as const) {
+  test(`gradient headline phrase is readable in ${theme} mode`, async ({ page }) => {
+    if (theme === 'light') await page.addInitScript(() => localStorage.setItem('theme', 'light'));
+    await page.goto('/');
+    const r = await page.locator('[data-highlight]').evaluate((el) => {
+      const cs = getComputedStyle(el);
+      const root = getComputedStyle(document.documentElement);
+      const hex = (v: string) => v.trim().replace('#', '').match(/../g)!.map((h) => parseInt(h, 16) / 255);
+      const lum = (c: number[]) => {
+        const [r, g, b] = c.map((x) => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4));
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      const ratio = (a: string, b: string) => {
+        const [l1, l2] = [lum(hex(a)), lum(hex(b))].sort((x, y) => y - x);
+        return (l1 + 0.05) / (l2 + 0.05);
+      };
+      const bg = root.getPropertyValue('--color-bg');
+      return {
+        size: parseFloat(cs.fontSize),
+        weight: Number(cs.fontWeight),
+        from: ratio(root.getPropertyValue('--color-accent-1'), bg),
+        to: ratio(root.getPropertyValue('--color-accent-2'), bg),
+      };
+    });
+    expect(r.size >= 24 || (r.size >= 18.66 && r.weight >= 700)).toBe(true);
+    expect(r.from).toBeGreaterThanOrEqual(3);
+    expect(r.to).toBeGreaterThanOrEqual(3);
+  });
+}
