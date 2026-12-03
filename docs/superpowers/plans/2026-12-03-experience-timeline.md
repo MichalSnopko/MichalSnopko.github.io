@@ -81,6 +81,7 @@
   // exactly one [data-job][data-current] and it is inside [data-company="pss"]
   // [data-company="coreteq"] contains '2017' and '2026' and /9 years/
   // /sk/: [data-company="coreteq"] contains /9 rokov/ ; pss group contains 'súčasnosť'
+  // centring: for every [data-axis-dot] and [data-axis-badge], |boundingBox centreX − [data-axis-line] centreX| ≤ 1px (desktop and mobile)
   ```
 - [ ] **Step 2:** `npx playwright test timeline` → FAIL.
 - [ ] **Step 3:** Implement the timeline to match mockup option A: an absolutely positioned gradient line at the left, the badge on the line, role cards with dots (`.lift`). Use `pl-14 sm:pl-16`.
