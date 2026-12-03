@@ -85,21 +85,25 @@ const EDU_ICON = {
         </li>
       );
     })}
+    <li class="relative flex min-h-6 items-center pl-14 sm:pl-16" aria-hidden="true">
+      <span data-axis-dot class="absolute top-1/2 left-[calc(var(--axis)-6px)] box-border size-3 -translate-y-1/2 rounded-full border-2 border-accent-2 bg-bg"></span>
+      <span data-edu-divider class="text-xs font-semibold tracking-[0.2em] text-tag-fg uppercase">{t(lang, 'timeline.education')}</span>
+    </li>
     {education.map((e) => (
-      <li data-edu class="relative flex min-h-11 items-start pl-14 sm:pl-16">
-        <span data-axis-badge aria-hidden="true" class="absolute top-0 left-[calc(var(--axis)-22px)] grid size-11 place-items-center rounded-xl bg-white ring-4 ring-bg">
+      <li data-edu class="relative pl-14 sm:pl-16">
+        <span data-axis-badge aria-hidden="true" class="absolute top-4 left-[calc(var(--axis)-22px)] grid size-11 place-items-center rounded-xl bg-white ring-4 ring-bg">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#0f1115" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d={EDU_ICON[e.kind]} /></svg>
         </span>
-        <div>
+        <article data-edu-card class="lift rounded-xl border border-line bg-gradient-to-br from-accent-1/10 via-surface to-accent-2/10 p-4">
+          <p class="text-xs font-medium tracking-wide text-muted uppercase">
+            {e.period.from} — {e.period.to} · {yearsLabel(e.period.to - e.period.from, lang)}
+          </p>
           <h3 class="font-semibold text-heading">
             {pick(e.field, lang)}
             {e.degree && <span data-degree-badge class="ml-2 inline-block rounded-full bg-tag-bg px-2.5 py-0.5 align-middle text-xs font-semibold text-tag-fg">{e.degree}</span>}
           </h3>
           <p class="text-sm">{pick(e.school, lang)}</p>
-          <p class="text-xs font-medium tracking-wide text-muted uppercase">
-            {e.period.from} — {e.period.to} · {yearsLabel(e.period.to - e.period.from, lang)}
-          </p>
-        </div>
+        </article>
       </li>
     ))}
   </ol>

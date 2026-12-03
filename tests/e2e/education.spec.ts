@@ -28,8 +28,8 @@ test('all badges and dots share one centred line', async ({ page }) => {
   await expect(lines).toHaveCount(1);
   const line = await centreX(lines);
   const marks = page.locator('#experience [data-axis-badge], #experience [data-axis-dot]');
-  await expect(marks).toHaveCount(8); // 2 companies + 2 schools + 4 role dots
-  for (let i = 0; i < 8; i++) expect(Math.abs((await centreX(marks.nth(i))) - line)).toBeLessThanOrEqual(1);
+  await expect(marks).toHaveCount(9); // 2 companies + 2 schools + 4 role dots + education divider dot
+  for (let i = 0; i < 9; i++) expect(Math.abs((await centreX(marks.nth(i))) - line)).toBeLessThanOrEqual(1);
 });
 
 test('languages moved to About', async ({ page }) => {
@@ -39,4 +39,10 @@ test('languages moved to About', async ({ page }) => {
   await expect(cards.first()).toContainText('Slovenčina');
   await expect(cards.nth(1)).toContainText('B2');
   await expect(page.locator('#experience h2')).toHaveText(/skúsenosti a vzdelanie/i);
+});
+
+test('education is introduced by a divider and shown as cards', async ({ page }) => {
+  await page.goto('/sk/');
+  await expect(page.locator('#experience [data-edu-divider]')).toHaveText(/vzdelanie/i);
+  await expect(page.locator('#experience [data-edu] [data-edu-card]')).toHaveCount(2);
 });

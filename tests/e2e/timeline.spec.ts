@@ -45,6 +45,6 @@ test('dots and logo badges are centred on the line', async ({ page }) => {
   const line = await centreX(page.locator('#experience [data-axis-line]'));
   const marks = page.locator('#experience [data-axis-dot], #experience [data-axis-badge]');
   const n = await marks.count();
-  expect(n).toBe(8); // 2 company + 2 school badges + 4 dots
+  expect(n).toBe(9); // 2 company + 2 school badges + 4 role dots + education divider dot
   for (let i = 0; i < n; i++) expect(Math.abs((await centreX(marks.nth(i))) - line)).toBeLessThanOrEqual(1);
 });
