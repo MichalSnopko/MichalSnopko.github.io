@@ -101,3 +101,14 @@ html:not(.js) [data-menu-toggle] {
     position: static;
   }
 }
+
+/* Hero: core-tech logos pop in one by one along the avatar ring (disabled under reduced motion). */
+@keyframes orbit-pop {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+.orbit-item {
+  animation: orbit-pop 0.5s ease-out both;
+}

@@ -9,8 +9,11 @@ interface Props {
   class?: string;
   /** decorative = hidden from assistive tech (use when the name is printed next to it) */
   decorative?: boolean;
+  /** Fill the parent box (size set by CSS) instead of a fixed pixel size. */
+  fill?: boolean;
 }
-const { id, size = 20, class: className = '', decorative = false } = Astro.props;
+const { id, size = 20, class: className = '', decorative = false, fill = false } = Astro.props;
+const boxClass = fill ? 'size-full' : '';
 const logoFile = techLogoFile(id);
 const icon = techIcon(id);
 const name = techName(id);
@@ -20,21 +23,21 @@ function isTooDark(hex: string): boolean {
   const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
   return 0.2126 * r + 0.7152 * g + 0.0722 * b < 40;
 }
-const fill = icon && !isTooDark(icon.hex) ? icon.hex : 'var(--color-heading)';
+const fillColor = icon && !isTooDark(icon.hex) ? icon.hex : 'var(--color-heading)';
 const initials = name.replace(/[^A-Za-z0-9 ]/g, '').split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase();
 const role = decorative ? undefined : 'img';
 const label = decorative ? undefined : name;
 const hidden = decorative ? true : undefined;
 ---
 {logoFile ? (
-  <Image src={assetImage(logoFile)} alt={decorative ? '' : name} width={size * 2} height={size * 2} class={`shrink-0 ${className}`} style={`width:${size}px;height:${size}px`} />
+  <Image src={assetImage(logoFile)} alt={decorative ? '' : name} width={size * 2} height={size * 2} class={`shrink-0 ${boxClass} ${className}`} style={fill ? undefined : `width:${size}px;height:${size}px`} />
 ) : icon ? (
-  <svg role={role} aria-label={label} aria-hidden={hidden} viewBox="0 0 24 24" width={size} height={size} class={`shrink-0 ${className}`} fill={fill}>
+  <svg role={role} aria-label={label} aria-hidden={hidden} viewBox="0 0 24 24" width={size} height={size} class={`shrink-0 ${boxClass} ${className}`} fill={fillColor}>
     {!decorative && <title>{name}</title>}
     <path d={icon.svgPath} />
   </svg>
 ) : (
-  <svg role={role} aria-label={label} aria-hidden={hidden} viewBox="0 0 24 24" width={size} height={size} class={`shrink-0 ${className}`}>
+  <svg role={role} aria-label={label} aria-hidden={hidden} viewBox="0 0 24 24" width={size} height={size} class={`shrink-0 ${boxClass} ${className}`}>
     {!decorative && <title>{name}</title>}
     <rect x="1" y="1" width="22" height="22" rx="6" fill="var(--color-surface-2)" stroke="var(--color-line)" />
     <text x="12" y="15.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--color-tag-fg)" font-family="Inter Variable, sans-serif">{initials}</text>

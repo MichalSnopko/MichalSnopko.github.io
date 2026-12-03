@@ -113,13 +113,32 @@ test('skip link is the first focusable element', async ({ page }) => {
   await expect(page.locator(':focus')).toHaveAttribute('href', '#main');
 });
 
-test('hero core-tech tiles are medium-large', async ({ page }) => {
+test('core-tech icons sit on the avatar ring, shrinking and fading Angular → Spring', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  const tile = (await page.locator('[data-hero] ul[aria-label] li').first().boundingBox())!;
-  expect(tile.width).toBeGreaterThanOrEqual(44);
-  expect(tile.width).toBeLessThanOrEqual(48);
-  const icon = (await page.locator('[data-hero] ul[aria-label] li').first().locator('svg, img').first().boundingBox())!;
-  expect(icon.width).toBe(28);
-  // tight padding: logo fills most of the tile
-  expect(tile.width - icon.width).toBeLessThanOrEqual(20);
+  const av = (await page.locator('[data-hero-photo]').boundingBox())!;
+  const cx = av.x + av.width / 2, cy = av.y + av.height / 2, r = av.width / 2;
+  const items = page.locator('[data-hero] [data-orbit] li');
+  await expect(items).toHaveCount(4);
+  const names = await items.evaluateAll((els) => els.map((e) => e.querySelector('[role="img"], img')?.getAttribute('aria-label') ?? e.querySelector('img')?.getAttribute('alt')));
+  expect(names).toEqual(['Angular', 'TypeScript', 'Java', 'Spring Boot']);
+  let prevW = Infinity, prevOp = 2, prevAngle = -Infinity;
+  for (let i = 0; i < 4; i++) {
+    const b = (await items.nth(i).boundingBox())!;
+    const x = b.x + b.width / 2, y = b.y + b.height / 2;
+    const d = Math.hypot(x - cx, y - cy);
+    expect(Math.abs(d - r) / r, `item ${i} on ring`).toBeLessThan(0.12);
+    expect(b.width, `item ${i} smaller`).toBeLessThan(prevW);
+    const op = Number(await items.nth(i).evaluate((e) => getComputedStyle(e).opacity));
+    expect(op, `item ${i} fades`).toBeLessThan(prevOp);
+    expect(op).toBeGreaterThanOrEqual(0.69);
+    const angle = Math.atan2(-(y - cy), x - cx); // counter-clockwise from +x, screen y flipped
+    expect(angle, `item ${i} goes up the right side`).toBeGreaterThan(prevAngle);
+    prevW = b.width; prevOp = op; prevAngle = angle;
+  }
+  // first icon starts slightly right of the bottom centre
+  const first = (await items.first().boundingBox())!;
+  expect(first.x + first.width / 2).toBeGreaterThan(cx);
+  // no frames around the logos
+  expect(await items.first().evaluate((e) => getComputedStyle(e).borderTopWidth)).toBe('0px');
 });
