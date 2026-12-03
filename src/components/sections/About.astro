@@ -12,7 +12,9 @@ const { lang } = Astro.props;
 const { headline, pillars } = profile.about;
 
 const careerStart = Math.min(...jobs.map((j) => j.period.from));
-const after = fillYears(pick(headline.after, lang), yearsLabel(yearsSince(careerStart), lang));
+// Non-breaking space keeps "9 years" on one line.
+const years = yearsLabel(yearsSince(careerStart), lang).replace(' ', '\u00a0');
+const after = fillYears(pick(headline.after, lang), years);
 
 // Stroke icons (24×24), drawn with currentColor.
 const ICONS: Record<AboutPillarId, string> = {
