@@ -61,6 +61,11 @@ body {
   border-color: var(--color-accent-1);
   box-shadow: 0 10px 30px -12px rgb(99 102 241 / 0.5);
 }
+@media (prefers-reduced-motion: reduce) {
+  .lift:hover {
+    transform: none;
+  }
+}
 
 /* Mobile menu: collapsed only when JS runs; without JS it is always open and the header is static. */
 html.js #mobile-menu:not([data-open]) {

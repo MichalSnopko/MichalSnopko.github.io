@@ -40,3 +40,12 @@ test('cards animate when motion is allowed', async ({ page }) => {
   const d = await page.locator('[data-project]').first().evaluate((el) => getComputedStyle(el).transitionDuration);
   expect(d.split(',').some((x) => parseFloat(x) > 0)).toBe(true);
 });
+
+test('reduced motion: no hover lift on role cards', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'hover is a pointer interaction');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const card = page.locator('#experience [data-job]').first();
+  await card.hover();
+  expect(await card.evaluate((el) => getComputedStyle(el).transform)).toBe('none');
+});
