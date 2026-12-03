@@ -96,9 +96,11 @@ describe('content', () => {
   test('articles start empty', () => {
     expect(articles).toEqual([]);
   });
-  test('no real personal contact data', () => {
-    const blob = JSON.stringify({ profile, SITE });
-    expect(blob).not.toMatch(/\+421|@gmail/i);
+  test('personal contact data stays as placeholders', () => {
+    // Real values are filled in by Michal himself; agents must never write them.
+    expect(profile.surname).toBe('Surname');
+    expect(SITE.email).toBe('hello@example.com');
+    expect(JSON.stringify({ profile, SITE })).not.toMatch(/\+\d{3}/);
   });
   test('every Localized has non-empty English', () => {
     let count = 0;
