@@ -1,0 +1,45 @@
+---
+import { SITE } from '../config';
+import { profile } from '../data/profile';
+import { skills } from '../data/skills';
+import { LANGS, localePath, pick, type Lang } from '../lib/i18n';
+import { techName } from '../lib/tech';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+}
+const { lang, title, description } = Astro.props;
+const abs = (path: string) => `${SITE.url}${path}`;
+const url = abs(localePath(lang));
+const ogImage = abs('/og.png');
+const sameAs = [SITE.links.github, SITE.links.linkedin, SITE.links.medium].filter(Boolean);
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: `${profile.firstName} ${profile.surname}`,
+  jobTitle: pick(profile.title, lang),
+  url,
+  sameAs,
+  knowsAbout: skills.core.map((s) => techName(s.tech)),
+};
+---
+<link rel="canonical" href={url} />
+{LANGS.map((l) => <link rel="alternate" hreflang={l} href={abs(localePath(l))} />)}
+<link rel="alternate" hreflang="x-default" href={abs(localePath('en'))} />
+<link rel="sitemap" href="/sitemap-index.xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={profile.firstName} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={url} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content={lang === 'sk' ? 'sk_SK' : 'en_US'} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+<script type="application/ld+json" set:html={JSON.stringify(person)} />
