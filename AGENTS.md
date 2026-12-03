@@ -54,8 +54,10 @@ When an agent starts the dev server, use background mode: `npx astro dev --backg
   from the CV are allowed.
 - **Never publish the source CV:** `*.pdf` is git-ignored. Never copy
   `Kópia súboru Zivotopis EN - anonymized.pdf` into `public/` and never commit it.
-- **Do not push and do not create a GitHub remote.** The site is developed locally until
-  Michal says it is finished.
+- **Remote:** a private GitHub repo named `portfolio` (`origin`). Push only when Michal asks.
+  Do not make it public and do not deploy to GitHub Pages until Michal says the site is
+  finished. Never push local `backup/*` branches.
+- **Commit identity:** use the GitHub noreply e-mail set in this repo's git config, never a personal address.
 - **Look:** dark theme only, with a clean sans-serif font (Inter). Do not use a terminal or monospace aesthetic,
   progress bars or flashy effects. Motion is limited to a subtle hover lift (≤3px) and the nav line growing,
   and it must be disabled under `prefers-reduced-motion`.
