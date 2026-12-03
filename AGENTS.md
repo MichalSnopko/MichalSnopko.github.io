@@ -78,4 +78,4 @@ When an agent starts the dev server, use background mode: `npx astro dev --backg
 - Communicate with Michal in **Slovak**. Write code, comments, commits and docs in English.
 - Prefer small, focused files. Follow the structure in the plan.
 - Write tests first for logic in `src/lib/` and for behaviour in e2e tests (see the plan's Review Focus).
-- Commit messages: conventional style (`feat:`, `fix:`, `chore:`, `docs:`).
+- Commit messages: conventional style (`feat:`, `fix:`, `chore:`, `docs:`). **No `Co-Authored-By` or other AI attribution trailers.**

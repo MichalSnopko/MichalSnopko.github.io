@@ -57,7 +57,17 @@ const { lang, sections } = Astro.props;
       menu.toggleAttribute('data-open', open);
     };
     btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+    const isOpen = () => btn.getAttribute('aria-expanded') === 'true';
     menu.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', () => set(false)));
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isOpen()) {
+        set(false);
+        btn.focus();
+      }
+    });
+    document.addEventListener('click', (e) => {
+      const header = btn.closest('header');
+      if (isOpen() && header && !header.contains(e.target as Node)) set(false);
+    });
   }
 </script>

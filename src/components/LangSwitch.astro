@@ -23,7 +23,9 @@ const other = otherLang(lang);
   document.querySelectorAll<HTMLAnchorElement>('[data-lang-switch]').forEach((a) => {
     a.addEventListener('click', () => {
       const base = a.getAttribute('href')!.split(/[?#]/)[0];
-      a.href = base + location.search + location.hash;
+      const current = document.querySelector<HTMLAnchorElement>('[data-section-nav] a[aria-current="true"]');
+      const hash = location.hash || (current && window.scrollY > 0 ? current.hash : '');
+      a.href = base + location.search + hash;
     });
   });
 </script>

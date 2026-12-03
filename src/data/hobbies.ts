@@ -11,7 +11,7 @@ export const hobbies: Hobby[] = [
     id: 'running',
     title: { en: 'Running', sk: 'Beh' },
     text: { en: 'My way to clear my head — and the occasional race.', sk: 'Môj spôsob, ako si vyčistiť hlavu — a občas aj preteky.', skDraft: true },
-    photo: '/images/hobbies/running-placeholder.svg', // TODO(michal): replace with a real running photo
+    photo: 'hobbies/running-placeholder.svg', // TODO(michal): replace with a real running photo
   },
   {
     id: 'hiking',

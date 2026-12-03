@@ -9,7 +9,7 @@ export const projects: Project[] = [
     name: 'MS-uikit',
     period: '2026',
     domain: 'devtools',
-    // TODO(michal): real description, GitHub URL and screenshot (public/images/projects/ms-uikit.png)
+    // TODO(michal): real description, GitHub URL and screenshot (src/assets/projects/ms-uikit.png → image: 'projects/ms-uikit.png')
     summary: draft(
       'My own UI kit — reusable, accessible components I build and document in my free time.',
       'Môj vlastný UI kit — znovupoužiteľné a prístupné komponenty, ktoré vo voľnom čase vyvíjam a dokumentujem.',
@@ -23,7 +23,7 @@ export const projects: Project[] = [
     name: 'HomeTogether',
     period: '2026',
     domain: 'personal-finance',
-    // TODO(michal): real description, GitHub URL and screenshot (public/images/projects/hometogether.png)
+    // TODO(michal): real description, GitHub URL and screenshot (src/assets/projects/hometogether.png → image: 'projects/hometogether.png')
     summary: draft(
       'A household finance tracker — shared budgets and expenses for the whole family.',
       'Aplikácia na sledovanie financií domácnosti — spoločné rozpočty a výdavky pre celú rodinu.',

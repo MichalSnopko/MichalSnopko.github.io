@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import type { Project } from '../../data/types';
+import { assetImage } from '../../lib/images';
 import { pick, t, type Lang } from '../../lib/i18n';
 import Tag from '../Tag.astro';
 import ProjectCover from './ProjectCover.astro';
@@ -18,7 +20,7 @@ const links = [
 ---
 <article data-project={p.id} data-tech={p.tech.join(' ')} class="lift flex flex-col rounded-2xl border border-line bg-surface p-3">
   {p.image ? (
-    <img src={p.image} alt={`${p.name} — screenshot`} loading="lazy" decoding="async" class={`w-full rounded-xl border border-line object-cover ${large ? 'h-40' : 'h-28'}`} />
+    <Image src={assetImage(p.image)} alt={`${p.name} — ${t(lang, 'projects.screenshot')}`} width={800} height={large ? 320 : 224} class={`w-full rounded-xl border border-line object-cover ${large ? 'h-40' : 'h-28'}`} />
   ) : (
     <ProjectCover domain={p.domain} name={p.name} tall={large} />
   )}

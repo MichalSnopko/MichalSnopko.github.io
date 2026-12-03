@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { SITE } from '../../src/config';
-import { aiExperiments, aiTools, aiWorkshop } from '../../src/data/ai';
+import { aiExperiments, aiExperimentTech, aiTools, aiWorkshop } from '../../src/data/ai';
 import { articles } from '../../src/data/articles';
 import { conferences } from '../../src/data/conferences';
 import { education, languages } from '../../src/data/education';
@@ -28,6 +28,8 @@ describe('tech registry', () => {
       ...skills.learning,
       ...jobs.flatMap((j) => j.tech),
       ...projects.flatMap((p) => p.tech),
+      ...aiTools.map((a) => a.tech),
+      ...aiExperimentTech,
     ];
     for (const id of all) expect(isTechId(id), id).toBe(true);
   });

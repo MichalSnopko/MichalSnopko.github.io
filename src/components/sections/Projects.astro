@@ -28,17 +28,21 @@ const more = tier('more');
     </div>
   )}
 
-  <div data-tier="selected">
-    <h3 class="mb-4 text-xs font-medium text-muted">{t(lang, 'projects.selected')}</h3>
-    <div class="grid gap-4 md:grid-cols-2">
-      {selected.map((p) => <ProjectCard project={p} lang={lang} />)}
+  {selected.length > 0 && (
+    <div data-tier="selected">
+      <h3 class="mb-4 text-xs font-medium text-muted">{t(lang, 'projects.selected')}</h3>
+      <div class="grid gap-4 md:grid-cols-2">
+        {selected.map((p) => <ProjectCard project={p} lang={lang} />)}
+      </div>
     </div>
-  </div>
+  )}
 
-  <div data-tier="more">
-    <h3 class="mb-4 text-xs font-medium text-muted">{t(lang, 'projects.more')}</h3>
-    <MoreProjects projects={more} lang={lang} />
-  </div>
+  {more.length > 0 && (
+    <div data-tier="more">
+      <h3 class="mb-4 text-xs font-medium text-muted">{t(lang, 'projects.more')}</h3>
+      <MoreProjects projects={more} lang={lang} />
+    </div>
+  )}
 </div>
 
 <script>
@@ -86,7 +90,17 @@ const more = tier('more');
       history.replaceState(null, '', url);
     };
 
+    root.addEventListener('keydown', (e) => {
+      const el = e.target as HTMLElement;
+      if (e.key === ' ' && el.getAttribute('role') === 'button' && el.tagName === 'A') {
+        e.preventDefault();
+        el.click();
+      }
+    });
+
     root.addEventListener('click', (e) => {
+      // Let the browser handle "open in new tab/window".
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;
       const target = (e.target as HTMLElement).closest<HTMLElement>('[data-tech], [data-filter-all], [data-filter-extra]');
       if (!target || !root.contains(target)) return;
       if (target.matches('[data-project]')) return;

@@ -41,7 +41,7 @@ All content lives in data files, not in components:
 - Technologies are ids from `src/lib/tech.ts`. To add a new one, add it there (the logo comes
   from [simple-icons](https://simpleicons.org) via its slug).
 - Optional things appear only when filled: Medium link, project demo/site links,
-  screenshots (`image`), hobby photos, articles.
+  screenshots (`image`), hobby photos, articles. Images live in `src/assets/` and are optimized by Astro.
 
 ### Still to fill in
 
@@ -52,7 +52,8 @@ grep -rn "skDraft: true" src | wc -l   # Slovak drafts left to rewrite
 
 Key items: real surname, e-mail and links in `src/config.ts` / `src/data/profile.ts`;
 MS-uikit and HomeTogether descriptions, GitHub URLs and screenshots
-(`public/images/projects/…`); a running photo (`public/images/hobbies/…`); confirming the
+(`src/assets/projects/…`, referenced as `image: 'projects/<file>'`); a running photo
+(`src/assets/hobbies/…`, referenced as `photo: 'hobbies/<file>'`); confirming the
 core-stack start years.
 
 ### CV download button

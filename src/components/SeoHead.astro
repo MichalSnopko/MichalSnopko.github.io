@@ -18,7 +18,8 @@ const sameAs = [SITE.links.github, SITE.links.linkedin, SITE.links.medium].filte
 const person = {
   '@context': 'https://schema.org',
   '@type': 'Person',
-  name: `${profile.firstName} ${profile.surname}`,
+  // 'Surname' is the placeholder until Michal fills in his real one.
+  name: profile.surname && profile.surname !== 'Surname' ? `${profile.firstName} ${profile.surname}` : profile.firstName,
   jobTitle: pick(profile.title, lang),
   url,
   sameAs,

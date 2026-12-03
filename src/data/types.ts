@@ -33,7 +33,7 @@ export type Project = {
   bullets?: Localized[];
   tech: TechId[];
   links?: { github?: string; demo?: string; site?: string };
-  /** Path under public/ to a screenshot. */
+  /** Screenshot in src/assets, e.g. 'projects/ms-uikit.png' (optimized by Astro). */
   image?: string;
 };
 
@@ -43,7 +43,7 @@ export type Hobby = {
   id: 'running' | 'hiking' | 'sport' | 'cooking' | 'learning';
   title: Localized;
   text: Localized;
-  /** Path under public/. */
+  /** Photo in src/assets, e.g. 'hobbies/running.jpg' (optimized by Astro). */
   photo?: string;
 };
 export type Education = { period: string; school: Localized; field: Localized };

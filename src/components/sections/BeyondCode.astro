@@ -1,6 +1,8 @@
 ---
 import { family, hobbies } from '../../data/hobbies';
+import { Image } from 'astro:assets';
 import type { Hobby } from '../../data/types';
+import { assetImage } from '../../lib/images';
 import { pick, type Lang } from '../../lib/i18n';
 
 interface Props {
@@ -21,7 +23,7 @@ const ICONS: Record<Hobby['id'], string> = {
     {hobbies.map((h) => (
       <li data-hobby={h.id} class={`lift flex flex-col overflow-hidden rounded-2xl border border-line bg-surface ${h.photo ? 'col-span-2 sm:col-span-1' : ''}`}>
         {h.photo && (
-          <img src={h.photo} alt={pick(h.title, lang)} loading="lazy" decoding="async" width="400" height="240" class="h-28 w-full object-cover" />
+          <Image src={assetImage(h.photo)} alt={pick(h.title, lang)} width={400} height={240} class="h-28 w-full object-cover" />
         )}
         <div class="p-4">
           {!h.photo && (
