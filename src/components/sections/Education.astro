@@ -1,0 +1,30 @@
+---
+import { education, languages } from '../../data/education';
+import { pick, t, type Lang } from '../../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+<div class="grid gap-6 md:grid-cols-[2fr_1fr]">
+  <ol class="space-y-2">
+    {education.map((e) => (
+      <li class="grid gap-1 rounded-xl p-4 sm:grid-cols-[120px_1fr] sm:gap-4">
+        <p class="pt-0.5 text-xs font-medium tracking-wide text-muted uppercase">{e.period}</p>
+        <div>
+          <h3 class="font-semibold text-heading">{pick(e.field, lang)}</h3>
+          <p class="text-sm">{pick(e.school, lang)}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+  <div class="rounded-2xl border border-line bg-surface p-5">
+    <h3 class="mb-3 text-xs font-medium text-muted">{t(lang, 'education.languages')}</h3>
+    <ul class="space-y-2 text-sm">
+      {languages.map((l) => (
+        <li class="flex justify-between gap-4"><span class="text-heading">{pick(l.name, lang)}</span><span>{pick(l.level, lang)}</span></li>
+      ))}
+    </ul>
+  </div>
+</div>

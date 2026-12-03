@@ -9,6 +9,11 @@ import About from './sections/About.astro';
 import AiWorkflow from './sections/AiWorkflow.astro';
 import Experience from './sections/Experience.astro';
 import Projects from './sections/Projects.astro';
+import Articles from './sections/Articles.astro';
+import BeyondCode from './sections/BeyondCode.astro';
+import Conferences from './sections/Conferences.astro';
+import Contact from './sections/Contact.astro';
+import Education from './sections/Education.astro';
 import TechStack from './sections/TechStack.astro';
 import { SECTIONS, type SectionId } from './sections/index';
 
@@ -17,7 +22,9 @@ interface Props {
 }
 const { lang } = Astro.props;
 const sections: SectionId[] = SECTIONS.filter((s) => s !== 'articles' || articles.length > 0);
-const CONTENT: Partial<Record<SectionId, any>> = { about: About, stack: TechStack, ai: AiWorkflow, experience: Experience, projects: Projects };
+const CONTENT: Record<SectionId, (props: { lang: Lang }) => unknown> = { about: About, stack: TechStack, ai: AiWorkflow, experience: Experience, projects: Projects,
+  conferences: Conferences, articles: Articles, beyond: BeyondCode, education: Education, contact: Contact,
+};
 ---
 <BaseLayout lang={lang} title={t(lang, 'meta.title')} description={t(lang, 'meta.description')}>
   <MobileHeader slot="mobile-header" lang={lang} sections={sections} />
@@ -26,7 +33,7 @@ const CONTENT: Partial<Record<SectionId, any>> = { about: About, stack: TechStac
     <Section id={id} lang={lang}>
       {(() => {
         const Content = CONTENT[id];
-        return Content ? <Content lang={lang} /> : <div class="min-h-[40vh]" />;
+        return <Content lang={lang} />;
       })()}
     </Section>
   ))}

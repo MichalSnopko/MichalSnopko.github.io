@@ -1,0 +1,21 @@
+---
+import { SITE } from '../../config';
+import { t, type Lang } from '../../lib/i18n';
+import SocialLinks from '../SocialLinks.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+<div class="rounded-2xl border border-line bg-gradient-to-br from-accent-1/10 via-surface to-accent-2/10 p-6 sm:p-8">
+  <p class="max-w-xl text-lg text-heading">{t(lang, 'contact.text')}</p>
+  <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+    <a href={`mailto:${SITE.email}`} class="inline-flex items-center gap-2 rounded-full bg-heading px-4 py-2 text-sm font-semibold text-bg transition-transform hover:-translate-y-0.5">
+      {t(lang, 'contact.email')} →
+    </a>
+    <span class="text-sm">{SITE.email}</span>
+  </div>
+  <div class="mt-5"><SocialLinks /></div>
+</div>
+<p class="mt-12 text-xs text-muted">{t(lang, 'footer.built')}</p>

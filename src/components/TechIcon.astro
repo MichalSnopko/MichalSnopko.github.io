@@ -19,7 +19,7 @@ function isTooDark(hex: string): boolean {
 }
 const fill = icon && !isTooDark(icon.hex) ? icon.hex : 'var(--color-heading)';
 const initials = name.replace(/[^A-Za-z0-9 ]/g, '').split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase();
-const a11y = decorative ? { 'aria-hidden': 'true' } : { role: 'img', 'aria-label': name };
+const a11y = decorative ? { 'aria-hidden': 'true' as const } : { role: 'img', 'aria-label': name };
 ---
 {icon ? (
   <svg {...a11y} viewBox="0 0 24 24" width={size} height={size} class={`shrink-0 ${className}`} fill={fill}>

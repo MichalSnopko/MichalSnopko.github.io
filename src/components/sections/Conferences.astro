@@ -1,0 +1,18 @@
+---
+import { conferences } from '../../data/conferences';
+import { pick, type Lang } from '../../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+<ul class="grid gap-4 md:grid-cols-2">
+  {conferences.map((c) => (
+    <li data-conference class="lift rounded-2xl border border-line bg-surface p-5">
+      <p class="text-xs font-medium tracking-wide text-muted uppercase">{c.year}{c.place && ` · ${c.place}`}</p>
+      <h3 class="mt-1 font-semibold text-heading">{c.name}</h3>
+      <p class="mt-2 text-sm leading-relaxed">{pick(c.takeaway, lang)}</p>
+    </li>
+  ))}
+</ul>

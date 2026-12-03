@@ -1,0 +1,38 @@
+---
+import { family, hobbies } from '../../data/hobbies';
+import type { Hobby } from '../../data/types';
+import { pick, type Lang } from '../../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const ICONS: Record<Hobby['id'], string> = {
+  running: 'M13 4a2 2 0 1 0 0-.01M9 21l2-6 3 3v3m-4-9 2-3 4 3 3-1M7 11l2-2h4',
+  hiking: 'M3 20 9 9l4 6 3-4 5 9H3Z',
+  sport: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 0v18M3 12h18M5.6 5.6c3.5 3.5 9.3 3.5 12.8 0M5.6 18.4c3.5-3.5 9.3-3.5 12.8 0',
+  cooking: 'M6 14h12v3a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4v-3Zm-2 0h16M9 10c0-2 2-2 2-4m3 4c0-2 2-2 2-4',
+  learning: 'M4 5h7a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4V5Zm16 0h-7a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h7V5Z',
+};
+---
+<div class="space-y-6">
+  <p class="max-w-2xl leading-relaxed">{pick(family, lang)}</p>
+  <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
+    {hobbies.map((h) => (
+      <li data-hobby={h.id} class={`lift flex flex-col overflow-hidden rounded-2xl border border-line bg-surface ${h.photo ? 'col-span-2 sm:col-span-1' : ''}`}>
+        {h.photo && (
+          <img src={h.photo} alt={pick(h.title, lang)} loading="lazy" decoding="async" width="400" height="240" class="h-28 w-full object-cover" />
+        )}
+        <div class="p-4">
+          {!h.photo && (
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="mb-3 text-tag-fg">
+              <path d={ICONS[h.id]} />
+            </svg>
+          )}
+          <h3 class="font-semibold text-heading">{pick(h.title, lang)}</h3>
+          <p class="mt-1 text-sm">{pick(h.text, lang)}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</div>
