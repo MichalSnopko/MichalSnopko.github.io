@@ -12,7 +12,8 @@ Status: approved by Michal on 2026-12-03 ("tak potom oboje"). He wants both the 
   - Fullstack uses an indigo→pink gradient border with heading-colour text. Gradient text was dropped for contrast (review ruling).
   - Backend is neutral.
   - The label is localized.
-- **Switch:** a segmented control `All · Frontend · Fullstack` above the tech chips, in `role="group"`.
+- **Update (same day):** Michal decided to keep only the badges for now, so the switch below is **not built**. It is kept here for a possible later iteration.
+- **Switch (deferred):** a segmented control `All · Frontend · Fullstack` above the tech chips, in `role="group"`.
   - Buttons use `aria-pressed`.
   - The selection is stored in the URL as `?focus=frontend|fullstack` and combines with `?tech=` as an AND.
   - "All" clears only the focus. The tech "All" chip clears only the tech.

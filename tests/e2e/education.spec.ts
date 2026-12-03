@@ -46,3 +46,10 @@ test('education is introduced by a divider and shown as cards', async ({ page })
   await expect(page.locator('#experience [data-edu-divider]')).toHaveText(/vzdelanie/i);
   await expect(page.locator('#experience [data-edu] [data-edu-card]')).toHaveCount(2);
 });
+
+test('education cards have a plain surface, no gradient', async ({ page }) => {
+  await page.goto('/');
+  for (const card of await page.locator('#experience [data-edu-card]').all()) {
+    expect(await card.evaluate((el) => getComputedStyle(el).backgroundImage)).toBe('none');
+  }
+});

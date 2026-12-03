@@ -6,22 +6,9 @@ export function parseTechParam(search: string): TechId | null {
   return value && isTechId(value) ? value : null;
 }
 
-export type FocusFilter = 'frontend' | 'fullstack';
-
-/** Reads `?focus=frontend|fullstack` from a search string; anything else → null. */
-export function parseFocusParam(search: string): FocusFilter | null {
-  const value = new URLSearchParams(search).get('focus')?.trim();
-  return value === 'frontend' || value === 'fullstack' ? value : null;
-}
-
-/** Projects matching `tech` AND `focus`; a `null` filter is ignored. */
-export function filterProjects<T extends { tech: readonly TechId[]; focus?: string }>(
-  items: T[],
-  tech: TechId | null,
-  focus: FocusFilter | null = null,
-): T[] {
-  if (!tech && !focus) return items;
-  return items.filter((p) => (!tech || p.tech.includes(tech)) && (!focus || p.focus === focus));
+/** Projects that use `tech`; `null` returns the input unchanged. */
+export function filterProjects<T extends { tech: readonly TechId[] }>(items: T[], tech: TechId | null): T[] {
+  return tech ? items.filter((p) => p.tech.includes(tech)) : items;
 }
 
 /** Unique techs across items, most used first, ties by display name. */
