@@ -78,7 +78,7 @@ describe('content', () => {
   });
   test('four jobs, newest first', () => {
     expect(jobs).toHaveLength(4);
-    expect(jobs[0].company).toBe('Prvá stavebná sporiteľňa');
+    expect(jobs[0].companyId).toBe('pss');
     expect(jobs[0].period.to).toBe('present');
   });
   test('four conferences', () => {

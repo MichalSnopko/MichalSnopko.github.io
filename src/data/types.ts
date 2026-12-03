@@ -1,3 +1,4 @@
+import type { CompanyId } from './companies';
 import type { TechId } from '../lib/tech';
 
 /** User-facing prose in both languages. `sk` falls back to `en`. `skDraft` = Slovak written by an agent, to be rewritten by Michal. */
@@ -6,7 +7,7 @@ export type Localized = { en: string; sk?: string; skDraft?: boolean };
 export type Job = {
   period: { from: number; to: number | 'present' };
   role: Localized;
-  company: string;
+  companyId: CompanyId;
   bullets: Localized[];
   tech: TechId[];
 };

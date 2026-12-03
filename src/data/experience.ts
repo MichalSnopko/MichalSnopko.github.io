@@ -5,7 +5,7 @@ export const jobs: Job[] = [
   {
     period: { from: 2026, to: 'present' },
     role: draft('Fullstack Developer / Analyst', 'Fullstack developer / analytik'),
-    company: 'Prvá stavebná sporiteľňa',
+    companyId: 'pss',
     bullets: [
       draft('Migration of enterprise Angular applications to newer versions.', 'Migrácia podnikových Angular aplikácií na novšie verzie.'),
       draft('Development and maintenance of large-scale fintech applications with Spring Boot and Angular.', 'Vývoj a údržba rozsiahlych fintech aplikácií v Spring Boote a Angulari.'),
@@ -16,7 +16,7 @@ export const jobs: Job[] = [
   {
     period: { from: 2021, to: 2026 },
     role: draft('Frontend Developer · Team Lead', 'Frontend developer · team lead'),
-    company: 'CoreTEQ Technology s.r.o.',
+    companyId: 'coreteq',
     bullets: [
       draft('Development of large-scale Angular applications in an agile environment.', 'Vývoj rozsiahlych Angular aplikácií v agilnom prostredí.'),
       draft('Design and implementation of reusable, custom UI components.', 'Návrh a implementácia znovupoužiteľných UI komponentov na mieru.'),
@@ -28,7 +28,7 @@ export const jobs: Job[] = [
   {
     period: { from: 2019, to: 2021 },
     role: draft('Fullstack Developer', 'Fullstack developer'),
-    company: 'CoreTEQ Technology s.r.o.',
+    companyId: 'coreteq',
     bullets: [
       draft('Angular frontends and Spring Boot backend services.', 'Angular frontendy a backendové služby v Spring Boote.'),
       draft('Design of REST APIs and OpenAPI (Swagger) specifications.', 'Návrh REST API a OpenAPI (Swagger) špecifikácií.'),
@@ -39,7 +39,7 @@ export const jobs: Job[] = [
   {
     period: { from: 2017, to: 2019 },
     role: draft('Java Developer', 'Java developer'),
-    company: 'CoreTEQ Technology s.r.o.',
+    companyId: 'coreteq',
     bullets: [
       draft('Backend development in Java and Spring Boot with REST-based integrations.', 'Backendový vývoj v Jave a Spring Boote s integráciami cez REST.'),
       draft('Design of data models and DTO structures for API communication.', 'Návrh dátových modelov a DTO štruktúr pre komunikáciu cez API.'),
