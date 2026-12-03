@@ -46,6 +46,10 @@ describe('tech registry', () => {
     for (const id of ['angular', 'angularjs', 'signals'] as const) expect(techLogoFile(id), id).toBe('tech/angular.svg');
     expect(() => assetImage('tech/angular.svg')).not.toThrow();
   });
+  test('Java uses the coffee-cup logo, not the Duke mascot', () => {
+    expect(techLogoFile('java')).toBe('tech/java.svg');
+    expect(() => assetImage('tech/java.svg')).not.toThrow();
+  });
   test('Junie uses its official logo file', () => {
     expect(techLogoFile('junie')).toBe('tech/junie.svg');
     expect(() => assetImage(techLogoFile('junie')!)).not.toThrow();

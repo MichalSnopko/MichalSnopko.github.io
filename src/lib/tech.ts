@@ -36,7 +36,7 @@ export const TECH = {
   freemarker: { name: 'FreeMarker', icon: null },
   markdown: { name: 'Markdown', icon: 'markdown' },
   figma: { name: 'Figma', icon: 'figma' },
-  java: { name: 'Java', icon: 'openjdk' },
+  java: { name: 'Java', icon: 'openjdk', logo: 'tech/java.svg' },
   'spring-boot': { name: 'Spring Boot', icon: 'springboot' },
   'spring-security': { name: 'Spring Security', icon: 'springsecurity' },
   'spring-ai': { name: 'Spring AI', icon: 'spring' },
