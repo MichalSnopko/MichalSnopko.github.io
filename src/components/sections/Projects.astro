@@ -50,6 +50,9 @@ const more = tier('more');
     const empty = root.querySelector<HTMLElement>('[data-empty]');
     const allBtn = root.querySelector<HTMLElement>('[data-filter-all]');
     const barChips = Array.from(root.querySelectorAll<HTMLElement>('[data-filter-bar] [data-tech]'));
+    const extra = root.querySelector<HTMLButtonElement>('[data-filter-extra]');
+    const nameOf = (tech: string) =>
+      root.querySelector<HTMLElement>(`[data-tech="${CSS.escape(tech)}"]:not([data-project])`)?.textContent?.trim() || tech;
     const known = new Set(items.flatMap((el) => (el.dataset.tech ?? '').split(' ')));
     const techOf = (el: HTMLElement) => (el.dataset.tech ?? '').split(' ');
 
@@ -66,6 +69,13 @@ const more = tier('more');
       if (empty) empty.hidden = items.some((el) => !el.hidden);
       allBtn?.setAttribute('aria-pressed', String(!tech));
       for (const c of barChips) c.setAttribute('aria-pressed', String(c.dataset.tech === tech));
+      // Active tech not in the bar (e.g. picked from a card tag): show it as a removable chip.
+      if (extra) {
+        const outside = !!tech && !barChips.some((c) => c.dataset.tech === tech);
+        extra.hidden = !outside;
+        extra.setAttribute('aria-pressed', String(outside));
+        extra.textContent = outside ? `${nameOf(tech!)} ×` : '';
+      }
     };
 
     const setUrl = (tech: string | null) => {
@@ -77,11 +87,12 @@ const more = tier('more');
     };
 
     root.addEventListener('click', (e) => {
-      const target = (e.target as HTMLElement).closest<HTMLElement>('[data-tech], [data-filter-all]');
+      const target = (e.target as HTMLElement).closest<HTMLElement>('[data-tech], [data-filter-all], [data-filter-extra]');
       if (!target || !root.contains(target)) return;
       if (target.matches('[data-project]')) return;
       e.preventDefault();
-      const tech = target.hasAttribute('data-filter-all') ? null : (target.dataset.tech ?? null);
+      const clear = target.hasAttribute('data-filter-all') || target.hasAttribute('data-filter-extra');
+      const tech = clear ? null : (target.dataset.tech ?? null);
       apply(tech);
       setUrl(tech);
       if (!target.closest('[data-filter-bar]')) {

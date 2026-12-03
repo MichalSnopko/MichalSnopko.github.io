@@ -16,6 +16,6 @@ const { lang } = Astro.props;
     </a>
     <span class="text-sm">{SITE.email}</span>
   </div>
-  <div class="mt-5"><SocialLinks /></div>
+  <div class="mt-5"><SocialLinks email={false} /></div>
 </div>
 <p class="mt-12 text-xs text-muted">{t(lang, 'footer.built')}</p>

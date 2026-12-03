@@ -17,4 +17,10 @@ const chips = techsInUse(projects).slice(0, 16);
     class="inline-flex items-center rounded-full border border-line bg-surface px-3 py-1 text-xs font-medium text-heading/90 transition-colors hover:border-accent-1 aria-pressed:border-accent-1 aria-pressed:bg-tag-bg"
   >{t(lang, 'projects.filterAll')}</a>
   {chips.map((id) => <TechChip id={id} asFilter />)}
+  <button
+    type="button"
+    data-filter-extra
+    hidden
+    class="inline-flex items-center gap-1.5 rounded-full border border-accent-1 bg-tag-bg px-3 py-1 text-xs font-medium text-heading"
+  ></button>
 </div>
