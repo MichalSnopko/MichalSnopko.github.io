@@ -1,0 +1,113 @@
+<h2>Ktorým smerom pôjdeme vizuálne?</h2>
+<p class="subtitle">4 rôzne smery pre úvodnú stránku. Nejde o detaily, ale o celkový pocit. Klikni na ten, ktorý sa ti najviac páči. Pokojne napíš aj „A, ale s farbami z B“.</p>
+
+<div class="cards">
+
+  <!-- A: Minimal typographic -->
+  <div class="card" data-choice="a" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding:0">
+      <div style="background:#fafaf7;color:#1a1a1a;padding:22px 24px;height:300px;font-family:Georgia,serif;box-sizing:border-box;overflow:hidden">
+        <div style="display:flex;justify-content:space-between;font-family:system-ui,sans-serif;font-size:11px;color:#666">
+          <span style="font-weight:600;color:#1a1a1a">michal.dev</span>
+          <span>Work · Projects · Contact &nbsp; <b>EN</b>/SK</span>
+        </div>
+        <div style="margin-top:46px;font-size:30px;line-height:1.15;letter-spacing:-0.5px">Frontend developer<br>who also speaks <i>Java</i>.</div>
+        <div style="margin-top:14px;font-family:system-ui,sans-serif;font-size:12px;color:#555;max-width:300px">I build fast, accessible interfaces — and the backends and pipelines behind them.</div>
+        <div style="margin-top:18px;font-family:system-ui,sans-serif;font-size:12px"><span style="border-bottom:1px solid #1a1a1a">Download CV ↓</span> &nbsp;&nbsp; <span style="color:#666">GitHub · LinkedIn</span></div>
+        <div style="margin-top:28px;border-top:1px solid #e3e3dc;padding-top:10px;font-family:system-ui,sans-serif;font-size:11px;color:#888">2023 — now &nbsp; Senior Frontend Dev, Company</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A · Minimalistický, typografický</h3>
+      <p>Svetlý, veľa priestoru, výrazné písmo. Pôsobí seriózne a „dospelo“ a recruiter sa v ňom hneď zorientuje. Je to bezpečná voľba, ale môže splynúť s davom.</p>
+    </div>
+  </div>
+
+  <!-- B: Dark developer / terminal -->
+  <div class="card" data-choice="b" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding:0">
+      <div style="background:#0d1117;color:#c9d1d9;padding:22px 24px;height:300px;font-family:ui-monospace,Menlo,monospace;box-sizing:border-box;overflow:hidden">
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:#8b949e">
+          <span style="color:#3fb950">~/michal</span>
+          <span>./work ./projects ./contact &nbsp; [en|sk]</span>
+        </div>
+        <div style="margin-top:36px;font-size:12px;color:#8b949e">$ whoami</div>
+        <div style="margin-top:6px;font-size:24px;color:#f0f6fc;font-family:system-ui,sans-serif;font-weight:700">Michal — Frontend &amp; Java dev</div>
+        <div style="margin-top:8px;font-size:12px;color:#8b949e">$ cat stack.txt</div>
+        <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;font-size:11px">
+          <span style="border:1px solid #30363d;padding:2px 8px;border-radius:12px">TypeScript</span>
+          <span style="border:1px solid #30363d;padding:2px 8px;border-radius:12px">React</span>
+          <span style="border:1px solid #30363d;padding:2px 8px;border-radius:12px">Java/Spring</span>
+          <span style="border:1px solid #30363d;padding:2px 8px;border-radius:12px">Docker</span>
+          <span style="border:1px solid #30363d;padding:2px 8px;border-radius:12px">CI/CD</span>
+        </div>
+        <div style="margin-top:22px;font-size:12px"><span style="background:#238636;color:#fff;padding:5px 12px;border-radius:6px">cv.pdf ↓</span> &nbsp; <span style="color:#58a6ff">github</span> · <span style="color:#58a6ff">linkedin</span></div>
+        <div style="margin-top:20px;font-size:12px;color:#3fb950">$ <span style="background:#c9d1d9;color:#c9d1d9">_</span></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B · Tmavý, „developerský“</h3>
+      <p>Prvky terminálu a monospace písmo. Hneď je jasné, že ide o vývojára, a v komunite to dobre zaberá. Recruitera mimo IT to však môže trochu odradiť a ľahko z toho je klišé.</p>
+    </div>
+  </div>
+
+  <!-- C: Bento grid -->
+  <div class="card" data-choice="c" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding:0">
+      <div style="background:#f1f0fb;padding:16px;height:300px;font-family:system-ui,sans-serif;box-sizing:border-box;overflow:hidden">
+        <div style="display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:118px 70px 70px;gap:8px">
+          <div style="grid-row:span 2;background:linear-gradient(135deg,#5b47e0,#9b5de5);color:#fff;border-radius:14px;padding:14px">
+            <div style="width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.35)"></div>
+            <div style="margin-top:12px;font-weight:700;font-size:18px">Hi, I'm Michal</div>
+            <div style="font-size:11px;opacity:.85;margin-top:4px">Frontend · Java · learning DevOps</div>
+            <div style="margin-top:14px;font-size:11px;background:#fff;color:#5b47e0;display:inline-block;padding:4px 10px;border-radius:10px;font-weight:600">Download CV</div>
+          </div>
+          <div style="background:#fff;border-radius:14px;padding:10px;font-size:11px"><b>Project X</b><div style="color:#777;margin-top:4px">React · Vite</div><div style="height:40px;background:#e8e6f7;border-radius:8px;margin-top:8px"></div></div>
+          <div style="background:#fff;border-radius:14px;padding:10px;font-size:11px"><b>Project Y</b><div style="color:#777;margin-top:4px">Spring · Docker</div><div style="height:40px;background:#e8e6f7;border-radius:8px;margin-top:8px"></div></div>
+          <div style="background:#1a1a2e;color:#fff;border-radius:14px;padding:10px;font-size:11px"><b>5+ yrs</b><div style="opacity:.7">experience</div></div>
+          <div style="background:#fff;border-radius:14px;padding:10px;font-size:11px"><b>GitHub</b><div style="color:#777">42 repos</div></div>
+          <div style="grid-column:span 2;background:#fff;border-radius:14px;padding:10px;font-size:11px"><b>Latest article</b><div style="color:#777">on Medium →</div></div>
+          <div style="background:#fff;border-radius:14px;padding:10px;font-size:11px"><b>EN / SK</b><div style="color:#777">LinkedIn</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C · „Bento“ mriežka kariet</h3>
+      <p>Všetko na jednej obrazovke v dlaždiciach: profil, projekty, štatistiky, odkazy. Pôsobí moderne a hravo a dobre sa zdieľa ako screenshot. Na mobile je však dlhá a pri veľa obsahu môže byť preplnená.</p>
+    </div>
+  </div>
+
+  <!-- D: Split sidebar -->
+  <div class="card" data-choice="d" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding:0">
+      <div style="background:#0f172a;color:#94a3b8;height:300px;font-family:system-ui,sans-serif;display:flex;box-sizing:border-box;overflow:hidden">
+        <div style="width:46%;padding:24px 18px 24px 24px">
+          <div style="color:#e2e8f0;font-size:22px;font-weight:700">Michal</div>
+          <div style="color:#cbd5e1;font-size:12px;margin-top:4px">Frontend &amp; Java Developer</div>
+          <div style="font-size:11px;margin-top:8px;line-height:1.5">I build accessible, pixel-perfect web apps.</div>
+          <div style="margin-top:22px;font-size:10px;letter-spacing:1px;line-height:2.2">
+            <div style="color:#e2e8f0">━━━ ABOUT</div><div>── EXPERIENCE</div><div>── PROJECTS</div><div>── ARTICLES</div>
+          </div>
+          <div style="margin-top:18px;font-size:11px">GH · in · M &nbsp;&nbsp; <b style="color:#e2e8f0">EN</b>/SK</div>
+        </div>
+        <div style="flex:1;padding:24px 18px;font-size:11px;line-height:1.5">
+          <div style="background:rgba(45,212,191,.06);border-radius:8px;padding:10px">
+            <div style="font-size:9px;color:#64748b">2023 — PRESENT</div>
+            <div style="color:#e2e8f0;font-weight:600">Senior Frontend · Company</div>
+            <div style="margin-top:6px;display:flex;gap:4px;flex-wrap:wrap"><span style="background:rgba(45,212,191,.12);color:#5eead4;padding:1px 7px;border-radius:10px;font-size:10px">React</span><span style="background:rgba(45,212,191,.12);color:#5eead4;padding:1px 7px;border-radius:10px;font-size:10px">TS</span></div>
+          </div>
+          <div style="padding:10px">
+            <div style="font-size:9px;color:#64748b">2020 — 2023</div>
+            <div style="color:#e2e8f0;font-weight:600">Java Developer · Company</div>
+          </div>
+          <div style="padding:10px;color:#5eead4">View full résumé →</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>D · Dvojstĺpcový so sidebarom</h3>
+      <p>Vľavo je fixne meno, navigácia a odkazy, vpravo sa posúva obsah. Funguje ako interaktívne CV, je veľmi prehľadné a recruiter vidí kontakt stále. Tento štýl je medzi vývojármi dosť rozšírený.</p>
+    </div>
+  </div>
+
+</div>

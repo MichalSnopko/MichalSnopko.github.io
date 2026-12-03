@@ -1,0 +1,116 @@
+<style>
+  .ts{font-family:"Inter",system-ui,sans-serif;background:#0f1115;color:#9aa0aa;font-size:13px;line-height:1.55;padding:32px 36px}
+  .ts .h{color:#f4f4f5}
+  .ts .sec{font-size:12px;font-weight:600;color:#f4f4f5;margin-bottom:14px}
+  .ts img{width:22px;height:22px;display:block}
+  .ts .lift{transition:transform .2s,border-color .2s,box-shadow .2s}
+  .ts .lift:hover{transform:translateY(-3px);border-color:#6366f1;box-shadow:0 10px 26px -12px rgba(99,102,241,.6)}
+  /* A */
+  .colA{background:#171a21;border:1px solid #23262e;border-radius:14px;padding:14px}
+  .colA .t{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:8px;transition:background .2s}
+  .colA .t:hover{background:#1f232c}
+  .colA .t img{width:20px;height:20px}
+  /* C */
+  .big{background:#171a21;border:1px solid #23262e;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+  .big img{width:34px;height:34px}
+  .lvl{height:4px;border-radius:2px;background:#23262e;overflow:hidden}
+  .lvl span{display:block;height:100%;background:linear-gradient(90deg,#6366f1,#ec4899)}
+  .chip{display:inline-flex;align-items:center;gap:7px;background:#171a21;border:1px solid #23262e;border-radius:999px;padding:5px 12px 5px 8px;margin:0 6px 8px 0;color:#d4d4d8;font-size:12px}
+  .chip img{width:16px;height:16px}
+  .learn{border-style:dashed;border-color:#3b3f4a}
+  /* B */
+  .side-ic{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .side-ic span{width:38px;height:38px;border-radius:10px;background:#171a21;border:1px solid #23262e;display:flex;align-items:center;justify-content:center}
+  .side-ic img{width:20px;height:20px}
+  .marq{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+  .marq-in{display:inline-flex;gap:12px;animation:mq 22s linear infinite}
+  @keyframes mq{to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){.marq-in{animation:none}}
+</style>
+
+<h2>Verzia 1 a výrazné technológie: ako ich ukázať?</h2>
+<p class="subtitle">Tri spôsoby, všetky v štýle verzie 1. Logá sa načítavajú z internetu. Zoznam technológií je zatiaľ môj odhad a skutočný mi dodáš ty.</p>
+
+<!-- ================= A ================= -->
+<div class="mockup" data-choice="a-columns" onclick="toggleSelect(this)" style="cursor:pointer">
+  <div class="mockup-header">A · Samostatná sekcia „Tech stack“ rozdelená do troch stĺpcov</div>
+  <div class="mockup-body" style="padding:0">
+    <div class="ts">
+      <div class="sec">Tech stack</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px">
+        <div class="colA lift">
+          <div class="h" style="font-weight:600;margin-bottom:6px">Frontend</div>
+          <div class="t"><img src="https://cdn.simpleicons.org/typescript" alt=""><span class="h">TypeScript</span></div>
+          <div class="t"><img src="https://cdn.simpleicons.org/react" alt=""><span class="h">React</span></div>
+          <div class="t"><img src="https://cdn.simpleicons.org/css" alt=""><span class="h">CSS / Sass</span></div>
+          <div class="t"><img src="https://cdn.simpleicons.org/vite" alt=""><span class="h">Vite</span></div>
+        </div>
+        <div class="colA lift">
+          <div class="h" style="font-weight:600;margin-bottom:6px">Backend</div>
+          <div class="t"><img src="https://cdn.simpleicons.org/openjdk/white" alt=""><span class="h">Java</span></div>
+          <div class="t"><img src="https://cdn.simpleicons.org/springboot" alt=""><span class="h">Spring Boot</span></div>
+          <div class="t"><img src="https://cdn.simpleicons.org/postgresql" alt=""><span class="h">PostgreSQL</span></div>
+        </div>
+        <div class="colA lift">
+          <div class="h" style="font-weight:600;margin-bottom:6px">DevOps <span style="font-size:10px;font-weight:500;color:#a5b4fc;background:rgba(99,102,241,.14);padding:1px 7px;border-radius:999px;margin-left:4px">learning</span></div>
+          <div class="t"><img src="https://cdn.simpleicons.org/docker" alt=""><span class="h">Docker</span></div>
+          <div class="t"><img src="https://cdn.simpleicons.org/githubactions" alt=""><span class="h">GitHub Actions</span></div>
+          <div class="t"><img src="https://cdn.simpleicons.org/linux/white" alt=""><span class="h">Linux</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="subtitle" style="margin:6px 0 26px">Prehľadné a recruiter hneď vidí, čo patrí kam. Je to klasika, ktorá funguje.</p>
+
+<!-- ================= C ================= -->
+<div class="mockup" data-choice="c-tiers" onclick="toggleSelect(this)" style="cursor:pointer">
+  <div class="mockup-header">B · Hlavné technológie ako veľké dlaždice, ostatné ako štítky</div>
+  <div class="mockup-body" style="padding:0">
+    <div class="ts">
+      <div class="sec">Core stack</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
+        <div class="big lift"><img src="https://cdn.simpleicons.org/typescript" alt=""><div><div class="h" style="font-weight:600">TypeScript</div><div style="font-size:11px">5 years</div></div><div class="lvl"><span style="width:92%"></span></div></div>
+        <div class="big lift"><img src="https://cdn.simpleicons.org/react" alt=""><div><div class="h" style="font-weight:600">React</div><div style="font-size:11px">5 years</div></div><div class="lvl"><span style="width:90%"></span></div></div>
+        <div class="big lift"><img src="https://cdn.simpleicons.org/css" alt=""><div><div class="h" style="font-weight:600">CSS</div><div style="font-size:11px">6 years</div></div><div class="lvl"><span style="width:88%"></span></div></div>
+        <div class="big lift"><img src="https://cdn.simpleicons.org/openjdk/white" alt=""><div><div class="h" style="font-weight:600">Java</div><div style="font-size:11px">4 years</div></div><div class="lvl"><span style="width:75%"></span></div></div>
+      </div>
+      <div style="margin-top:18px;font-size:11px;color:#6b7080;margin-bottom:8px">Also working with</div>
+      <span class="chip"><img src="https://cdn.simpleicons.org/vite" alt="">Vite</span><span class="chip"><img src="https://cdn.simpleicons.org/sass" alt="">Sass</span><span class="chip"><img src="https://cdn.simpleicons.org/springboot" alt="">Spring Boot</span><span class="chip"><img src="https://cdn.simpleicons.org/postgresql" alt="">PostgreSQL</span><span class="chip"><img src="https://cdn.simpleicons.org/storybook" alt="">Storybook</span>
+      <div style="margin-top:8px;font-size:11px;color:#6b7080;margin-bottom:8px">Currently learning</div>
+      <span class="chip learn"><img src="https://cdn.simpleicons.org/docker" alt="">Docker</span><span class="chip learn"><img src="https://cdn.simpleicons.org/githubactions" alt="">GitHub Actions</span><span class="chip learn"><img src="https://cdn.simpleicons.org/kubernetes" alt="">Kubernetes</span>
+    </div>
+  </div>
+</div>
+<p class="subtitle" style="margin:6px 0 26px">Jasne odlišuje, v čom si silný, od toho, čo len používaš alebo sa učíš. Recruiteri na to radi pozerajú. Roky a ukazovatele úrovne sa dajú aj vynechať.</p>
+
+<!-- ================= B ================= -->
+<div class="mockup" data-choice="b-sidebar" onclick="toggleSelect(this)" style="cursor:pointer">
+  <div class="mockup-header">C · Hneď v sidebare pod menom a bežiaci pás v úvode</div>
+  <div class="mockup-body" style="padding:0">
+    <div class="ts" style="display:flex;gap:32px">
+      <div style="width:240px;flex:none">
+        <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#ec4899)"></div>
+        <div class="h" style="font-size:26px;font-weight:700;letter-spacing:-.6px;margin-top:12px">Michal</div>
+        <div style="color:#d4d4d8">Frontend Developer</div>
+        <div class="side-ic">
+          <span title="TypeScript"><img src="https://cdn.simpleicons.org/typescript" alt="TypeScript"></span>
+          <span title="React"><img src="https://cdn.simpleicons.org/react" alt="React"></span>
+          <span title="CSS"><img src="https://cdn.simpleicons.org/css" alt="CSS"></span>
+          <span title="Java"><img src="https://cdn.simpleicons.org/openjdk/white" alt="Java"></span>
+          <span title="Spring"><img src="https://cdn.simpleicons.org/springboot" alt="Spring"></span>
+          <span title="Docker"><img src="https://cdn.simpleicons.org/docker" alt="Docker"></span>
+        </div>
+      </div>
+      <div style="flex:1;min-width:0">
+        <div class="sec">About</div>
+        <div>I'm a frontend-focused developer with a background in Java…</div>
+        <div class="marq" style="margin-top:20px"><div class="marq-in">
+          <span class="chip"><img src="https://cdn.simpleicons.org/typescript" alt="">TypeScript</span><span class="chip"><img src="https://cdn.simpleicons.org/react" alt="">React</span><span class="chip"><img src="https://cdn.simpleicons.org/vite" alt="">Vite</span><span class="chip"><img src="https://cdn.simpleicons.org/sass" alt="">Sass</span><span class="chip"><img src="https://cdn.simpleicons.org/openjdk/white" alt="">Java</span><span class="chip"><img src="https://cdn.simpleicons.org/springboot" alt="">Spring Boot</span><span class="chip"><img src="https://cdn.simpleicons.org/docker" alt="">Docker</span><span class="chip"><img src="https://cdn.simpleicons.org/githubactions" alt="">GitHub Actions</span>
+          <span class="chip"><img src="https://cdn.simpleicons.org/typescript" alt="">TypeScript</span><span class="chip"><img src="https://cdn.simpleicons.org/react" alt="">React</span><span class="chip"><img src="https://cdn.simpleicons.org/vite" alt="">Vite</span><span class="chip"><img src="https://cdn.simpleicons.org/sass" alt="">Sass</span><span class="chip"><img src="https://cdn.simpleicons.org/openjdk/white" alt="">Java</span><span class="chip"><img src="https://cdn.simpleicons.org/springboot" alt="">Spring Boot</span><span class="chip"><img src="https://cdn.simpleicons.org/docker" alt="">Docker</span><span class="chip"><img src="https://cdn.simpleicons.org/githubactions" alt="">GitHub Actions</span>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="subtitle" style="margin:6px 0 0">Technológie sú stále na očiach, aj pri posúvaní. Dajú sa kombinovať s A alebo B nižšie na stránke.</p>

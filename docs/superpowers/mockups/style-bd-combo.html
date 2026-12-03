@@ -1,0 +1,91 @@
+<h2>B + D: koľko „terminálu“ chceš?</h2>
+<p class="subtitle">Obe verzie majú rozloženie z D (vľavo fixný sidebar, vpravo obsah) a tmavý developerský štýl z B. Líšia sa tým, ako výrazne je terminál cítiť.</p>
+
+<div class="cards">
+
+  <!-- B+D heavy terminal -->
+  <div class="card" data-choice="bd-heavy" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding:0">
+      <div style="background:#0d1117;color:#c9d1d9;height:360px;font-family:ui-monospace,Menlo,monospace;display:flex;box-sizing:border-box;overflow:hidden">
+        <div style="width:44%;padding:22px 16px 22px 22px;border-right:1px solid #21262d">
+          <div style="font-size:11px;color:#3fb950">~/michal $ whoami</div>
+          <div style="color:#f0f6fc;font-size:20px;font-weight:700;margin-top:6px">Michal</div>
+          <div style="font-size:11px;color:#8b949e;margin-top:4px">frontend &amp; java dev<br>// learning devops</div>
+          <div style="margin-top:22px;font-size:11px;line-height:2">
+            <div style="color:#3fb950">&gt; ./about</div>
+            <div>&nbsp; ./experience</div>
+            <div>&nbsp; ./projects</div>
+            <div>&nbsp; ./articles</div>
+          </div>
+          <div style="margin-top:16px;font-size:11px"><span style="background:#238636;color:#fff;padding:3px 9px;border-radius:5px">cv.pdf ↓</span></div>
+          <div style="margin-top:14px;font-size:11px;color:#58a6ff">gh · in · medium &nbsp;<span style="color:#8b949e">[<b style="color:#f0f6fc">en</b>|sk]</span></div>
+        </div>
+        <div style="flex:1;padding:22px 16px;font-size:11px;line-height:1.5">
+          <div style="color:#8b949e">$ cat experience.log</div>
+          <div style="margin-top:10px;border-left:2px solid #3fb950;padding-left:10px">
+            <div style="color:#8b949e;font-size:10px">[2023 → now]</div>
+            <div style="color:#f0f6fc;font-weight:700">Senior Frontend @ Company</div>
+            <div style="color:#8b949e">Led migration to React + TS…</div>
+          </div>
+          <div style="margin-top:12px;border-left:2px solid #30363d;padding-left:10px">
+            <div style="color:#8b949e;font-size:10px">[2020 → 2023]</div>
+            <div style="color:#f0f6fc;font-weight:700">Java Developer @ Company</div>
+          </div>
+          <div style="margin-top:16px;color:#8b949e">$ ls projects/</div>
+          <div style="margin-top:6px;display:grid;grid-template-columns:1fr 1fr;gap:6px">
+            <div style="border:1px solid #30363d;border-radius:6px;padding:7px"><span style="color:#58a6ff">project-x/</span><div style="color:#8b949e;font-size:10px">react · vite</div></div>
+            <div style="border:1px solid #30363d;border-radius:6px;padding:7px"><span style="color:#58a6ff">homelab/</span><div style="color:#8b949e;font-size:10px">docker · ci</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>1 · Výrazný terminál</h3>
+      <p>Celý web je v monospace, sekcie vyzerajú ako príkazy (<code>$ cat experience.log</code>) a navigácia ako priečinky. Má silnú identitu a je zapamätateľný. Dlhší text sa však v monospace číta horšie.</p>
+    </div>
+  </div>
+
+  <!-- B+D subtle -->
+  <div class="card" data-choice="bd-subtle" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding:0">
+      <div style="background:#0d1117;color:#9ba6b2;height:360px;font-family:system-ui,sans-serif;display:flex;box-sizing:border-box;overflow:hidden">
+        <div style="width:44%;padding:22px 16px 22px 22px">
+          <div style="font-family:ui-monospace,Menlo,monospace;font-size:10px;color:#3fb950">~/michal</div>
+          <div style="color:#f0f6fc;font-size:24px;font-weight:700;margin-top:4px;letter-spacing:-.3px">Michal</div>
+          <div style="font-size:12px;color:#c9d1d9;margin-top:2px">Frontend &amp; Java Developer</div>
+          <div style="font-size:11px;margin-top:8px;line-height:1.5">I build fast, accessible interfaces — and the backends and pipelines behind them.</div>
+          <div style="margin-top:20px;font-family:ui-monospace,Menlo,monospace;font-size:10px;letter-spacing:.5px;line-height:2.1">
+            <div style="color:#3fb950">01 ── about</div><div>02 ── experience</div><div>03 ── projects</div><div>04 ── articles</div>
+          </div>
+          <div style="margin-top:14px;font-size:11px"><span style="border:1px solid #3fb950;color:#3fb950;padding:3px 9px;border-radius:5px">Download CV</span></div>
+          <div style="margin-top:12px;font-size:11px">GitHub · LinkedIn · Medium &nbsp; <b style="color:#f0f6fc">EN</b>/SK</div>
+        </div>
+        <div style="flex:1;padding:22px 16px;font-size:11px;line-height:1.5">
+          <div style="font-family:ui-monospace,Menlo,monospace;font-size:10px;color:#3fb950">// experience</div>
+          <div style="margin-top:8px;background:rgba(63,185,80,.06);border-radius:8px;padding:10px">
+            <div style="font-size:10px;color:#6e7681">2023 — PRESENT</div>
+            <div style="color:#f0f6fc;font-weight:600">Senior Frontend · Company</div>
+            <div>Led migration to React + TypeScript…</div>
+            <div style="margin-top:6px;display:flex;gap:4px;font-family:ui-monospace,Menlo,monospace"><span style="background:rgba(63,185,80,.12);color:#56d364;padding:1px 7px;border-radius:10px;font-size:10px">react</span><span style="background:rgba(63,185,80,.12);color:#56d364;padding:1px 7px;border-radius:10px;font-size:10px">ts</span></div>
+          </div>
+          <div style="padding:10px">
+            <div style="font-size:10px;color:#6e7681">2020 — 2023</div>
+            <div style="color:#f0f6fc;font-weight:600">Java Developer · Company</div>
+          </div>
+          <div style="font-family:ui-monospace,Menlo,monospace;font-size:10px;color:#3fb950;margin-top:4px">// projects</div>
+          <div style="margin-top:6px;display:grid;grid-template-columns:1fr 1fr;gap:6px">
+            <div style="background:#161b22;border-radius:8px;padding:8px"><b style="color:#f0f6fc">Project X</b><div style="font-size:10px">React · Vite</div></div>
+            <div style="background:#161b22;border-radius:8px;padding:8px"><b style="color:#f0f6fc">Homelab</b><div style="font-size:10px">Docker · CI</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>2 · Jemný terminál</h3>
+      <p>Bežný text je v klasickom bezpätkovom písme a dobre sa číta. Terminál pripomínajú len detaily: monospace popisky (<code>// experience</code>), číslovaná navigácia, tagy technológií a zelený akcent. Recruitera neodradí a stále je jasné, že ide o vývojára.</p>
+    </div>
+  </div>
+
+</div>
+
+<p class="subtitle" style="margin-top:16px">Na mobile sa sidebar v oboch verziách zmení na hlavičku hore a obsah pôjde pod ňu.</p>

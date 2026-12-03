@@ -1,0 +1,14 @@
+# Source CV (input material only, never publish)
+*.pdf
+!public/**/*.pdf
+
+# Brainstorm server state
+.superpowers/
+
+node_modules/
+dist/
+.astro/
+.env
+
+# Editor lock files
+.~lock.*#

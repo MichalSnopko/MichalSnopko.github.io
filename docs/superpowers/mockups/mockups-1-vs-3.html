@@ -1,0 +1,148 @@
+<style>
+  .pg{font-family:"Inter",system-ui,sans-serif;display:flex;min-height:640px;font-size:13px;line-height:1.55}
+  .pg h4{margin:0}
+  .lift{transition:transform .25s,box-shadow .25s,border-color .25s}
+  .lift:hover{transform:translateY(-3px)}
+  .shot{border-radius:8px;position:relative;overflow:hidden}
+  .shot i{position:absolute;display:block;border-radius:3px;background:rgba(255,255,255,.45)}
+  /* ===== V1 dark ===== */
+  .v1{background:#0f1115;color:#9aa0aa}
+  .v1 .side{width:300px;flex:none;padding:40px 28px 40px 40px;position:sticky;top:0;align-self:flex-start}
+  .v1 .main{flex:1;padding:40px 40px 40px 12px;display:flex;flex-direction:column;gap:36px}
+  .v1 .h{color:#f4f4f5}
+  .v1 .sec{font-size:12px;font-weight:600;color:#f4f4f5;margin-bottom:12px;letter-spacing:.2px}
+  .v1 .job{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:12px;border-radius:10px;border:1px solid transparent}
+  .v1 .job:hover{background:#171a21;border-color:#23262e}
+  .v1 .tag{display:inline-block;font-size:11px;padding:2px 9px;border-radius:999px;background:rgba(99,102,241,.14);color:#a5b4fc;margin:6px 4px 0 0}
+  .v1 .pcard{background:#171a21;border:1px solid #23262e;border-radius:14px;padding:10px}
+  .v1 .pcard:hover{border-color:#6366f1;box-shadow:0 10px 30px -12px rgba(99,102,241,.5)}
+  .v1 .art{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #1d2027}
+  .v1 .art:hover .h{color:#a5b4fc}
+  .v1 .nav div{padding:3px 0;display:flex;align-items:center;gap:10px}
+  .v1 .nav .bar{width:16px;height:1px;background:#4b5060;transition:width .2s}
+  .v1 .nav div:hover .bar,.v1 .nav .on .bar{width:36px;background:#f4f4f5}
+  /* ===== V3 calm ===== */
+  .v3{background:#f7f5f0;color:#4a4740}
+  .v3 .side{width:300px;flex:none;padding:40px 28px 40px 40px;background:#1f2a44;color:#c9d0e0;position:sticky;top:0;align-self:stretch}
+  .v3 .main{flex:1;padding:40px 40px;display:flex;flex-direction:column;gap:36px}
+  .v3 .h{color:#1c1b19}
+  .v3 .sec{font-size:15px;font-weight:800;color:#1c1b19;margin-bottom:12px;letter-spacing:-.2px}
+  .v3 .box{background:#fff;border:1.5px solid #1c1b19;border-radius:12px;box-shadow:3px 3px 0 #1c1b19}
+  .v3 .box.lift:hover{box-shadow:5px 6px 0 #1c1b19}
+  .v3 .job{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:14px}
+  .v3 .tag{display:inline-block;font-size:11px;padding:1px 9px;border-radius:999px;border:1.2px solid #1c1b19;margin:6px 4px 0 0;background:#f7f5f0}
+  .v3 .art{display:flex;justify-content:space-between;padding:12px 14px}
+  .v3 .nav div{padding:3px 0}
+  .v3 .nav .on{color:#fff;font-weight:700}
+  .v3 .nav .on::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#e8b86b;margin-right:8px}
+</style>
+
+<h2>Plné mockupy: verzia 1 vs. „skrotená“ verzia 3</h2>
+<p class="subtitle">Ukazujem celú stránku od úvodu po kontakt. Verziu 3 som stlmil: namiesto žiarivej modrej a žltej má tmavomodrú, krémovú a jeden teplý akcent. Obrysy a tvrdé tiene si ponechala, ale sú jemnejšie. Prechádzaj myšou po položkách.</p>
+
+<!-- ======================= VERSION 1 ======================= -->
+<div class="mockup" data-choice="v1" onclick="toggleSelect(this)" style="cursor:pointer">
+  <div class="mockup-header">Verzia 1 · Tmavá, čistá, „produktová“</div>
+  <div class="mockup-body" style="padding:0">
+    <div class="pg v1">
+      <div class="side">
+        <div style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#ec4899)"></div>
+        <div class="h" style="font-size:30px;font-weight:700;letter-spacing:-.8px;margin-top:16px">Michal</div>
+        <div style="color:#d4d4d8;font-size:15px">Frontend Developer</div>
+        <div style="margin-top:10px;max-width:230px">I build polished, accessible interfaces — and handle the Java backend and deployment when needed.</div>
+        <div class="nav" style="margin-top:32px;font-size:12px;font-weight:500;letter-spacing:.5px;text-transform:uppercase">
+          <div class="on h"><span class="bar"></span>About</div>
+          <div><span class="bar"></span>Experience</div>
+          <div><span class="bar"></span>Projects</div>
+          <div><span class="bar"></span>Articles</div>
+        </div>
+        <div style="margin-top:28px"><span style="background:#f4f4f5;color:#0f1115;padding:8px 16px;border-radius:999px;font-weight:600;font-size:12px">Download CV ↓</span></div>
+        <div style="margin-top:24px;display:flex;gap:14px;font-size:12px;align-items:center">
+          <span>GitHub</span><span>LinkedIn</span><span>Medium</span>
+          <span style="margin-left:auto;border:1px solid #2a2e37;border-radius:999px;padding:2px 4px;font-size:11px"><b style="background:#2a2e37;color:#f4f4f5;padding:1px 7px;border-radius:999px">EN</b> SK</span>
+        </div>
+      </div>
+      <div class="main">
+        <div>
+          <div class="sec">About</div>
+          <div>I'm a frontend-focused developer with a background in <span class="h">Java</span>. I care about the details users feel but rarely notice — performance, accessibility and smooth interactions. Lately I've been learning <span class="h">DevOps</span> to ship my side projects end-to-end.</div>
+        </div>
+        <div>
+          <div class="sec">Experience</div>
+          <div class="job lift"><div style="font-size:11px;color:#6b7080">2023 — Present</div><div><div class="h" style="font-weight:600">Senior Frontend Developer · Company</div><div>Led the migration of a legacy app to React and TypeScript, built a shared component library.</div><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Storybook</span></div></div>
+          <div class="job lift"><div style="font-size:11px;color:#6b7080">2020 — 2023</div><div><div class="h" style="font-weight:600">Java Developer · Company</div><div>Built REST services and internal tools for a fintech platform.</div><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">PostgreSQL</span></div></div>
+        </div>
+        <div>
+          <div class="sec">Projects</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+            <div class="pcard lift"><div class="shot" style="height:120px;background:linear-gradient(135deg,#6366f1,#8b5cf6)"><i style="left:10px;top:10px;right:10px;height:8px"></i><i style="left:10px;top:26px;width:40%;bottom:10px"></i><i style="right:10px;top:26px;width:45%;height:40px"></i></div><div class="h" style="font-weight:600;margin-top:8px">Project X ↗</div><div style="font-size:12px">Design system for a SaaS product</div><span class="tag">React</span><span class="tag">TS</span></div>
+            <div class="pcard lift"><div class="shot" style="height:120px;background:linear-gradient(135deg,#ec4899,#f97316)"><i style="left:10px;top:10px;right:10px;height:8px"></i><i style="left:10px;top:26px;width:28%;bottom:10px"></i><i style="right:10px;top:26px;width:58%;bottom:10px"></i></div><div class="h" style="font-weight:600;margin-top:8px">Homelab ↗</div><div style="font-size:12px">Self-hosted apps with CI/CD</div><span class="tag">Docker</span><span class="tag">GH Actions</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="sec">Articles</div>
+          <div class="art"><span class="h">How I built my portfolio with zero JavaScript frameworks</span><span style="font-size:11px">Medium · 5 min</span></div>
+          <div class="art"><span class="h">From Java to Frontend: what I wish I knew</span><span style="font-size:11px">Medium · 7 min</span></div>
+        </div>
+        <div style="font-size:12px;color:#6b7080">Let's talk → <span class="h">hello@michal.dev</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="height:28px"></div>
+
+<!-- ======================= VERSION 3 ======================= -->
+<div class="mockup" data-choice="v3-calm" onclick="toggleSelect(this)" style="cursor:pointer">
+  <div class="mockup-header">Verzia 3 (stlmená) · Tmavomodrá, krémová, jemné obrysy</div>
+  <div class="mockup-body" style="padding:0">
+    <div class="pg v3">
+      <div class="side">
+        <div style="width:56px;height:56px;border-radius:14px;background:#e8b86b;border:1.5px solid #0f1626;box-shadow:3px 3px 0 #0f1626"></div>
+        <div style="font-size:32px;font-weight:800;letter-spacing:-1px;margin-top:16px;color:#fff;line-height:1">Michal<span style="color:#e8b86b">.</span></div>
+        <div style="font-size:15px;margin-top:6px;color:#e6eaf3">Frontend developer who cares about the details.</div>
+        <div class="nav" style="margin-top:32px;font-size:14px;font-weight:500">
+          <div class="on">About</div>
+          <div>Experience</div>
+          <div>Projects</div>
+          <div>Articles</div>
+        </div>
+        <div style="margin-top:28px"><span style="background:#e8b86b;color:#1c1b19;padding:8px 16px;border-radius:999px;font-weight:700;font-size:12px;border:1.5px solid #0f1626;box-shadow:2px 2px 0 #0f1626">Download CV ↓</span></div>
+        <div style="margin-top:24px;display:flex;gap:14px;font-size:12px;align-items:center">
+          <span>GitHub</span><span>LinkedIn</span><span>Medium</span>
+          <span style="margin-left:auto;font-size:11px"><b style="color:#fff">EN</b> / SK</span>
+        </div>
+      </div>
+      <div class="main">
+        <div>
+          <div class="sec">About</div>
+          <div>I'm a frontend-focused developer with a background in <b class="h">Java</b>. I care about the details users feel but rarely notice — performance, accessibility and smooth interactions. Lately I've been learning <b class="h">DevOps</b> to ship my side projects end-to-end.</div>
+        </div>
+        <div>
+          <div class="sec">Experience</div>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div class="box lift job"><div style="font-size:11px;color:#8a857a">2023 — Present</div><div><div class="h" style="font-weight:700">Senior Frontend Developer · Company</div><div>Led the migration of a legacy app to React and TypeScript, built a shared component library.</div><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Storybook</span></div></div>
+            <div class="box lift job"><div style="font-size:11px;color:#8a857a">2020 — 2023</div><div><div class="h" style="font-weight:700">Java Developer · Company</div><div>Built REST services and internal tools for a fintech platform.</div><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">PostgreSQL</span></div></div>
+          </div>
+        </div>
+        <div>
+          <div class="sec">Projects</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+            <div class="box lift" style="padding:10px"><div class="shot" style="height:120px;background:#c9d3e6;border:1.2px solid #1c1b19"><i style="left:10px;top:10px;right:10px;height:8px"></i><i style="left:10px;top:26px;width:40%;bottom:10px"></i><i style="right:10px;top:26px;width:45%;height:40px"></i></div><div class="h" style="font-weight:700;margin-top:8px">Project X ↗</div><div style="font-size:12px">Design system for a SaaS product</div><span class="tag">React</span><span class="tag">TS</span></div>
+            <div class="box lift" style="padding:10px"><div class="shot" style="height:120px;background:#ecd3a8;border:1.2px solid #1c1b19"><i style="left:10px;top:10px;right:10px;height:8px"></i><i style="left:10px;top:26px;width:28%;bottom:10px"></i><i style="right:10px;top:26px;width:58%;bottom:10px"></i></div><div class="h" style="font-weight:700;margin-top:8px">Homelab ↗</div><div style="font-size:12px">Self-hosted apps with CI/CD</div><span class="tag">Docker</span><span class="tag">GH Actions</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="sec">Articles</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div class="box lift art"><span class="h" style="font-weight:600">How I built my portfolio with zero JavaScript frameworks</span><span style="font-size:11px">Medium · 5 min</span></div>
+            <div class="box lift art"><span class="h" style="font-weight:600">From Java to Frontend: what I wish I knew</span><span style="font-size:11px">Medium · 7 min</span></div>
+          </div>
+        </div>
+        <div style="font-size:13px">Let's talk → <b class="h" style="border-bottom:2px solid #e8b86b">hello@michal.dev</b></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p class="subtitle" style="margin-top:16px">Texty, firmy a projekty sú zatiaľ len ilustračné, skutočné doplníme neskôr. Na mobile sa sidebar v oboch verziách presunie hore ako hlavička.</p>
