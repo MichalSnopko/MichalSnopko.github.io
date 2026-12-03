@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { assetImage } from '../lib/images';
-import { techIcon, techLogoFile, techLogoMask, techName, type TechId } from '../lib/tech';
+import { techIcon, techLogoFile, techLogoMask, techLogoScale, techName, type TechId } from '../lib/tech';
 
 interface Props {
   id: TechId;
@@ -15,6 +15,11 @@ interface Props {
 const { id, size = 20, class: className = '', decorative = false, fill = false } = Astro.props;
 const boxClass = fill ? 'size-full' : '';
 const logoFile = techLogoFile(id);
+// Tall logos are drawn larger; the negative margin keeps the surrounding layout at `size`.
+const logoPx = Math.round(size * techLogoScale(id));
+const logoStyle = fill
+  ? undefined
+  : `width:${logoPx}px;height:${logoPx}px${logoPx > size ? `;margin:${(size - logoPx) / 2}px` : ''}`;
 const maskSrc = logoFile && techLogoMask(id) ? assetImage(logoFile).src : null;
 const icon = techIcon(id);
 const name = techName(id);
@@ -38,7 +43,7 @@ const hidden = decorative ? true : undefined;
     style={`${fill ? '' : `width:${size}px;height:${size}px;`}-webkit-mask:url(${maskSrc}) center/contain no-repeat;mask:url(${maskSrc}) center/contain no-repeat`}
   ></span>
 ) : logoFile ? (
-  <Image src={assetImage(logoFile)} alt={decorative ? '' : name} width={size * 2} height={size * 2} class={`shrink-0 ${boxClass} ${className}`} style={fill ? undefined : `width:${size}px;height:${size}px`} />
+  <Image src={assetImage(logoFile)} alt={decorative ? '' : name} width={logoPx * 2} height={logoPx * 2} data-logo={id} class={`shrink-0 ${boxClass} ${className}`} style={logoStyle} />
 ) : icon ? (
   <svg role={role} aria-label={label} aria-hidden={hidden} viewBox="0 0 24 24" width={size} height={size} class={`shrink-0 ${boxClass} ${className}`} fill={fillColor}>
     {!decorative && <title>{name}</title>}

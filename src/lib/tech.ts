@@ -1,7 +1,8 @@
 import * as simpleIcons from 'simple-icons';
 
 /** `icon`: simple-icons slug; `logo`: official logo file in src/assets (used when simple-icons has none). */
-type TechDef = { name: string; icon: string | null; logo?: string; mask?: boolean };
+/** `logoScale`: render the logo file this much larger than the icon box (tall, narrow logos look tiny otherwise). */
+type TechDef = { name: string; icon: string | null; logo?: string; mask?: boolean; logoScale?: number };
 
 /**
  * Every technology the site can mention. Ids are lowercase kebab-case.
@@ -27,6 +28,8 @@ export const TECH = {
   'taiga-ui': { name: 'Taiga UI', icon: null },
   storybook: { name: 'Storybook', icon: 'storybook' },
   cypress: { name: 'Cypress', icon: 'cypress' },
+  junit: { name: 'JUnit', icon: 'junit5' },
+  mockito: { name: 'Mockito', icon: null },
   d3: { name: 'D3.js', icon: 'd3' },
   jquery: { name: 'jQuery', icon: 'jquery' },
   astro: { name: 'Astro', icon: 'astro' },
@@ -36,7 +39,7 @@ export const TECH = {
   freemarker: { name: 'FreeMarker', icon: null },
   markdown: { name: 'Markdown', icon: 'markdown' },
   figma: { name: 'Figma', icon: 'figma' },
-  java: { name: 'Java', icon: 'openjdk', logo: 'tech/java.svg' },
+  java: { name: 'Java', icon: 'openjdk', logo: 'tech/java.svg', logoScale: 1.3 },
   'spring-boot': { name: 'Spring Boot', icon: 'springboot' },
   'spring-security': { name: 'Spring Security', icon: 'springsecurity' },
   'spring-ai': { name: 'Spring AI', icon: 'spring' },
@@ -97,6 +100,12 @@ export function techName(id: TechId): string {
 export function techLogoFile(id: TechId): string | null {
   const def: TechDef = TECH[id];
   return def.logo ?? null;
+}
+
+/** How much larger than the box a logo file is drawn (1 = same size). */
+export function techLogoScale(id: TechId): number {
+  const def: TechDef = TECH[id];
+  return def.logoScale ?? 1;
 }
 
 /** True when the logo file is a monochrome mask that should be tinted with the text colour. */

@@ -189,3 +189,10 @@ describe('About pillars', () => {
     expect(JSON.stringify(profile.about)).not.toMatch(/Spring AI|Ollama/);
   });
 });
+
+describe('testing skills', () => {
+  test('JUnit and Mockito are listed before Cypress and Storybook', () => {
+    const testing = skills.also.find((g) => g.id === 'testing')!;
+    expect(testing.tech).toEqual(['junit', 'mockito', 'cypress', 'storybook']);
+  });
+});
