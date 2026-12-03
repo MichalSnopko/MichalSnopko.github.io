@@ -33,7 +33,7 @@ const fullName = `${profile.firstName} ${profile.surname}`;
         {profile.photo ? (
           <Image src={assetImage(profile.photo)} alt={fullName} width={448} height={448} class="size-40 rounded-full border-4 border-bg object-cover lg:size-56" />
         ) : (
-          <div aria-hidden="true" class="grid size-40 place-items-center rounded-full border-4 border-bg bg-gradient-to-br from-[#2a2d45] to-surface-2 text-5xl font-bold text-heading lg:size-56 lg:text-6xl">
+          <div aria-hidden="true" class="grid size-40 place-items-center rounded-full border-4 border-bg bg-gradient-to-br from-accent-1/30 to-surface-2 text-5xl font-bold text-heading lg:size-56 lg:text-6xl">
             {profile.firstName[0]}
           </div>
         )}

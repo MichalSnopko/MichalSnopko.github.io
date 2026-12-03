@@ -21,6 +21,28 @@ html {
   color-scheme: dark;
 }
 
+/* Light mode: same tokens, second set of values. Dark is the default; light only via the switch. */
+html[data-theme='light'] {
+  color-scheme: light;
+  --color-bg: #f6f7f9;
+  --color-surface: #ffffff;
+  --color-surface-2: #eef0f4;
+  --color-line: #e3e5ea;
+  --color-heading: #111318;
+  --color-body: #4b5260;
+  --color-muted: #5f6573;
+  --color-tag-bg: rgb(99 102 241 / 0.1);
+  --color-tag-fg: #4338ca;
+}
+
+html[data-theme='light'] .theme-icon-sun,
+html:not([data-theme='light']) .theme-icon-moon {
+  display: none;
+}
+html:not(.js) [data-theme-toggle] {
+  display: none;
+}
+
 body {
   background: var(--color-bg);
   color: var(--color-body);
