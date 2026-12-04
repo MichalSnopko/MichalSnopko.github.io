@@ -213,9 +213,9 @@ describe('own projects tech and links', () => {
   });
   test('hometogether stack, no link yet', () => {
     expect(own('hometogether').tech).toEqual([
-      'angular', 'typescript', 'tailwind', 'html', 'scss', 'claude-code', 'codex',
-      'java', 'spring-boot', 'spring-ai', 'spring-security', 'ollama', 'mariadb',
-      'docker', 'docker-swarm', 'kibana', 'keycloak', 'docker-compose', 'openapi', 'rest-api',
+      'angular', 'typescript', 'java', 'spring-boot', 'spring-ai', 'spring-security', 'ollama', 'claude-code',
+      'mariadb', 'keycloak', 'docker', 'docker-swarm', 'docker-compose', 'kibana', 'openapi', 'rest-api',
+      'codex', 'tailwind', 'html', 'scss',
     ]);
     expect(own('hometogether').links?.github).toBeUndefined();
   });

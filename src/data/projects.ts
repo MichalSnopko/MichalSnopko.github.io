@@ -31,10 +31,11 @@ export const projects: Project[] = [
       'A household finance tracker — shared budgets and expenses for the whole family.',
       'Aplikácia na sledovanie financií domácnosti — spoločné rozpočty a výdavky pre celú rodinu.',
     ),
+    // Ordered by importance: the first 8 are visible, the rest sit behind "+N".
     tech: [
-      'angular', 'typescript', 'tailwind', 'html', 'scss', 'claude-code', 'codex',
-      'java', 'spring-boot', 'spring-ai', 'spring-security', 'ollama', 'mariadb',
-      'docker', 'docker-swarm', 'kibana', 'keycloak', 'docker-compose', 'openapi', 'rest-api',
+      'angular', 'typescript', 'java', 'spring-boot', 'spring-ai', 'spring-security', 'ollama', 'claude-code',
+      'mariadb', 'keycloak', 'docker', 'docker-swarm', 'docker-compose', 'kibana', 'openapi', 'rest-api',
+      'codex', 'tailwind', 'html', 'scss',
     ],
     links: {},
   },
