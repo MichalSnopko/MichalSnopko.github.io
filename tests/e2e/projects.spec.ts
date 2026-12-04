@@ -2,11 +2,11 @@ import { test, expect, type Page } from '@playwright/test';
 
 const visibleProjects = (page: Page) => page.locator('#projects [data-project]:visible');
 
-test('own projects first: MS-uikit then HomeTogether', async ({ page }) => {
+test('own projects first: ms-uikit then HomeTogether', async ({ page }) => {
   await page.goto('/');
   const own = page.locator('[data-tier="own"] [data-project]');
   await expect(own).toHaveCount(2);
-  await expect(own.nth(0)).toContainText('MS-uikit');
+  await expect(own.nth(0)).toContainText('ms-uikit');
   await expect(own.nth(1)).toContainText('HomeTogether');
 });
 
@@ -77,4 +77,12 @@ test.describe('without JavaScript', () => {
     await page.goto('/?tech=java');
     await expect(visibleProjects(page)).toHaveCount(await page.locator('#projects [data-project]').count());
   });
+});
+
+test('ms-uikit links to its GitHub repo in a new tab', async ({ page }) => {
+  await page.goto('/');
+  const link = page.locator('#projects [data-project="ms-uikit"] a[href$="/ms-uikit"]');
+  await expect(link).toHaveCount(1);
+  await expect(link).toHaveAttribute('target', '_blank');
+  await expect(page.locator('#projects [data-project="hometogether"] a[href*="github.com"]')).toHaveCount(0);
 });

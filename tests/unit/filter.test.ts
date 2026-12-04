@@ -41,7 +41,7 @@ describe('project focus', () => {
   test('every project has the agreed focus', () => {
     const by = (f: string) => projects.filter((p) => p.focus === f).map((p) => p.name);
     expect(by('frontend')).toEqual([
-      'MS-uikit', 'DacoSiDe Assessment', 'EduQ', 'DocuArt Signer', 'Central Integration Platform',
+      'ms-uikit', 'DacoSiDe Assessment', 'EduQ', 'DocuArt Signer', 'Central Integration Platform',
       'Digital Coalition', 'Central Economic System of Social Security', 'Internal Attendance and Tracking System',
     ]);
     expect(by('fullstack')).toEqual([

@@ -14,3 +14,6 @@ export const SITE = {
   },
   email: 'hello@example.com', // TODO(michal)
 } as const;
+
+/** Public GitHub repo URL built from the profile link, so the username lives in one place. */
+export const githubRepo = (repo: string) => `${SITE.links.github}/${repo}`;

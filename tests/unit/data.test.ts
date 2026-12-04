@@ -72,7 +72,7 @@ describe('projects', () => {
   test('ids are unique', () => {
     expect(new Set(projects.map((p) => p.id)).size).toBe(projects.length);
   });
-  test('own projects are MS-uikit and HomeTogether, in that order', () => {
+  test('own projects are ms-uikit and HomeTogether, in that order', () => {
     expect(projects.filter((p) => p.tier === 'own').map((p) => p.id)).toEqual(['ms-uikit', 'hometogether']);
   });
   test('six selected work projects', () => {
@@ -202,4 +202,21 @@ describe('testing skills', () => {
 test('tools group lists Maven and npm', () => {
   const tools = skills.also.find((g) => g.id === 'tools')!;
   expect(tools.tech).toEqual(['nx', 'npm', 'maven', 'docker', 'git', 'jenkins', 'sonarqube']);
+});
+
+describe('own projects tech and links', () => {
+  const own = (id: string) => projects.find((p) => p.id === id)!;
+  test('ms-uikit stack and GitHub link', () => {
+    expect(own('ms-uikit').name).toBe('ms-uikit');
+    expect(own('ms-uikit').tech).toEqual(['angular', 'typescript', 'tailwind', 'html', 'scss', 'claude-code', 'codex', 'playwright']);
+    expect(own('ms-uikit').links?.github).toBe(`${SITE.links.github}/ms-uikit`);
+  });
+  test('hometogether stack, no link yet', () => {
+    expect(own('hometogether').tech).toEqual([
+      'angular', 'typescript', 'tailwind', 'html', 'scss', 'claude-code', 'codex',
+      'java', 'spring-boot', 'spring-ai', 'spring-security', 'ollama', 'mariadb',
+      'docker', 'docker-swarm', 'kibana', 'keycloak', 'docker-compose', 'openapi', 'rest-api',
+    ]);
+    expect(own('hometogether').links?.github).toBeUndefined();
+  });
 });

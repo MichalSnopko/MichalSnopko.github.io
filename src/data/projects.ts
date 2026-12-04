@@ -1,3 +1,4 @@
+import { githubRepo } from '../config';
 import { draft } from './draft';
 import type { Project } from './types';
 
@@ -6,17 +7,17 @@ export const projects: Project[] = [
   {
     id: 'ms-uikit',
     tier: 'own',
-    name: 'MS-uikit',
+    name: 'ms-uikit',
     focus: 'frontend',
     period: { from: 2026, to: 'present' }, // TODO(michal): real start year
     domain: 'devtools',
-    // TODO(michal): real description, GitHub URL and screenshot (src/assets/projects/ms-uikit.png → image: 'projects/ms-uikit.png')
+    // TODO(michal): real description and screenshot (src/assets/projects/ms-uikit.png → image: 'projects/ms-uikit.png')
     summary: draft(
       'My own UI kit — reusable, accessible components I build and document in my free time.',
       'Môj vlastný UI kit — znovupoužiteľné a prístupné komponenty, ktoré vo voľnom čase vyvíjam a dokumentujem.',
     ),
-    tech: ['angular', 'typescript', 'storybook'],
-    links: {},
+    tech: ['angular', 'typescript', 'tailwind', 'html', 'scss', 'claude-code', 'codex', 'playwright'],
+    links: { github: githubRepo('ms-uikit') }, // TODO(michal): confirm the repo name and that it is public
   },
   {
     id: 'hometogether',
@@ -30,7 +31,11 @@ export const projects: Project[] = [
       'A household finance tracker — shared budgets and expenses for the whole family.',
       'Aplikácia na sledovanie financií domácnosti — spoločné rozpočty a výdavky pre celú rodinu.',
     ),
-    tech: ['angular', 'typescript', 'java', 'spring-boot', 'docker'],
+    tech: [
+      'angular', 'typescript', 'tailwind', 'html', 'scss', 'claude-code', 'codex',
+      'java', 'spring-boot', 'spring-ai', 'spring-security', 'ollama', 'mariadb',
+      'docker', 'docker-swarm', 'kibana', 'keycloak', 'docker-compose', 'openapi', 'rest-api',
+    ],
     links: {},
   },
 
