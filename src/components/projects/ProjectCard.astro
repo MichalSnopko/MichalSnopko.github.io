@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import type { Project } from '../../data/types';
 import { DOMAIN_ICONS } from '../../lib/domain-icons';
+import { SOCIAL_ICONS } from '../../lib/social';
 import { assetImage } from '../../lib/images';
 import { pick, t, type Lang } from '../../lib/i18n';
 import { periodLabel } from '../../lib/years';
@@ -16,7 +17,6 @@ interface Props {
 const VISIBLE_TAGS = 8;
 const { project: p, lang } = Astro.props;
 const links = [
-  p.links?.github && { href: p.links.github, label: t(lang, 'projects.code') },
   p.links?.site && { href: p.links.site, label: t(lang, 'projects.site') },
   p.links?.demo && { href: p.links.demo, label: t(lang, 'projects.demo') },
 ].filter(Boolean) as { href: string; label: string }[];
@@ -37,6 +37,19 @@ const hidden = p.tech.slice(VISIBLE_TAGS);
         {p.role && <>{pick(p.role, lang)} · </>}{periodLabel(p.period, lang)}
       </p>
     </div>
+    {p.links?.github && (
+      <a
+        data-repo-link
+        href={p.links.github}
+        target="_blank"
+        rel="noopener"
+        aria-label={`GitHub — ${p.name}`}
+        title="GitHub"
+        class="-mt-1 -mr-1 grid size-9 shrink-0 place-items-center rounded-lg text-muted transition-colors hover:bg-surface-2 hover:text-heading"
+      >
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d={SOCIAL_ICONS.GitHub.d} /></svg>
+      </a>
+    )}
   </div>
   <p class="mt-3 text-sm leading-relaxed">{pick(p.summary, lang)}</p>
   {p.bullets && (

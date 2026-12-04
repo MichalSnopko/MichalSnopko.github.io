@@ -86,3 +86,16 @@ test('ms-uikit links to its GitHub repo in a new tab', async ({ page }) => {
   await expect(link).toHaveAttribute('target', '_blank');
   await expect(page.locator('#projects [data-project="hometogether"] a[href*="github.com"]')).toHaveCount(0);
 });
+
+test('GitHub link is an icon in the card\'s top-right corner', async ({ page }) => {
+  await page.goto('/');
+  const card = page.locator('#projects [data-project="ms-uikit"]');
+  const gh = card.locator('a[data-repo-link]');
+  await expect(gh).toHaveAccessibleName(/GitHub.*ms-uikit/);
+  await expect(gh.locator('svg')).toHaveCount(1);
+  await expect(card).not.toContainText('Code ↗');
+  const c = (await card.boundingBox())!;
+  const g = (await gh.boundingBox())!;
+  expect(g.y - c.y).toBeLessThan(32);
+  expect(c.x + c.width - (g.x + g.width)).toBeLessThan(32);
+});
