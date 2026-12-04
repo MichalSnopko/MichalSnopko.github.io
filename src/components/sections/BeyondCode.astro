@@ -58,7 +58,7 @@ const tiles = beyondMosaic.map((id) => withIcon(hobbies.find((h) => h.id === id)
         class:list={['relative overflow-hidden rounded-2xl border border-line', i === 0 && 'row-span-2', !h.photo && TILE_BG[i]]}
       >
         {h.photo ? (
-          <Image src={assetImage(h.photo)} alt={pick(h.title, lang)} width={600} height={600} class="absolute inset-0 size-full object-cover" />
+          <Image src={assetImage(h.photo)} alt={pick(h.title, lang)} width={800} widths={[480, 800]} sizes="(min-width: 1024px) 320px, 60vw" class="absolute inset-0 size-full object-cover" />
         ) : (
           <Icon aria-hidden="true" stroke-width={1.2} class="absolute inset-0 m-auto size-14 text-heading/40" />
         )}

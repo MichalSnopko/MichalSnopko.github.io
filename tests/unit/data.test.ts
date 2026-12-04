@@ -144,10 +144,10 @@ describe('content', () => {
       'NgRome 24', 'Angular Architecture Workshop', 'JSDays 26', 'AI workshop',
     ]);
   });
-  test('seven hobbies, only running has a photo', () => {
+  test('seven hobbies; hiking and cooking have photos', () => {
     expect(hobbies.map((h) => h.id)).toEqual(['running', 'swimming', 'cycling', 'nordic-walking', 'hiking', 'cooking', 'learning']);
-    expect(hobbies.filter((h) => h.photo).map((h) => h.id)).toEqual(['running']);
-    expect(beyondMosaic).toEqual(['running', 'hiking', 'cooking']);
+    expect(hobbies.filter((h) => h.photo).map((h) => h.id)).toEqual(['hiking', 'cooking']);
+    expect(beyondMosaic).toEqual(['hiking', 'cooking', 'running']);
     expect(beyondHeadline.en).toMatch(/^Family first/);
   });
   test('AI section mentions the tools', () => {

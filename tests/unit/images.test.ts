@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import { assetImage } from '../../src/lib/images';
 
 test('resolves an image from src/assets', () => {
-  expect(assetImage('hobbies/running-placeholder.svg')).toBeTruthy();
+  expect(assetImage('hobbies/hike.jpg')).toBeTruthy();
 });
 
 test('missing image fails loudly at build time', () => {
