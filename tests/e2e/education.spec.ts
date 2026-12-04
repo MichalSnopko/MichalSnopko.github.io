@@ -65,3 +65,15 @@ test('schools are named and show their logos', async ({ page }) => {
   await expect(page.locator('[data-edu]').nth(0)).toContainText('Univerzita Mateja Bela v Banskej Bystrici');
   await expect(page.locator('[data-edu]').nth(1)).toContainText('Stredná priemyselná škola Jozefa Murgaša');
 });
+
+test('secondary school shows its Cisco certificates with the Cisco logo', async ({ page }) => {
+  await page.goto('/');
+  const school = page.locator('[data-edu]').nth(1);
+  const certs = school.locator('[data-cert]');
+  await expect(certs).toHaveText(['Cisco CCNA 1', 'Cisco IT Essentials']);
+  await expect(school.locator('[data-cert] svg[data-issuer="cisco"]')).toHaveCount(2);
+  await expect(school).toContainText('Certificates');
+  await expect(page.locator('[data-edu]').nth(0).locator('[data-cert]')).toHaveCount(0);
+  await page.goto('/sk/');
+  await expect(page.locator('[data-edu]').nth(1)).toContainText('Certifikáty');
+});

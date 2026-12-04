@@ -60,6 +60,8 @@ export type Education = {
   field: Localized;
   /** School logo in src/assets, e.g. 'schools/umb.png'; falls back to an icon. */
   logo?: string;
+  /** Certificates earned during the studies, shown as chips with the issuer's logo. */
+  certificates?: { name: string; issuer: 'cisco' }[];
 };
 /** Years are computed from the periods of active use (gaps don't count). */
 export type CoreSkill = {

@@ -20,6 +20,10 @@ export const education: Education[] = [
       sk: 'Stredná priemyselná škola Jozefa Murgaša, Banská Bystrica',
     },
     logo: 'schools/spsjm.png',
+    certificates: [
+      { name: 'Cisco CCNA 1', issuer: 'cisco' },
+      { name: 'Cisco IT Essentials', issuer: 'cisco' },
+    ],
     field: { en: 'Information and Network Technologies', sk: 'Informačné a sieťové technológie' },
   },
 ];
