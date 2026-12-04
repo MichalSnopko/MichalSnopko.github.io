@@ -12,6 +12,7 @@ interface Props {
 }
 const { lang } = Astro.props;
 const fullName = `${profile.firstName} ${profile.surname}`;
+const initials = `${profile.firstName[0]}${profile.surname[0]}`;
 
 // Core-tech logos placed on the avatar ring: start slightly right of the bottom centre and run up the right side,
 // each a bit smaller and fainter (Angular → TypeScript → Java → Spring Boot). Positions are % of the ring box.
@@ -51,8 +52,8 @@ const orbit = ORBIT_TECH.map((tech, i) => {
         {profile.photo ? (
           <Image src={assetImage(profile.photo)} alt={fullName} width={448} height={448} class="size-40 rounded-full border-4 border-bg object-cover lg:size-56" />
         ) : (
-          <div aria-hidden="true" class="grid size-40 place-items-center rounded-full border-4 border-bg bg-gradient-to-br from-accent-1/30 to-surface-2 text-5xl font-bold text-heading lg:size-56 lg:text-6xl">
-            {profile.firstName[0]}
+          <div aria-hidden="true" class="grid size-40 place-items-center rounded-full border-4 border-bg bg-gradient-to-br from-accent-1/30 to-surface-2 text-5xl font-bold tracking-tight text-heading lg:size-56 lg:text-6xl">
+            <span data-initials>{initials}</span>
           </div>
         )}
         <ul data-orbit class="absolute inset-0" aria-label={t(lang, 'stack.core')}>

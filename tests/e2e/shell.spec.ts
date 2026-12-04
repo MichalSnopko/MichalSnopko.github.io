@@ -142,3 +142,8 @@ test('core-tech icons sit on the avatar ring, shrinking and fading Angular → J
   // no frames around the logos
   expect(await items.first().evaluate((e) => getComputedStyle(e).borderTopWidth)).toBe('0px');
 });
+
+test('without a photo the avatar shows the initials MS', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('[data-hero-photo] [data-initials]')).toHaveText('MS');
+});
