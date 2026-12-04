@@ -3,30 +3,30 @@ import { expect, test } from '@playwright/test';
 test('headline shows computed years and lists fintech last', async ({ page }) => {
   await page.goto('/');
   const h = page.locator('[data-about-headline]');
-  await expect(h).toHaveText(/\d+\+\syears across e-government, education and lately fintech/);
+  await expect(h).toHaveText(/with \d+\+\syears of experience across e-government, education and fintech/);
   await expect(h).not.toHaveText(/\{years\}/);
-  await expect(h.locator('[data-highlight]')).toHaveText('large systems that stay maintainable');
-  await expect(h).toHaveText(/who builds large systems that stay maintainable — \d+\+\syears/);
+  await expect(h.locator('[data-highlight]')).toHaveText('systems designed to scale and last');
+  await expect(h).toHaveText(/building systems designed to scale and last — with \d+\+\syears/);
 });
 
 test('years number never wraps away from its word', async ({ page }) => {
   await page.goto('/');
   expect(await page.locator('[data-about-headline]').textContent()).toMatch(/\d+\+\u00a0years/);
   await page.goto('/sk/');
-  expect(await page.locator('[data-about-headline]').textContent()).toMatch(/\d+\+\u00a0rokov/);
+  expect(await page.locator('[data-about-headline]').textContent()).toMatch(/\d+\+\u00a0rokmi/);
 });
 
-test('Slovak headline uses Slovak plural years', async ({ page }) => {
+test('Slovak headline uses the instrumental "rokmi" after "s"', async ({ page }) => {
   await page.goto('/sk/');
   const h = page.locator('[data-about-headline]');
-  await expect(h).toHaveText(/stavia veľké systémy, ktoré sa dajú dlhodobo udržiavať — \d+\+\srokov/);
+  await expect(h).toHaveText(/vyvíja systémy pripravené rásť a dlhodobo fungovať — s \d+\+\srokmi skúseností/);
   await expect(h).not.toHaveText(/\{years\}/);
 });
 
 test('four pillars, language chips, no Spring AI mention', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#about [data-pillar]')).toHaveCount(4);
-  await expect(page.locator('#about [data-pillar="ai"]')).toContainText('AI as a teammate');
+  await expect(page.locator('#about [data-pillar="ai"]')).toContainText('AI as a development partner');
   await expect(page.locator('#about')).not.toContainText(/Spring AI|Ollama/);
   await expect(page.locator('#about [data-lang-chip]')).toHaveCount(2);
 });
@@ -89,5 +89,5 @@ test('headline and meta description show career years as "N+"', async ({ page })
   await expect(page.locator('[data-about-headline]')).toContainText(`${plus}\u00a0years`);
   await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', new RegExp(`${plus.replace('+', '\\+')} years of experience`));
   await page.goto('/sk/');
-  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', new RegExp(`${plus.replace('+', '\\+')} rokov praxe`));
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', new RegExp(`s ${plus.replace('+', '\\+')} rokmi skúseností`));
 });

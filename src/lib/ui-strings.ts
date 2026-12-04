@@ -47,7 +47,7 @@ const en = {
   'education.certificates': 'Certificates',
   'contact.headline': "Let's build something",
   'contact.highlight': 'that lasts.',
-  'contact.text': 'Open to new opportunities and good conversations about Angular, Java or AI in development.',
+  'contact.text': 'Open to new opportunities and meaningful conversations about Angular, Java and AI-powered software development.',
   'lang.switch': 'Slovenčina',
   'lang.switchShort': 'SK',
   'lang.current': 'EN',
@@ -60,8 +60,8 @@ const en = {
   'timeline.education': 'Education',
   'meta.title': '{name} — Senior Developer · Angular, TypeScript, Java',
   'meta.description':
-    'Senior developer with {years} of experience, focused on Angular and TypeScript, with a Java & Spring Boot background. Projects, experience and contact.',
-  'footer.built': 'Built with Astro & Tailwind. Hosted on GitHub Pages.',
+    'Senior Developer with {years} of experience, specialising in Angular and TypeScript, with a background in Java and Spring Boot. Explore my projects and experience.',
+  'footer.built': 'Built with Astro & Tailwind CSS. Hosted on GitHub Pages.',
 } as const;
 
 type Dict = { [K in keyof typeof en]: string };
@@ -112,9 +112,9 @@ const sk: Dict = {
   'projects.screenshot': 'snímka obrazovky',
   'education.languages': 'Jazyky',
   'education.certificates': 'Certifikáty',
-  'contact.headline': 'Poďme spolu postaviť niečo,',
+  'contact.headline': 'Poďme spolu vytvoriť niečo',
   'contact.highlight': 'čo vydrží.',
-  'contact.text': 'Som otvorený novým príležitostiam aj dobrým rozhovorom o Angulari, Jave či AI vo vývoji.',
+  'contact.text': 'Som otvorený novým príležitostiam a zaujímavým rozhovorom o Angulari, Jave a využití AI pri vývoji softvéru.',
   'lang.switch': 'English',
   'lang.switchShort': 'EN',
   'lang.current': 'SK',
@@ -127,8 +127,8 @@ const sk: Dict = {
   'timeline.education': 'Vzdelanie',
   'meta.title': '{name} — Senior Developer · Angular, TypeScript, Java',
   'meta.description':
-    'Senior developer, {years} praxe, zameraný na Angular a TypeScript, so skúsenosťami s Javou a Spring Bootom. Projekty, skúsenosti a kontakt.',
-  'footer.built': 'Postavené v Astre a Tailwinde. Hostované na GitHub Pages.',
+    'Senior Developer s {years} skúseností, zameraný na Angular a TypeScript, so skúsenosťami s Javou a Spring Bootom. Pozrite si moje projekty a pracovné skúsenosti.',
+  'footer.built': 'Vytvorené pomocou Astro a Tailwind CSS. Hostované na GitHub Pages.',
 };
 
 export const UI = { en, sk } as const;

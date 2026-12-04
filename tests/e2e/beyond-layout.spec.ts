@@ -4,7 +4,7 @@ test('story with headline and seven hobby chips; mosaic of hiking, cooking and r
   await page.goto('/');
   const b = page.locator('#beyond');
   await expect(b.locator('[data-beyond-headline]')).toContainText('Family first');
-  await expect(b).toContainText(/family man/i);
+  await expect(b).toContainText(/family comes first/i);
   await expect(b.locator('[data-hobby-chip]')).toHaveCount(7);
   await expect(b.locator('[data-hobby-grid] [data-hobby]')).toHaveCount(3);
   await expect(b.locator('[data-hobby="hiking"] img')).toHaveAttribute('alt', /.+/);

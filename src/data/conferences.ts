@@ -9,7 +9,6 @@ export const conferences: Conference[] = [
     takeaway: {
       en: 'Talks and workshops on Angular, TypeScript, state management and performance; applied selected best practices in daily work.',
       sk: 'Prednášky a workshopy o Angulari, TypeScripte, state managemente a výkone; vybrané postupy som zaviedol do každodennej práce.',
-      skDraft: true,
     },
   },
   {
@@ -28,9 +27,8 @@ export const conferences: Conference[] = [
     kind: 'conference',
     place: 'Online',
     takeaway: {
-      en: 'Talks on everyday use of AI tools and on preventing XSS attacks.',
-      sk: 'Prednášky o každodennom používaní AI nástrojov a o prevencii XSS útokov.',
-      skDraft: true,
+      en: 'Talks covering practical AI tool usage in development and techniques for preventing XSS attacks.',
+      sk: 'Prednášky o praktickom využití AI nástrojov pri vývoji a technikách prevencie XSS útokov.',
     },
   },
   {

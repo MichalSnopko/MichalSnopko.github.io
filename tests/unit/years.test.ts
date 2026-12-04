@@ -42,8 +42,8 @@ test('fillYears replaces the {years} token', () => {
 
 import { careerYearsLabel } from '../../src/lib/years';
 
-test('career years count every calendar year worked, shown as "N+"', () => {
+test('career years count every calendar year worked, shown as "N+" (Slovak in the instrumental case)', () => {
   expect(careerYearsLabel(2017, 'en', new Date('2026-12-04'))).toBe('10+ years');
-  expect(careerYearsLabel(2017, 'sk', new Date('2026-12-04'))).toBe('10+ rokov');
+  expect(careerYearsLabel(2017, 'sk', new Date('2026-12-04'))).toBe('10+ rokmi'); // instrumental, used after "s"
   expect(careerYearsLabel(2017, 'en', new Date('2027-01-01'))).toBe('11+ years');
 });

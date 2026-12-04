@@ -16,7 +16,7 @@ export const education: Education[] = [
     period: { from: 2010, to: 2014 },
     kind: 'school',
     school: {
-      en: 'Jozef Murgaš Secondary Industrial School, Banská Bystrica',
+      en: 'Jozef Murgaš Secondary Technical School, Banská Bystrica',
       sk: 'Stredná priemyselná škola Jozefa Murgaša, Banská Bystrica',
     },
     logo: 'schools/spsjm.png',

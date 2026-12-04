@@ -221,29 +221,24 @@ describe('own projects tech and links', () => {
   });
 });
 
-describe('Slovak texts approved by Michal (2026-12-04)', () => {
-  const approved: [string, { en: string; sk?: string; skDraft?: boolean }, string][] = [
-    ['pillar lasting', profile.about.pillars[0].text, 'Veľké Angular systémy s jasnou architektúrou, znovupoužiteľnými knižnicami komponentov a pravidelnými upgradmi, vďaka ktorým dlhé roky dobre fungujú.'],
-    ['pillar lead', profile.about.pillars[1].text, 'Viedol som frontendové tímy: mentoring vývojárov, code review a koordinácia s UX a backendom, aby tím dodával ako celok.'],
-    ['pillar e2e title', profile.about.pillars[2].title, 'Od frontendu po backend'],
-    ['Claude Code', aiTools.find((x) => x.name === 'Claude Code')!.text, 'Agentické programovanie v termináli: plánovanie, refaktoring a vývoj podľa špecifikácie.'],
-    ['Junie', aiTools.find((x) => x.name === 'Junie')!.text, 'Môj každodenný AI agent v PSS — pracuje priamo v IntelliJ IDEA a WebStorme s Java aj Angular kódom.'],
-    ['AI workshop', aiWorkshop, 'Absolvoval som 5-dňový workshop v Prahe o agentickom vývoji s AI so zameraním na Specification-Driven Development (SDD).'],
-    ['Business Register', projects.find((p) => p.id === 'business-register-demo')!.summary, 'Proof of concept nového slovenského Obchodného registra vo forme progresívnej webovej aplikácie (PWA).'],
-    ['Healthcare portal', projects.find((p) => p.id === 'healthcare-provider-portal')!.summary, 'Dashboard a elektronická schránka zdravotnej poisťovne pre poskytovateľov zdravotnej starostlivosti (Liferay portlety).'],
-    ['Angular workshop', conferences.find((c) => c.name === 'Angular Architecture Workshop')!.takeaway!, 'Praktický workshop o škálovateľnej architektúre Angular aplikácií: štruktúra feature modulov, state patterny, hranice závislostí a udržiavateľnosť.'],
-    ['AI workshop conf', conferences.find((c) => c.name === 'AI workshop')!.takeaway!, '5-dňový workshop o vývoji s AI v agentickom režime so zameraním na Specification-Driven Development.'],
-    ['beyond headline', beyondHeadline, 'Na prvom mieste rodina. Potom hory, kuchyňa a veľa zvedavosti.'],
-    ['family', family, 'Mimo práce som rodinný typ. Keď neprogramujem, nájdete ma pri behu (rád sa zúčastňujem aj pretekov a iných bežeckých podujatí), na túre alebo v kuchyni — a stále sa učím niečo nové.'],
-    ['swimming', hobbies.find((h) => h.id === 'swimming')!.text, 'Pár dĺžok v bazéne ako reset po dlhom dni.'],
-  ];
-  for (const [name, text, sk] of approved) {
-    test(name, () => {
-      expect(text.sk).toBe(sk);
-      expect(text.skDraft).toBeFalsy();
-    });
-  }
-  test('family text mentions races and running events in English too', () => {
-    expect(family.en).toMatch(/races and other running events/);
+describe('texts reviewed by Michal (2026-12-04)', () => {
+  test('no Slovak text is left as an agent draft', () => {
+    const drafts: string[] = [];
+    const walk = (v: unknown, path: string) => {
+      if (!v || typeof v !== 'object') return;
+      if ((v as { skDraft?: boolean }).skDraft) drafts.push(path);
+      for (const [k, x] of Object.entries(v)) walk(x, `${path}.${k}`);
+    };
+    walk({ profile, ai, jobs, projects, conferences, hobbies, family, beyondHeadline, education, skills }, 'data');
+    expect(drafts).toEqual([]);
+  });
+  test('reviewed wording is in place', () => {
+    expect(family.sk).toBe('Mimo práce je pre mňa na prvom mieste rodina. Keď práve neprogramujem, najčastejšie ma nájdete pri behu, na pretekoch, turistike alebo pri skúšaní nových receptov. Rád objavujem nové veci a neustále sa učím.');
+    expect(beyondHeadline.en).toBe('Family first. Then running and races, hiking, different sports, the kitchen and plenty of curiosity.');
+    expect(profile.about.pillars.find((p) => p.id === 'ai')!.title.sk).toBe('AI ako partner pri vývoji');
+    expect(hobbies.find((h) => h.id === 'cycling')!.title.sk).toBe('Cyklistika');
+  });
+  test('Slovak career-years templates read "s 10+ rokmi skúseností"', () => {
+    expect(profile.about.headline.after.sk).toContain('s {years} skúseností');
   });
 });

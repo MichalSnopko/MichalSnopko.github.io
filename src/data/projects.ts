@@ -1,5 +1,4 @@
 import { githubRepo } from '../config';
-import { draft } from './draft';
 import type { Project } from './types';
 
 export const projects: Project[] = [
@@ -12,10 +11,7 @@ export const projects: Project[] = [
     period: { from: 2026, to: 'present' }, // TODO(michal): real start year
     domain: 'devtools',
     // TODO(michal): real description and screenshot (src/assets/projects/ms-uikit.png → image: 'projects/ms-uikit.png')
-    summary: draft(
-      'My own UI kit — reusable, accessible components I build and document in my free time.',
-      'Môj vlastný UI kit — znovupoužiteľné a prístupné komponenty, ktoré vo voľnom čase vyvíjam a dokumentujem.',
-    ),
+    summary: { en: 'A personal UI kit featuring reusable, accessible components, developed and documented in my free time.', sk: 'Vlastná knižnica UI komponentov s dôrazom na znovupoužiteľnosť a prístupnosť, ktorú vyvíjam a dokumentujem vo voľnom čase.' },
     tech: ['angular', 'typescript', 'tailwind', 'html', 'scss', 'claude-code', 'codex', 'playwright'],
     links: { github: githubRepo('ms-uikit') }, // TODO(michal): confirm the repo name and that it is public
   },
@@ -27,10 +23,7 @@ export const projects: Project[] = [
     period: { from: 2026, to: 'present' }, // TODO(michal): real start year
     domain: 'personal-finance',
     // TODO(michal): real description, GitHub URL and screenshot (src/assets/projects/hometogether.png → image: 'projects/hometogether.png')
-    summary: draft(
-      'A household finance tracker — shared budgets and expenses for the whole family.',
-      'Aplikácia na sledovanie financií domácnosti — spoločné rozpočty a výdavky pre celú rodinu.',
-    ),
+    summary: { en: 'An all-in-one family management system for coordinating everyday life, from shared events and finances to household tasks, reminders and vehicle management.', sk: 'Komplexný systém na správu rodinného života – od spoločných udalostí a financií až po rozdeľovanie domácich úloh, pripomienky a správu vozidiel.' },
     // Ordered by importance: the first 8 are visible, the rest sit behind "+N".
     tech: [
       'angular', 'typescript', 'java', 'spring-boot', 'spring-ai', 'spring-security', 'ollama', 'claude-code',
@@ -48,15 +41,12 @@ export const projects: Project[] = [
     focus: 'frontend',
     period: { from: 2025, to: 2026 },
     domain: 'education',
-    summary: draft(
-      'Platform for competency assessment, testing and surveys for companies, schools and individuals.',
-      'Platforma na hodnotenie kompetencií, testovanie a prieskumy pre firmy, školy aj jednotlivcov.',
-    ),
-    role: draft('Frontend developer', 'Frontend developer'),
+    summary: { en: 'A platform for competency assessment, testing and surveys, designed for businesses, schools and individuals.', sk: 'Platforma na hodnotenie kompetencií, testovanie a tvorbu prieskumov pre firmy, školy aj jednotlivcov.' },
+    role: { en: 'Frontend Developer', sk: 'Frontend developer' },
     bullets: [
-      draft('Complex Angular application built with UX designers and the backend team.', 'Komplexná Angular aplikácia v spolupráci s UX dizajnérmi a backend tímom.'),
-      draft('Integrations of external services (FinStat, Tatra banka payment gateway).', 'Integrácie externých služieb (FinStat, platobná brána Tatra banky).'),
-      draft('Custom UI components and data visualisations with d3.js.', 'UI komponenty na mieru a vizualizácie dát v d3.js.'),
+      { en: 'Developed a complex Angular application in close collaboration with UX designers and the backend team.', sk: 'Vývoj komplexnej Angular aplikácie v úzkej spolupráci s UX dizajnérmi a backend tímom.' },
+      { en: "Integrated external services, including FinStat and Tatra banka's payment gateway.", sk: 'Integrácia externých služieb vrátane FinStatu a platobnej brány Tatra banky.' },
+      { en: 'Built custom UI components and interactive data visualisations using D3.js.', sk: 'Vývoj vlastných UI komponentov a interaktívnych vizualizácií dát pomocou D3.js.' },
     ],
     tech: ['angular', 'signals', 'ngrx', 'typescript', 'bootstrap', 'd3', 'openapi', 'freemarker', 'keycloak', 'payment-gateway', 'docker', 'figma', 'cursor', 'codex'],
     // TODO(michal): add links.site + image if the platform is public
@@ -68,14 +58,11 @@ export const projects: Project[] = [
     focus: 'frontend',
     period: { from: 2021, to: 2026 },
     domain: 'education',
-    summary: draft(
-      'Platform for teaching, competency assessment, testing and surveys for schools.',
-      'Platforma na výučbu, hodnotenie kompetencií, testovanie a prieskumy pre školy.',
-    ),
-    role: draft('Frontend team lead', 'Vedúci frontend tímu'),
+    summary: { en: 'An educational platform for teaching, competency assessment and testing in schools.', sk: 'Vzdelávacia platforma pre školy zameraná na výučbu, hodnotenie kompetencií a testovanie.' },
+    role: { en: 'Frontend Team Lead', sk: 'Vedúci frontend tímu' },
     bullets: [
-      draft('Led a small frontend team — mentoring and code reviews.', 'Vedenie malého frontend tímu — mentoring a code review.'),
-      draft('Design and implementation of custom UI components.', 'Návrh a implementácia UI komponentov na mieru.'),
+      { en: 'Led a small frontend team, focusing on mentoring and code reviews.', sk: 'Vedenie menšieho frontendového tímu so zameraním na mentoring a code review.' },
+      { en: 'Designed and implemented custom UI components.', sk: 'Návrh a implementácia UI komponentov na mieru.' },
     ],
     tech: ['angular', 'typescript', 'bootstrap', 'openapi', 'rest-api', 'keycloak'],
     // TODO(michal): add links.site + image if the platform is public
@@ -87,14 +74,11 @@ export const projects: Project[] = [
     focus: 'frontend',
     period: { from: 2025, to: 2025 },
     domain: 'documents',
-    summary: draft(
-      'Document management system with role management and digital signing.',
-      'Systém na správu dokumentov so správou rolí a digitálnym podpisovaním.',
-    ),
-    role: draft('Frontend developer', 'Frontend developer'),
+    summary: { en: 'A document management system featuring role-based access management and digital signatures.', sk: 'Systém na správu dokumentov s riadením prístupových práv a podporou digitálneho podpisovania.' },
+    role: { en: 'Frontend Developer', sk: 'Frontend developer' },
     bullets: [
-      draft('Modern Angular 19 app with Signals, NgRx and an Nx monorepo.', 'Moderná Angular 19 aplikácia so Signals, NgRx a Nx monorepom.'),
-      draft('Custom UI components documented in Storybook.', 'UI komponenty na mieru zdokumentované v Storybooku.'),
+      { en: 'Developed a modern Angular 19 application using Signals, NgRx and an Nx monorepo architecture.', sk: 'Vývoj modernej aplikácie v Angulari 19 s využitím Signals, NgRx a architektúry Nx monorepa.' },
+      { en: 'Created custom UI components and documented them in Storybook.', sk: 'Tvorba vlastných UI komponentov a ich dokumentácia v Storybooku.' },
     ],
     tech: ['angular', 'signals', 'ngrx', 'typescript', 'tailwind', 'nx', 'pnpm', 'storybook', 'primeng', 'taiga-ui', 'openapi', 'keycloak', 'docker', 'figma'],
   },
@@ -105,14 +89,11 @@ export const projects: Project[] = [
     focus: 'frontend',
     period: { from: 2023, to: 2023 },
     domain: 'egov',
-    summary: draft(
-      'Platform integrating public authorities with CSRU services within the public sector.',
-      'Platforma na integráciu orgánov verejnej moci so službami CSRU vo verejnom sektore.',
-    ),
-    role: draft('Frontend team lead', 'Vedúci frontend tímu'),
+    summary: { en: 'An integration platform connecting public authorities with CSRU services across the public sector.', sk: 'Integračná platforma prepájajúca orgány verejnej moci so službami CSRU vo verejnom sektore.' },
+    role: { en: 'Frontend Team Lead', sk: 'Vedúci frontend tímu' },
     bullets: [
-      draft('React e-government application built on the ID-SK design system.', 'E-government aplikácia v Reacte postavená na dizajn systéme ID-SK.'),
-      draft('Storybook documentation for existing custom UI components.', 'Dokumentácia existujúcich UI komponentov v Storybooku.'),
+      { en: 'Developed an e-government application in React, built on the ID-SK design system.', sk: 'Vývoj e-government aplikácie v Reacte postavenej na dizajnovom systéme ID-SK.' },
+      { en: 'Documented existing custom UI components in Storybook.', sk: 'Dokumentácia existujúcich vlastných UI komponentov v Storybooku.' },
     ],
     tech: ['react', 'redux', 'storybook', 'idsk', 'rest-api', 'keycloak'],
   },
@@ -123,11 +104,8 @@ export const projects: Project[] = [
     focus: 'fullstack',
     period: { from: 2026, to: 'present' },
     domain: 'fintech',
-    summary: draft(
-      'Multiple Spring Boot microservices and Angular applications across banking systems.',
-      'Viaceré Spring Boot mikroslužby a Angular aplikácie naprieč bankovými systémami.',
-    ),
-    role: draft('Fullstack developer', 'Fullstack developer'),
+    summary: { en: 'Developing Spring Boot microservices within a large-scale banking system.', sk: 'Vývoj Spring Boot mikroslužieb v rámci rozsiahleho bankového systému.' },
+    role: { en: 'Fullstack Developer', sk: 'Fullstack developer' },
     tech: ['angular', 'java', 'spring-boot', 'mongodb', 'kafka', 'kibana', 'rest-api', 'openapi', 'docker-swarm'],
   },
   {
@@ -137,14 +115,11 @@ export const projects: Project[] = [
     focus: 'fullstack',
     period: { from: 2017, to: 2019 },
     domain: 'education',
-    summary: draft(
-      'E-learning platform with real-time teaching between student and teacher via chat and video.',
-      'E-learningová platforma s výučbou v reálnom čase medzi študentom a učiteľom cez chat a video.',
-    ),
-    role: draft('Fullstack developer', 'Fullstack developer'),
+    summary: { en: 'An e-learning platform enabling real-time interaction between students and teachers through video and chat.', sk: 'E-learningová platforma umožňujúca interakciu medzi študentmi a učiteľmi v reálnom čase prostredníctvom videa a chatu.' },
+    role: { en: 'Fullstack Developer', sk: 'Fullstack developer' },
     bullets: [
-      draft('Complex AngularJS application with WebRTC video and WebSocket chat.', 'Komplexná AngularJS aplikácia s WebRTC videom a WebSocket chatom.'),
-      draft('Spring Boot microservices.', 'Mikroslužby v Spring Boote.'),
+      { en: 'Developed a complex AngularJS application with WebRTC video streaming and WebSocket-based chat.', sk: 'Vývoj komplexnej aplikácie v AngularJS s videokomunikáciou cez WebRTC a chatom postaveným na WebSocketoch.' },
+      { en: 'Developed backend microservices using Spring Boot.', sk: 'Vývoj backendových mikroslužieb pomocou Spring Bootu.' },
     ],
     tech: ['angularjs', 'javascript', 'jquery', 'websockets', 'webrtc', 'kurento', 'postgresql', 'bootstrap', 'java', 'spring-boot'],
     // TODO(michal): add links.site + image if the platform is public
@@ -158,7 +133,7 @@ export const projects: Project[] = [
     focus: 'frontend',
     period: { from: 2024, to: 2026 },
     domain: 'education',
-    summary: draft('Competency assessment, testing and surveys for companies; legacy frontend modernisation.', 'Hodnotenie kompetencií, testovanie a prieskumy pre firmy; modernizácia staršieho frontendu.'),
+    summary: { en: 'A platform for competency assessment, testing and surveys for businesses, alongside legacy frontend modernisation.', sk: 'Platforma na hodnotenie kompetencií, testovanie a prieskumy pre firmy vrátane modernizácie starších frontendových riešení.' },
     tech: ['angular', 'bootstrap', 'typescript', 'markdown', 'keycloak'],
   },
   {
@@ -168,7 +143,7 @@ export const projects: Project[] = [
     focus: 'frontend',
     period: { from: 2023, to: 2024 },
     domain: 'egov',
-    summary: draft('E-government system tracking social security for customs officers; frontend team lead.', 'E-government systém sociálneho zabezpečenia colníkov; vedenie frontend tímu.'),
+    summary: { en: 'An e-government system for managing social security for customs officers, with frontend team leadership.', sk: 'E-government systém na správu sociálneho zabezpečenia colníkov, vrátane vedenia frontendového tímu.' },
     tech: ['angular', 'bootstrap', 'openapi', 'rest-api', 'keycloak'],
   },
   {
@@ -178,7 +153,7 @@ export const projects: Project[] = [
     focus: 'frontend',
     period: { from: 2020, to: 2020 },
     domain: 'internal',
-    summary: draft('Internal Angular app for attendance and company processes.', 'Interná Angular aplikácia na dochádzku a firemné procesy.'),
+    summary: { en: 'An internal Angular application for employee attendance tracking and company processes.', sk: 'Interná Angular aplikácia na evidenciu dochádzky a podporu firemných procesov.' },
     tech: ['angular', 'typescript', 'bootstrap'],
   },
   {
@@ -188,7 +163,7 @@ export const projects: Project[] = [
     focus: 'backend',
     period: { from: 2021, to: 2021 },
     domain: 'egov',
-    summary: draft('GDPR-compliant personal data management: SOAP integrations, Spring Boot microservices and Apache Camel routes.', 'Správa osobných údajov podľa GDPR: SOAP integrácie, Spring Boot mikroslužby a Apache Camel routy.'),
+    summary: { en: 'A GDPR-compliant personal data management system featuring SOAP integrations, Spring Boot microservices and Apache Camel routes.', sk: 'Systém na správu osobných údajov v súlade s GDPR, využívajúci SOAP integrácie, Spring Boot mikroslužby a routy Apache Camel.' },
     tech: ['java', 'spring-boot', 'quarkus', 'apache-camel', 'thymeleaf', 'kafka', 'kubernetes', 'docker', 'soap', 'rest-api'],
   },
   {
@@ -198,7 +173,7 @@ export const projects: Project[] = [
     focus: 'fullstack',
     period: { from: 2021, to: 2021 },
     domain: 'egov',
-    summary: draft('Social security platform for the Slovak military; Angular development and REST/OpenAPI design.', 'Platforma sociálneho zabezpečenia pre slovenskú armádu; vývoj v Angulari a návrh REST/OpenAPI.'),
+    summary: { en: 'A social security platform for the Slovak Armed Forces, involving Angular development and REST/OpenAPI design.', sk: 'Platforma sociálneho zabezpečenia pre Ozbrojené sily SR so zameraním na vývoj v Angulari a návrh REST API a OpenAPI špecifikácií.' },
     tech: ['java', 'spring-boot', 'thymeleaf', 'kafka', 'kubernetes', 'docker', 'angular', 'rest-api', 'openapi'],
   },
   {
@@ -209,8 +184,8 @@ export const projects: Project[] = [
     period: { from: 2020, to: 2021 },
     domain: 'egov',
     summary: {
-      en: 'Proof of concept of a new Slovak Business Register as a progressive web app.',
-      sk: 'Proof of concept nového slovenského Obchodného registra vo forme progresívnej webovej aplikácie (PWA).',
+      en: 'A proof of concept for a new Slovak Business Register, built as a progressive web application (PWA).',
+      sk: 'Proof of concept nového slovenského Obchodného registra vytvorený ako progresívna webová aplikácia (PWA).',
     },
     tech: ['java', 'spring-boot', 'angular', 'bootstrap', 'mongodb', 'neo4j', 'activemq', 'pwa'],
   },
@@ -221,7 +196,7 @@ export const projects: Project[] = [
     focus: 'fullstack',
     period: { from: 2019, to: 2020 },
     domain: 'egov',
-    summary: draft('Portal for uploading records and generating evidence numbers, with eID signing via D.Signer.', 'Portál na nahrávanie záznamov a generovanie evidenčných čísel s podpisom cez eID (D.Signer).'),
+    summary: { en: 'A portal for uploading records and generating reference numbers, with eID-based signing through D.Signer.', sk: 'Portál na nahrávanie záznamov a generovanie evidenčných čísel s možnosťou elektronického podpisovania cez eID pomocou D.Signer.' },
     tech: ['java', 'spring-boot', 'angular', 'bootstrap', 'soap', 'rest-api', 'd-signer', 'idsk'],
   },
   {
@@ -232,8 +207,8 @@ export const projects: Project[] = [
     period: { from: 2019, to: 2019 },
     domain: 'healthcare',
     summary: {
-      en: 'Dashboard and electronic mailbox for healthcare providers of a health insurance company (Liferay portlets).',
-      sk: 'Dashboard a elektronická schránka zdravotnej poisťovne pre poskytovateľov zdravotnej starostlivosti (Liferay portlety).',
+      en: 'A dashboard and electronic mailbox for healthcare providers, developed for a health insurance company using Liferay portlets.',
+      sk: 'Dashboard a elektronická schránka pre poskytovateľov zdravotnej starostlivosti, vyvinuté pre zdravotnú poisťovňu pomocou Liferay portletov.',
     },
     tech: ['liferay', 'java', 'angular', 'bootstrap', 'rest-api'],
   },
