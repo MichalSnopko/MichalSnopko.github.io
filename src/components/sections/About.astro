@@ -3,6 +3,10 @@ import { profile, type AboutPillarId } from '../../data/profile';
 import { languages } from '../../data/education';
 import { jobs } from '../../data/experience';
 import { pick, t, type Lang } from '../../lib/i18n';
+import ArrowLeftRight from '@lucide/astro/icons/arrow-left-right';
+import Layers from '@lucide/astro/icons/layers';
+import Sparkles from '@lucide/astro/icons/sparkles';
+import Users from '@lucide/astro/icons/users';
 import { fillYears, yearsLabel, yearsSince } from '../../lib/years';
 
 interface Props {
@@ -16,13 +20,8 @@ const careerStart = Math.min(...jobs.map((j) => j.period.from));
 const years = yearsLabel(yearsSince(careerStart), lang).replace(' ', '\u00a0');
 const after = fillYears(pick(headline.after, lang), years);
 
-// Stroke icons (24×24), drawn with currentColor.
-const ICONS: Record<AboutPillarId, string> = {
-  lasting: 'M12 3 3 7.5l9 4.5 9-4.5L12 3Z M3 12l9 4.5 9-4.5 M3 16.5 12 21l9-4.5',
-  lead: 'M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20 M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.35 M15.5 4.15a3.5 3.5 0 0 1 0 6.7',
-  e2e: 'M4 8h13l-3.5-3.5 M20 16H7l3.5 3.5',
-  ai: 'M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3Z M18.5 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1Z',
-};
+// Lucide icons (ISC), rendered to inline SVG at build time.
+const ICONS: Record<AboutPillarId, typeof Layers> = { lasting: Layers, lead: Users, e2e: ArrowLeftRight, ai: Sparkles };
 ---
 <div class="space-y-6">
   <p data-about-headline class="max-w-[860px] text-xl leading-snug font-bold text-heading sm:text-2xl">
@@ -30,7 +29,7 @@ const ICONS: Record<AboutPillarId, string> = {
   </p>
 
   <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-    {pillars.map((p) => (
+    {pillars.map((p) => ({ p, Icon: ICONS[p.id] })).map(({ p, Icon }) => (
       <li
         data-pillar={p.id}
         class:list={[
@@ -45,9 +44,7 @@ const ICONS: Record<AboutPillarId, string> = {
             p.id === 'ai' ? 'bg-gradient-to-br from-accent-1 to-accent-2 text-white' : 'bg-accent-1/15 text-tag-fg',
           ]}
         >
-          <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d={ICONS[p.id]} />
-          </svg>
+          <Icon class="size-5" stroke-width={1.8} />
         </span>
         <h3 class="font-semibold text-heading">{pick(p.title, lang)}</h3>
         <p class="mt-1 text-sm leading-relaxed">{pick(p.text, lang)}</p>

@@ -74,3 +74,11 @@ for (const theme of ['dark', 'light'] as const) {
     expect(r.to).toBeGreaterThanOrEqual(3);
   });
 }
+
+test('pillar icons are Lucide icons', async ({ page }) => {
+  await page.goto('/');
+  const expected = { lasting: 'layers', lead: 'users', e2e: 'arrow-left-right', ai: 'sparkles' };
+  for (const [id, icon] of Object.entries(expected)) {
+    await expect(page.locator(`#about [data-pillar="${id}"] svg.lucide-${icon}`)).toHaveCount(1);
+  }
+});
