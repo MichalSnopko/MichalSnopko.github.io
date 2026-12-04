@@ -49,9 +49,9 @@ When an agent starts the dev server, use background mode: `npx astro dev --backg
 - **Static only.** No server code, contact form, analytics, CMS or blog.
 - **No UI framework** (React/Vue/Svelte/…). Interactivity is vanilla TS in Astro `<script>`s.
 - **No third-party runtime requests.** Fonts and tech logos are bundled. Use `simple-icons` from npm, never a CDN.
-- **Privacy:** never write a real surname, phone number, e-mail address or photo into the repo.
-  Use the placeholders (`Surname`, `hello@example.com`). Company and project names
-  from the CV are allowed.
+- **Privacy:** Michal's full name (Mgr. Michal Snopko) is public and lives in `src/data/profile.ts`.
+  Never write his phone number, personal e-mail address or photo into the repo; use the
+  placeholder `hello@example.com`. Company and project names from the CV are allowed.
 - **Never publish the source CV:** `*.pdf` is git-ignored. Never copy
   `Kópia súboru Zivotopis EN - anonymized.pdf` into `public/` and never commit it.
 - **Remote:** a private GitHub repo named `portfolio` (`origin`). Push only when Michal asks.

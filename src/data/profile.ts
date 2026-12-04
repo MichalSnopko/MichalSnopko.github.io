@@ -6,7 +6,7 @@ export type AboutPillar = { id: AboutPillarId; title: Localized; text: Localized
 export const profile = {
   degree: 'Mgr.',
   firstName: 'Michal',
-  surname: 'Surname', // TODO(michal): real surname
+  surname: 'Snopko',
   /** Photo in src/assets, e.g. 'profile/michal.jpg'. Until set, the hero shows the initial. */
   photo: undefined as string | undefined, // TODO(michal): add a profile photo
   title: { en: 'Senior Developer', sk: 'Senior Developer' } satisfies Localized,

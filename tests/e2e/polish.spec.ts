@@ -54,8 +54,8 @@ test('hobby photo goes through the Astro image pipeline with dimensions', async 
   await expect(img).toHaveAttribute('height', /\d+/);
 });
 
-test('JSON-LD omits the placeholder surname', async ({ page }) => {
+test('JSON-LD carries the full name', async ({ page }) => {
   await page.goto('/');
   const data = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) ?? '{}');
-  expect(data.name).toBe('Michal');
+  expect(data.name).toBe('Michal Snopko');
 });

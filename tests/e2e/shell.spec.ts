@@ -31,7 +31,7 @@ test.describe('hero', () => {
     await page.goto('/');
     const hero = page.locator('[data-hero]');
     await expect(hero.locator('[data-degree]')).toHaveText('Mgr.');
-    await expect(hero.locator('h1')).toHaveText('Michal Surname');
+    await expect(hero.locator('h1')).toHaveText('Michal Snopko');
     for (const name of ['Angular', 'TypeScript', 'Java']) {
       await expect(hero.getByRole('img', { name, exact: true })).toBeVisible();
     }
