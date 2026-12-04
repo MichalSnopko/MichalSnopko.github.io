@@ -47,3 +47,6 @@ export const jobs: Job[] = [
     tech: ['java', 'spring-boot', 'rest-api', 'postgresql'],
   },
 ];
+
+/** First year of the career (earliest job start). */
+export const careerStart = Math.min(...jobs.map((j) => j.period.from));

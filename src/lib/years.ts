@@ -29,3 +29,10 @@ export function yearsLabel(n: number, lang: Lang): string {
 export function fillYears(template: string, label: string): string {
   return template.replaceAll('{years}', label);
 }
+
+/** Career length shown as "10+ years" / "10+ rokov": every calendar year worked, including the first. */
+export function careerYearsLabel(since: number, lang: Lang, now = new Date()): string {
+  const n = now.getFullYear() - since + 1;
+  const [num, word] = yearsLabel(n, lang).split(' ');
+  return `${num}+ ${word}`;
+}

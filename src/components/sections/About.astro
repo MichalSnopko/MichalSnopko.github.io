@@ -1,13 +1,13 @@
 ---
 import { profile, type AboutPillarId } from '../../data/profile';
 import { languages } from '../../data/education';
-import { jobs } from '../../data/experience';
+import { careerStart } from '../../data/experience';
 import { pick, t, type Lang } from '../../lib/i18n';
 import ArrowLeftRight from '@lucide/astro/icons/arrow-left-right';
 import Layers from '@lucide/astro/icons/layers';
 import Sparkles from '@lucide/astro/icons/sparkles';
 import Users from '@lucide/astro/icons/users';
-import { fillYears, yearsLabel, yearsSince } from '../../lib/years';
+import { careerYearsLabel, fillYears } from '../../lib/years';
 
 interface Props {
   lang: Lang;
@@ -15,9 +15,8 @@ interface Props {
 const { lang } = Astro.props;
 const { headline, pillars } = profile.about;
 
-const careerStart = Math.min(...jobs.map((j) => j.period.from));
-// Non-breaking space keeps "9 years" on one line.
-const years = yearsLabel(yearsSince(careerStart), lang).replace(' ', '\u00a0');
+// Non-breaking space keeps "10+ years" on one line.
+const years = careerYearsLabel(careerStart, lang).replace(' ', '\u00a0');
 const after = fillYears(pick(headline.after, lang), years);
 
 // Lucide icons (ISC), rendered to inline SVG at build time.

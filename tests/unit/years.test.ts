@@ -39,3 +39,11 @@ test('fillYears replaces the {years} token', () => {
   expect(fillYears('— {years} across', '9 years')).toBe('— 9 years across');
   expect(fillYears('no token', '9 years')).toBe('no token');
 });
+
+import { careerYearsLabel } from '../../src/lib/years';
+
+test('career years count every calendar year worked, shown as "N+"', () => {
+  expect(careerYearsLabel(2017, 'en', new Date('2026-12-04'))).toBe('10+ years');
+  expect(careerYearsLabel(2017, 'sk', new Date('2026-12-04'))).toBe('10+ rokov');
+  expect(careerYearsLabel(2017, 'en', new Date('2027-01-01'))).toBe('11+ years');
+});

@@ -3,23 +3,23 @@ import { expect, test } from '@playwright/test';
 test('headline shows computed years and lists fintech last', async ({ page }) => {
   await page.goto('/');
   const h = page.locator('[data-about-headline]');
-  await expect(h).toHaveText(/\d+\syears across e-government, education and lately fintech/);
+  await expect(h).toHaveText(/\d+\+\syears across e-government, education and lately fintech/);
   await expect(h).not.toHaveText(/\{years\}/);
   await expect(h.locator('[data-highlight]')).toHaveText('large systems that stay maintainable');
-  await expect(h).toHaveText(/who builds large systems that stay maintainable — \d+\syears/);
+  await expect(h).toHaveText(/who builds large systems that stay maintainable — \d+\+\syears/);
 });
 
 test('years number never wraps away from its word', async ({ page }) => {
   await page.goto('/');
-  expect(await page.locator('[data-about-headline]').textContent()).toMatch(/\d+\u00a0years/);
+  expect(await page.locator('[data-about-headline]').textContent()).toMatch(/\d+\+\u00a0years/);
   await page.goto('/sk/');
-  expect(await page.locator('[data-about-headline]').textContent()).toMatch(/\d+\u00a0rokov/);
+  expect(await page.locator('[data-about-headline]').textContent()).toMatch(/\d+\+\u00a0rokov/);
 });
 
 test('Slovak headline uses Slovak plural years', async ({ page }) => {
   await page.goto('/sk/');
   const h = page.locator('[data-about-headline]');
-  await expect(h).toHaveText(/stavia veľké systémy, ktoré sa dajú dlhodobo udržiavať — \d+\srokov/);
+  await expect(h).toHaveText(/stavia veľké systémy, ktoré sa dajú dlhodobo udržiavať — \d+\+\srokov/);
   await expect(h).not.toHaveText(/\{years\}/);
 });
 
@@ -81,4 +81,13 @@ test('pillar icons are Lucide icons', async ({ page }) => {
   for (const [id, icon] of Object.entries(expected)) {
     await expect(page.locator(`#about [data-pillar="${id}"] svg.lucide-${icon}`)).toHaveCount(1);
   }
+});
+
+test('headline and meta description show career years as "N+"', async ({ page }) => {
+  const plus = `${new Date().getFullYear() - 2017 + 1}+`;
+  await page.goto('/');
+  await expect(page.locator('[data-about-headline]')).toContainText(`${plus}\u00a0years`);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', new RegExp(`${plus.replace('+', '\\+')} years of experience`));
+  await page.goto('/sk/');
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', new RegExp(`${plus.replace('+', '\\+')} rokov praxe`));
 });

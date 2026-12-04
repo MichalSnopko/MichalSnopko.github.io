@@ -1,6 +1,8 @@
 ---
 import { articles } from '../data/articles';
 import { t, type Lang } from '../lib/i18n';
+import { careerStart } from '../data/experience';
+import { careerYearsLabel, fillYears } from '../lib/years';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from './Hero.astro';
 import Section from './Section.astro';
@@ -25,7 +27,7 @@ const CONTENT: Record<SectionId, (props: { lang: Lang }) => unknown> = { about: 
   conferences: Conferences, articles: Articles, beyond: BeyondCode, contact: Contact,
 };
 ---
-<BaseLayout lang={lang} title={t(lang, 'meta.title')} description={t(lang, 'meta.description')}>
+<BaseLayout lang={lang} title={t(lang, 'meta.title')} description={fillYears(t(lang, 'meta.description'), careerYearsLabel(careerStart, lang))}>
   <TopBar slot="header" lang={lang} sections={sections} />
   <Hero lang={lang} />
   {sections.map((id) => (
