@@ -48,7 +48,7 @@ test('language switch keeps the section reached by scrolling', async ({ page, is
 
 test('hobby photo goes through the Astro image pipeline with dimensions', async ({ page }) => {
   await page.goto('/');
-  const img = page.locator('#beyond [data-hobby="running"] img');
+  const img = page.locator('#beyond [data-hobby="hiking"] img');
   await expect(img).toHaveAttribute('src', /\/_astro\//);
   await expect(img).toHaveAttribute('width', /\d+/);
   await expect(img).toHaveAttribute('height', /\d+/);
