@@ -4,7 +4,6 @@ import { pick, t, type Lang } from '../../lib/i18n';
 import { techName } from '../../lib/tech';
 import { yearsInPeriods, yearsLabel } from '../../lib/years';
 import TechChip from '../TechChip.astro';
-import Tag from '../Tag.astro';
 import TechIcon from '../TechIcon.astro';
 
 interface Props {
@@ -25,7 +24,7 @@ const { lang } = Astro.props;
           </div>
           {s.related && (
             <ul class="mt-auto flex flex-wrap gap-1.5 border-t border-line pt-3">
-              {s.related.map((id) => <li><Tag id={id} /></li>)}
+              {s.related.map((id) => <li><TechChip id={id} /></li>)}
             </ul>
           )}
         </li>

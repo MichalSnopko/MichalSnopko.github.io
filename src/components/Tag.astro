@@ -1,9 +1,0 @@
----
-import { techName, type TechId } from '../lib/tech';
-
-interface Props {
-  id: TechId;
-}
-const { id } = Astro.props;
----
-<span data-tag={id} class="inline-block rounded-full bg-tag-bg px-2.5 py-0.5 text-xs font-medium text-tag-fg">{techName(id)}</span>

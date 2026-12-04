@@ -18,7 +18,7 @@ const cls = `inline-flex items-center gap-2 rounded-full border bg-surface py-1 
     <TechIcon id={id} size={14} decorative />{techName(id)}
   </a>
 ) : (
-  <span data-variant={variant} class={cls}>
+  <span data-tag={id} data-variant={variant} class={cls}>
     <TechIcon id={id} size={14} decorative />{techName(id)}
   </span>
 )}

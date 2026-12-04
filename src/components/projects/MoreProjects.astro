@@ -1,8 +1,9 @@
 ---
 import { periodLabel } from '../../lib/years';
 import type { Project } from '../../data/types';
+import { DOMAIN_ICONS } from '../../lib/domain-icons';
 import { pick, type Lang } from '../../lib/i18n';
-import Tag from '../Tag.astro';
+import TechChip from '../TechChip.astro';
 import FocusBadge from './FocusBadge.astro';
 
 interface Props {
@@ -11,17 +12,20 @@ interface Props {
 }
 const { projects, lang } = Astro.props;
 ---
-<ul class="divide-y divide-line rounded-2xl border border-line">
+<ul class="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
   {projects.map((p) => (
-    <li data-project={p.id} data-focus={p.focus} data-tech={p.tech.join(' ')} class="grid gap-1 px-4 py-3 sm:grid-cols-[1fr_auto] sm:gap-4">
-      <div>
-        <h4 class="flex flex-wrap items-center gap-2 font-medium text-heading">{p.name}<FocusBadge focus={p.focus} lang={lang} /></h4>
+    <li data-project={p.id} data-focus={p.focus} data-tech={p.tech.join(' ')} class="grid grid-cols-[2rem_1fr] gap-x-4 gap-y-1 p-4 sm:grid-cols-[2rem_1fr_auto]">
+      <span data-domain-icon aria-hidden="true" class="grid size-8 place-items-center rounded-lg bg-accent-1/15 text-tag-fg">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d={DOMAIN_ICONS[p.domain]} /></svg>
+      </span>
+      <div class="min-w-0">
+        <h4 class="flex flex-wrap items-center gap-2 font-semibold text-heading">{p.name}<FocusBadge focus={p.focus} lang={lang} /></h4>
         <p class="text-sm">{pick(p.summary, lang)}</p>
         <ul class="mt-2 flex flex-wrap gap-1.5">
-          {p.tech.map((id) => <li><Tag id={id} /></li>)}
+          {p.tech.map((id) => <li><TechChip id={id} /></li>)}
         </ul>
       </div>
-      <span class="text-xs text-muted sm:text-right">{periodLabel(p.period, lang)}</span>
+      <span class="col-start-2 text-xs text-muted sm:col-start-3 sm:row-start-1 sm:text-right">{periodLabel(p.period, lang)}</span>
     </li>
   ))}
 </ul>

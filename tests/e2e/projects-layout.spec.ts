@@ -6,7 +6,7 @@ test('cards without a screenshot have no placeholder cover, just a domain icon',
   const n = await cards.count();
   expect(n).toBe(8);
   for (let i = 0; i < n; i++) {
-    await expect(cards.nth(i).locator('img')).toHaveCount(0);
+    await expect(cards.nth(i).locator(':scope > img')).toHaveCount(0);
     await expect(cards.nth(i).locator('[data-domain-icon]')).toHaveCount(1);
   }
 });
