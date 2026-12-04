@@ -56,7 +56,7 @@ const more = tier('more');
     const barChips = Array.from(root.querySelectorAll<HTMLElement>('[data-filter-bar] [data-tech]'));
     const extra = root.querySelector<HTMLButtonElement>('[data-filter-extra]');
     const nameOf = (tech: string) =>
-      root.querySelector<HTMLElement>(`[data-tech="${CSS.escape(tech)}"]:not([data-project])`)?.textContent?.trim() || tech;
+      root.querySelector<HTMLElement>(`[data-tag="${CSS.escape(tech)}"]`)?.textContent?.trim() || tech;
     const known = new Set(items.flatMap((el) => (el.dataset.tech ?? '').split(' ')));
     const techOf = (el: HTMLElement) => (el.dataset.tech ?? '').split(' ');
 
@@ -73,7 +73,7 @@ const more = tier('more');
       if (empty) empty.hidden = items.some((el) => !el.hidden);
       allBtn?.setAttribute('aria-pressed', String(!tech));
       for (const c of barChips) c.setAttribute('aria-pressed', String(c.dataset.tech === tech));
-      // Active tech not in the bar (e.g. picked from a card tag): show it as a removable chip.
+      // Active tech not in the bar (e.g. from a shared ?tech= link): show it as a removable chip.
       if (extra) {
         const outside = !!tech && !barChips.some((c) => c.dataset.tech === tech);
         extra.hidden = !outside;

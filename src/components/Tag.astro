@@ -3,14 +3,7 @@ import { techName, type TechId } from '../lib/tech';
 
 interface Props {
   id: TechId;
-  /** Link that filters the projects list by this tech. */
-  asFilter?: boolean;
 }
-const { id, asFilter = false } = Astro.props;
-const cls = 'inline-block rounded-full bg-tag-bg px-2.5 py-0.5 text-xs font-medium text-tag-fg';
+const { id } = Astro.props;
 ---
-{asFilter ? (
-  <a href={`?tech=${id}#projects`} data-tech={id} class={`${cls} transition-colors hover:bg-accent-1/30 hover:text-heading`}>{techName(id)}</a>
-) : (
-  <span class={cls}>{techName(id)}</span>
-)}
+<span data-tag={id} class="inline-block rounded-full bg-tag-bg px-2.5 py-0.5 text-xs font-medium text-tag-fg">{techName(id)}</span>

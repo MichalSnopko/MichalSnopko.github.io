@@ -18,7 +18,7 @@ const { projects, lang } = Astro.props;
         <h4 class="flex flex-wrap items-center gap-2 font-medium text-heading">{p.name}<FocusBadge focus={p.focus} lang={lang} /></h4>
         <p class="text-sm">{pick(p.summary, lang)}</p>
         <ul class="mt-2 flex flex-wrap gap-1.5">
-          {p.tech.map((id) => <li><Tag id={id} asFilter /></li>)}
+          {p.tech.map((id) => <li><Tag id={id} /></li>)}
         </ul>
       </div>
       <span class="text-xs text-muted sm:text-right">{periodLabel(p.period, lang)}</span>

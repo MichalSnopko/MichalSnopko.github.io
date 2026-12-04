@@ -36,10 +36,10 @@ test('long tech lists show 8 tags and a "+N" toggle that reveals the rest', asyn
   const card = page.locator('#projects [data-project="docuart-signer"]');
   const more = card.locator('[data-more-tags] button');
   await expect(more).toHaveText('+6');
-  await expect(card.locator('a[data-tech]:visible')).toHaveCount(8);
+  await expect(card.locator('[data-tag]:visible')).toHaveCount(8);
   await expect(more).toHaveAttribute('aria-expanded', 'false');
   await more.click();
-  await expect(card.locator('a[data-tech]:visible')).toHaveCount(14);
+  await expect(card.locator('[data-tag]:visible')).toHaveCount(14);
 });
 
 test.describe('without JavaScript', () => {
@@ -47,7 +47,7 @@ test.describe('without JavaScript', () => {
   test('all tags are visible and there is no "+N" toggle', async ({ page }) => {
     await page.goto('/');
     const card = page.locator('#projects [data-project="docuart-signer"]');
-    await expect(card.locator('a[data-tech]:visible')).toHaveCount(14);
+    await expect(card.locator('[data-tag]:visible')).toHaveCount(14);
     await expect(card.locator('[data-more-tags]')).toBeHidden();
   });
 });

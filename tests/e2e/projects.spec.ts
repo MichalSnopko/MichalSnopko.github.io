@@ -61,11 +61,14 @@ test('garbage filter shows everything without errors', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test('project tag links filter too', async ({ page }) => {
+test('project tags are plain labels, not filter triggers', async ({ page }) => {
   await page.goto('/');
-  await page.locator('[data-tier="selected"] [data-project] [data-tech="react"]').first().click();
-  await expect(page).toHaveURL(/\?tech=react/);
-  await expect(visibleProjects(page).filter({ hasText: 'EduQ' })).toHaveCount(0);
+  await expect(page.locator('#projects [data-project] a[data-tech]')).toHaveCount(0);
+  const tag = page.locator('[data-tier="selected"] [data-project] [data-tag="react"]').first();
+  await expect(tag).toBeVisible();
+  await tag.click();
+  await expect(page).not.toHaveURL(/\?tech=/);
+  await expect(visibleProjects(page)).toHaveCount(await page.locator('#projects [data-project]').count());
 });
 
 test.describe('without JavaScript', () => {
