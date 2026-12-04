@@ -22,8 +22,8 @@ const more = tier('more');
   {own.length > 0 && (
     <div data-tier="own">
       <h3 class="mb-4 text-xs font-medium text-muted">{t(lang, 'projects.own')}</h3>
-      <div class="grid gap-4 md:grid-cols-2">
-        {own.map((p) => <ProjectCard project={p} lang={lang} large />)}
+      <div class="gap-4 md:columns-2">
+        {own.map((p) => <ProjectCard project={p} lang={lang} />)}
       </div>
     </div>
   )}
@@ -31,7 +31,7 @@ const more = tier('more');
   {selected.length > 0 && (
     <div data-tier="selected">
       <h3 class="mb-4 text-xs font-medium text-muted">{t(lang, 'projects.selected')}</h3>
-      <div class="grid gap-4 md:grid-cols-2">
+      <div class="gap-4 md:columns-2">
         {selected.map((p) => <ProjectCard project={p} lang={lang} />)}
       </div>
     </div>

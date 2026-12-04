@@ -140,3 +140,9 @@ html.reveal [data-revealed] {
     translate: 0 0;
   }
 }
+
+/* Project cards: tags past the first few are collapsed behind "+N" (only when JS can expand them). */
+html.js [data-tags]:not([data-expanded]) [data-extra-tag],
+html:not(.js) [data-more-tags] {
+  display: none;
+}
