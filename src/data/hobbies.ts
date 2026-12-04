@@ -1,16 +1,14 @@
 import type { Hobby, Localized } from './types';
 
 export const family: Localized = {
-  en: "Outside of work I'm a family man. When I'm not coding, you'll find me on a run, on a hiking trail or in the kitchen — and I never stop learning new things.",
-  sk: 'Mimo práce som rodinný typ. Keď neprogramujem, nájdete ma na behu, na turistickom chodníku alebo v kuchyni — a nové veci sa učím stále.',
-  skDraft: true,
+  en: "Outside of work I'm a family man. When I'm not coding, you'll find me on a run (I also enjoy races and other running events), on a hike or in the kitchen — and I never stop learning new things.",
+  sk: 'Mimo práce som rodinný typ. Keď neprogramujem, nájdete ma pri behu (rád sa zúčastňujem aj pretekov a iných bežeckých podujatí), na túre alebo v kuchyni — a stále sa učím niečo nové.',
 };
 
 /** Personal headline that opens the Beyond code section. */
 export const beyondHeadline: Localized = {
   en: 'Family first. Then trails, kitchen and a lot of curiosity.',
-  sk: 'Na prvom mieste rodina. Potom chodníky, kuchyňa a veľa zvedavosti.',
-  skDraft: true,
+  sk: 'Na prvom mieste rodina. Potom hory, kuchyňa a veľa zvedavosti.',
 };
 
 /** Hobbies shown as photo tiles (first one is the tall tile). Tiles without a photo show a gradient + icon. */
@@ -26,7 +24,7 @@ export const hobbies: Hobby[] = [
   {
     id: 'swimming',
     title: { en: 'Swimming', sk: 'Plávanie' },
-    text: { en: 'Laps in the pool to reset after a long day.', sk: 'Bazén na reset po dlhom dni.', skDraft: true },
+    text: { en: 'Laps in the pool to reset after a long day.', sk: 'Pár dĺžok v bazéne ako reset po dlhom dni.' },
   },
   {
     id: 'cycling',

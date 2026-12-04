@@ -33,8 +33,7 @@ export const profile = {
         title: { en: 'Built to last', sk: 'Stavané na roky', skDraft: true },
         text: {
           en: 'Large Angular systems with clear architecture, reusable component libraries and upgrades that keep them healthy for years.',
-          sk: 'Veľké Angular systémy s jasnou architektúrou, znovupoužiteľnými knižnicami komponentov a upgradmi, vďaka ktorým vydržia roky.',
-          skDraft: true,
+          sk: 'Veľké Angular systémy s jasnou architektúrou, znovupoužiteľnými knižnicami komponentov a pravidelnými upgradmi, vďaka ktorým dlhé roky dobre fungujú.',
         },
       },
       {
@@ -42,13 +41,12 @@ export const profile = {
         title: { en: 'Mentor & team lead', sk: 'Mentor a team lead', skDraft: true },
         text: {
           en: 'Led frontend teams: mentoring developers, code reviews and coordinating with UX and backend so the team ships together.',
-          sk: 'Viedol som frontendové tímy: mentoring vývojárov, code review a koordinácia s UX a backendom, aby tím dodával spolu.',
-          skDraft: true,
+          sk: 'Viedol som frontendové tímy: mentoring vývojárov, code review a koordinácia s UX a backendom, aby tím dodával ako celok.',
         },
       },
       {
         id: 'e2e',
-        title: { en: 'End to end', sk: 'Od začiatku do konca', skDraft: true },
+        title: { en: 'End to end', sk: 'Od frontendu po backend' },
         text: {
           en: 'Java and Spring Boot backends, REST/OpenAPI contracts, DevOps for my own projects — I know how the whole app works, not just the UI.',
           sk: 'Java a Spring Boot backendy, REST/OpenAPI kontrakty, DevOps pre vlastné projekty — viem, ako funguje celá aplikácia, nielen UI.',

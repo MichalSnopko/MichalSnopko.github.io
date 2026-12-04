@@ -220,3 +220,30 @@ describe('own projects tech and links', () => {
     expect(own('hometogether').links?.github).toBeUndefined();
   });
 });
+
+describe('Slovak texts approved by Michal (2026-12-04)', () => {
+  const approved: [string, { en: string; sk?: string; skDraft?: boolean }, string][] = [
+    ['pillar lasting', profile.about.pillars[0].text, 'Veľké Angular systémy s jasnou architektúrou, znovupoužiteľnými knižnicami komponentov a pravidelnými upgradmi, vďaka ktorým dlhé roky dobre fungujú.'],
+    ['pillar lead', profile.about.pillars[1].text, 'Viedol som frontendové tímy: mentoring vývojárov, code review a koordinácia s UX a backendom, aby tím dodával ako celok.'],
+    ['pillar e2e title', profile.about.pillars[2].title, 'Od frontendu po backend'],
+    ['Claude Code', aiTools.find((x) => x.name === 'Claude Code')!.text, 'Agentické programovanie v termináli: plánovanie, refaktoring a vývoj podľa špecifikácie.'],
+    ['Junie', aiTools.find((x) => x.name === 'Junie')!.text, 'Môj každodenný AI agent v PSS — pracuje priamo v IntelliJ IDEA a WebStorme s Java aj Angular kódom.'],
+    ['AI workshop', aiWorkshop, 'Absolvoval som 5-dňový workshop v Prahe o agentickom vývoji s AI so zameraním na Specification-Driven Development (SDD).'],
+    ['Business Register', projects.find((p) => p.id === 'business-register-demo')!.summary, 'Proof of concept nového slovenského Obchodného registra vo forme progresívnej webovej aplikácie (PWA).'],
+    ['Healthcare portal', projects.find((p) => p.id === 'healthcare-provider-portal')!.summary, 'Dashboard a elektronická schránka zdravotnej poisťovne pre poskytovateľov zdravotnej starostlivosti (Liferay portlety).'],
+    ['Angular workshop', conferences.find((c) => c.name === 'Angular Architecture Workshop')!.takeaway!, 'Praktický workshop o škálovateľnej architektúre Angular aplikácií: štruktúra feature modulov, state patterny, hranice závislostí a udržiavateľnosť.'],
+    ['AI workshop conf', conferences.find((c) => c.name === 'AI workshop')!.takeaway!, '5-dňový workshop o vývoji s AI v agentickom režime so zameraním na Specification-Driven Development.'],
+    ['beyond headline', beyondHeadline, 'Na prvom mieste rodina. Potom hory, kuchyňa a veľa zvedavosti.'],
+    ['family', family, 'Mimo práce som rodinný typ. Keď neprogramujem, nájdete ma pri behu (rád sa zúčastňujem aj pretekov a iných bežeckých podujatí), na túre alebo v kuchyni — a stále sa učím niečo nové.'],
+    ['swimming', hobbies.find((h) => h.id === 'swimming')!.text, 'Pár dĺžok v bazéne ako reset po dlhom dni.'],
+  ];
+  for (const [name, text, sk] of approved) {
+    test(name, () => {
+      expect(text.sk).toBe(sk);
+      expect(text.skDraft).toBeFalsy();
+    });
+  }
+  test('family text mentions races and running events in English too', () => {
+    expect(family.en).toMatch(/races and other running events/);
+  });
+});

@@ -19,8 +19,7 @@ export const conferences: Conference[] = [
     place: 'Rome, Italy',
     takeaway: {
       en: 'Hands-on workshop on scalable Angular architecture: feature structure, state patterns, dependency boundaries and maintainability.',
-      sk: 'Praktický workshop o škálovateľnej architektúre Angular aplikácií: štruktúra modulov, state patterny, hranice závislostí a udržiavateľnosť.',
-      skDraft: true,
+      sk: 'Praktický workshop o škálovateľnej architektúre Angular aplikácií: štruktúra feature modulov, state patterny, hranice závislostí a udržiavateľnosť.',
     },
   },
   {
@@ -41,8 +40,7 @@ export const conferences: Conference[] = [
     place: 'Prague, Czechia',
     takeaway: {
       en: '5-day workshop on AI development in agentic mode, focused on Specification-Driven Development.',
-      sk: '5-dňový workshop o vývoji s AI v agentovom režime so zameraním na Specification-Driven Development.',
-      skDraft: true,
+      sk: '5-dňový workshop o vývoji s AI v agentickom režime so zameraním na Specification-Driven Development.',
     },
   },
 ];

@@ -12,8 +12,7 @@ export const aiTools: AiTool[] = [
     tech: 'claude-code',
     text: {
       en: 'Agentic coding in the terminal: planning, refactoring and spec-driven feature work.',
-      sk: 'Agentové programovanie v termináli: plánovanie, refaktoring a vývoj podľa špecifikácie.',
-      skDraft: true,
+      sk: 'Agentické programovanie v termináli: plánovanie, refaktoring a vývoj podľa špecifikácie.',
     },
   },
   {
@@ -21,8 +20,7 @@ export const aiTools: AiTool[] = [
     tech: 'junie',
     text: {
       en: 'My everyday coding agent at PSS — working right inside IntelliJ IDEA and WebStorm on Java and Angular code.',
-      sk: 'Môj každodenný coding agent v PSS — pracuje priamo v IntelliJ IDEA a WebStorme nad Java aj Angular kódom.',
-      skDraft: true,
+      sk: 'Môj každodenný AI agent v PSS — pracuje priamo v IntelliJ IDEA a WebStorme s Java aj Angular kódom.',
     },
   },
   {
@@ -47,6 +45,5 @@ export const aiTools: AiTool[] = [
 
 export const aiWorkshop: Localized = {
   en: 'Completed a 5-day workshop in Prague on agentic AI development with a focus on Specification-Driven Development (SDD).',
-  sk: 'Absolvoval som 5-dňový workshop v Prahe o agentovom vývoji s AI so zameraním na Specification-Driven Development (SDD).',
-  skDraft: true,
+  sk: 'Absolvoval som 5-dňový workshop v Prahe o agentickom vývoji s AI so zameraním na Specification-Driven Development (SDD).',
 };

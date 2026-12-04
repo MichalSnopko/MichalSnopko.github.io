@@ -208,7 +208,10 @@ export const projects: Project[] = [
     focus: 'fullstack',
     period: { from: 2020, to: 2021 },
     domain: 'egov',
-    summary: draft('Proof of concept of a new Slovak Business Register as a progressive web app.', 'Proof of concept nového slovenského Obchodného registra ako progresívna webová aplikácia.'),
+    summary: {
+      en: 'Proof of concept of a new Slovak Business Register as a progressive web app.',
+      sk: 'Proof of concept nového slovenského Obchodného registra vo forme progresívnej webovej aplikácie (PWA).',
+    },
     tech: ['java', 'spring-boot', 'angular', 'bootstrap', 'mongodb', 'neo4j', 'activemq', 'pwa'],
   },
   {
@@ -228,7 +231,10 @@ export const projects: Project[] = [
     focus: 'fullstack',
     period: { from: 2019, to: 2019 },
     domain: 'healthcare',
-    summary: draft('Dashboard and electronic mailbox for healthcare providers of a health insurance company (Liferay portlets).', 'Dashboard a elektronická schránka pre poskytovateľov zdravotnej starostlivosti zdravotnej poisťovne (Liferay portlety).'),
+    summary: {
+      en: 'Dashboard and electronic mailbox for healthcare providers of a health insurance company (Liferay portlets).',
+      sk: 'Dashboard a elektronická schránka zdravotnej poisťovne pre poskytovateľov zdravotnej starostlivosti (Liferay portlety).',
+    },
     tech: ['liferay', 'java', 'angular', 'bootstrap', 'rest-api'],
   },
 ];
