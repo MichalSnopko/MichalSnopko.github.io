@@ -53,3 +53,15 @@ test('education cards have a plain surface, no gradient', async ({ page }) => {
     expect(await card.evaluate((el) => getComputedStyle(el).backgroundImage)).toBe('none');
   }
 });
+
+test('schools are named and show their logos', async ({ page }) => {
+  await page.goto('/');
+  const edu = page.locator('[data-edu]');
+  await expect(edu.nth(0)).toContainText('Matej Bel University in Banská Bystrica');
+  await expect(edu.nth(1)).toContainText('Jozef Murgaš');
+  await expect(edu.nth(0).locator('[data-axis-badge] img')).toHaveAttribute('alt', /Matej Bel University/);
+  await expect(edu.nth(1).locator('[data-axis-badge] img')).toHaveAttribute('alt', /Jozef Murgaš/);
+  await page.goto('/sk/');
+  await expect(page.locator('[data-edu]').nth(0)).toContainText('Univerzita Mateja Bela v Banskej Bystrici');
+  await expect(page.locator('[data-edu]').nth(1)).toContainText('Stredná priemyselná škola Jozefa Murgaša');
+});

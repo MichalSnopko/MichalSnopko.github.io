@@ -5,13 +5,21 @@ export const education: Education[] = [
     period: { from: 2014, to: 2019 },
     kind: 'university',
     degree: 'Mgr.',
-    school: { en: 'University · Faculty of Natural Sciences', sk: 'Univerzita · Fakulta prírodných vied', skDraft: true }, // TODO(michal): real university name
+    school: {
+      en: 'Matej Bel University in Banská Bystrica · Faculty of Natural Sciences',
+      sk: 'Univerzita Mateja Bela v Banskej Bystrici · Fakulta prírodných vied',
+    },
+    logo: 'schools/umb.png',
     field: { en: 'Applied Informatics', sk: 'Aplikovaná informatika' },
   },
   {
     period: { from: 2010, to: 2014 },
     kind: 'school',
-    school: { en: 'Secondary Industrial School', sk: 'Stredná priemyselná škola', skDraft: true }, // TODO(michal): real school name
+    school: {
+      en: 'Jozef Murgaš Secondary Industrial School, Banská Bystrica',
+      sk: 'Stredná priemyselná škola Jozefa Murgaša, Banská Bystrica',
+    },
+    logo: 'schools/spsjm.png',
     field: { en: 'Information and Network Technologies', sk: 'Informačné a sieťové technológie' },
   },
 ];

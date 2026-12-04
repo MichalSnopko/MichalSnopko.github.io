@@ -58,6 +58,8 @@ export type Education = {
   degree?: string;
   school: Localized;
   field: Localized;
+  /** School logo in src/assets, e.g. 'schools/umb.png'; falls back to an icon. */
+  logo?: string;
 };
 /** Years are computed from the periods of active use (gaps don't count). */
 export type CoreSkill = {
