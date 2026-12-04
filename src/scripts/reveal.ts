@@ -25,4 +25,6 @@ if (root.classList.contains('reveal')) {
     { rootMargin: '0px 0px -6% 0px', threshold: 0.06 },
   );
   document.querySelectorAll(SELECTOR).forEach((el) => observer.observe(el));
+  // Tells the head script's safety net that the reveal is running.
+  root.dataset.revealReady = '';
 }

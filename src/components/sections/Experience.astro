@@ -43,7 +43,7 @@ const ISSUER = { cisco: siCisco };
               {company.logo ? (
                 <Image src={assetImage(company.logo)} alt={company.name} width={88} height={88} class="size-full object-contain" />
               ) : (
-                <span data-initials class="text-sm font-bold text-bg">{initials(company.name)}</span>
+                <span data-initials class="text-sm font-bold text-ink">{initials(company.name)}</span>
               )}
             </div>
             <div>
@@ -63,7 +63,7 @@ const ISSUER = { cisco: siCisco };
                   aria-hidden="true"
                   class:list={[
                     'absolute top-5 left-[calc(var(--axis)-6px)] box-border size-3 rounded-full border-2 border-accent-1',
-                    isCurrent(job) ? 'bg-accent-1 shadow-[0_0_0_4px_rgb(99_102_241/0.25)]' : 'bg-bg',
+                    isCurrent(job) ? 'bg-accent-1 shadow-[0_0_0_4px_color-mix(in_srgb,var(--color-accent-1)_25%,transparent)]' : 'bg-bg',
                   ]}
                 ></span>
                 <article
@@ -98,7 +98,7 @@ const ISSUER = { cisco: siCisco };
           {e.logo ? (
             <Image src={assetImage(e.logo)} alt={pick(e.school, lang).split(/ · |, /)[0]} width={80} height={80} class="size-full object-contain" />
           ) : (
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#0f1115" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d={EDU_ICON[e.kind]} /></svg>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="var(--color-ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d={EDU_ICON[e.kind]} /></svg>
           )}
         </span>
         <article data-edu-card class="lift rounded-xl border border-line bg-surface p-4">

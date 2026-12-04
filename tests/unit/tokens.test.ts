@@ -19,3 +19,21 @@ test('no hard-coded pink left in sources', () => {
     .join('\n');
   expect(text).not.toMatch(/ec4899|236[_ ,]+72[_ ,]+153/i);
 });
+
+test('components and layouts use design tokens, not hard-coded colours', () => {
+  for (const f of [...files('src/components'), ...files('src/layouts')].filter((f) => f.endsWith('.astro'))) {
+    const text = readFileSync(f, 'utf8');
+    expect(text, f).not.toMatch(/#[0-9a-f]{6}\b|rgb\(\s*\d|rgb_\d/i);
+  }
+});
+
+test('text on the always-white logo badges does not use the theme background colour', () => {
+  expect(readFileSync('src/components/sections/Experience.astro', 'utf8')).not.toMatch(/data-initials[^>]*text-bg/);
+});
+
+test('theme-color values match the background token of each theme', async () => {
+  const { THEME_COLOR } = await import('../../src/lib/theme');
+  const css = readFileSync('src/styles/global.css', 'utf8');
+  expect(css).toMatch(new RegExp(`@theme \\{[^}]*--color-bg: ${THEME_COLOR.dark};`));
+  expect(css).toMatch(new RegExp(`html\\[data-theme='light'\\] \\{[^}]*--color-bg: ${THEME_COLOR.light};`));
+});

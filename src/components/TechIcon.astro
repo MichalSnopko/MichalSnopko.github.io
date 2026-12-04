@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { assetImage } from '../lib/images';
+import { isTooDark, isTooLight } from '../lib/color';
 import { techIcon, techLogoFile, techLogoMask, techLogoScale, techName, type TechId } from '../lib/tech';
 
 interface Props {
@@ -24,13 +25,10 @@ const maskSrc = logoFile && techLogoMask(id) ? assetImage(logoFile).src : null;
 const icon = techIcon(id);
 const name = techName(id);
 // Very dark brand colours are invisible on the dark background → use heading colour.
-function isTooDark(hex: string): boolean {
-  const n = parseInt(hex.slice(1), 16);
-  const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b < 40;
-}
+// Very light ones are marked so the light theme can switch them to the heading colour (global.css).
 const fillColor = icon && !isTooDark(icon.hex) ? icon.hex : 'var(--color-heading)';
 const initials = name.replace(/[^A-Za-z0-9 ]/g, '').split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+const paleBrand = icon && isTooLight(icon.hex) ? '' : undefined;
 const role = decorative ? undefined : 'img';
 const label = decorative ? undefined : name;
 const hidden = decorative ? true : undefined;
@@ -45,7 +43,7 @@ const hidden = decorative ? true : undefined;
 ) : logoFile ? (
   <Image src={assetImage(logoFile)} alt={decorative ? '' : name} width={logoPx * 2} height={logoPx * 2} data-logo={id} class={`shrink-0 ${boxClass} ${className}`} style={logoStyle} />
 ) : icon ? (
-  <svg role={role} aria-label={label} aria-hidden={hidden} viewBox="0 0 24 24" width={size} height={size} class={`shrink-0 ${boxClass} ${className}`} fill={fillColor}>
+  <svg role={role} aria-label={label} aria-hidden={hidden} data-brand-light={paleBrand} viewBox="0 0 24 24" width={size} height={size} class={`shrink-0 ${boxClass} ${className}`} fill={fillColor}>
     {!decorative && <title>{name}</title>}
     <path d={icon.svgPath} />
   </svg>

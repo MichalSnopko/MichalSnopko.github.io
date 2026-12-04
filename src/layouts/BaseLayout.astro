@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { t, type Lang } from '../lib/i18n';
 import SeoHead from '../components/SeoHead.astro';
+import { REVEAL_FALLBACK_MS, THEME_COLOR } from '../lib/theme';
 
 interface Props {
   lang: Lang;
@@ -14,9 +15,25 @@ const { lang, title, description } = Astro.props;
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
-    <script is:inline>document.documentElement.classList.add('js');try{if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('reveal')}catch(e){}try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+    <meta name="theme-color" content={THEME_COLOR.dark} />
+    <script is:inline define:vars={{ themeColor: THEME_COLOR, revealFallbackMs: REVEAL_FALLBACK_MS }}>
+      const r = document.documentElement;
+      r.classList.add('js');
+      try {
+        if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          r.classList.add('reveal');
+          // Safety net: if reveal.ts never starts (blocked, failed, errored), show everything.
+          setTimeout(() => { if (!('revealReady' in r.dataset)) r.classList.remove('reveal'); }, revealFallbackMs);
+        }
+      } catch (e) {}
+      try {
+        if (localStorage.getItem('theme') === 'light') {
+          r.dataset.theme = 'light';
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', themeColor.light);
+        }
+      } catch (e) {}
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0f1115" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
     <meta name="description" content={description} />

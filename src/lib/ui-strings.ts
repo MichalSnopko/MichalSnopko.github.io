@@ -59,7 +59,7 @@ const en = {
   'skip.toContent': 'Skip to content',
   'experience.present': 'present',
   'timeline.education': 'Education',
-  'meta.title': 'Michal — Senior Developer · Angular, TypeScript, Java',
+  'meta.title': '{name} — Senior Developer · Angular, TypeScript, Java',
   'meta.description':
     'Senior developer with {years} of experience, focused on Angular and TypeScript, with a Java & Spring Boot background. Projects, experience and contact.',
   'footer.built': 'Built with Astro & Tailwind. Hosted on GitHub Pages.',
@@ -127,7 +127,7 @@ const sk: Dict = {
   'skip.toContent': 'Preskočiť na obsah',
   'experience.present': 'súčasnosť',
   'timeline.education': 'Vzdelanie',
-  'meta.title': 'Michal — Senior Developer · Angular, TypeScript, Java',
+  'meta.title': '{name} — Senior Developer · Angular, TypeScript, Java',
   'meta.description':
     'Senior developer, {years} praxe, zameraný na Angular a TypeScript, so skúsenosťami s Javou a Spring Bootom. Projekty, skúsenosti a kontakt.',
   'footer.built': 'Postavené v Astre a Tailwinde. Hostované na GitHub Pages.',

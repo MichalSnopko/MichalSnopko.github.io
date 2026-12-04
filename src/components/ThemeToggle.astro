@@ -21,11 +21,15 @@ const { lang } = Astro.props;
 </button>
 
 <script>
+  import { THEME_COLOR } from '../lib/theme';
+
   const root = document.documentElement;
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
   const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]'));
   const sync = () => {
     const light = root.dataset.theme === 'light';
     for (const b of buttons) b.setAttribute('aria-pressed', String(light));
+    themeMeta?.setAttribute('content', light ? THEME_COLOR.light : THEME_COLOR.dark);
   };
   for (const b of buttons) {
     b.addEventListener('click', () => {

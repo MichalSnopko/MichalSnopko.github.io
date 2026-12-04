@@ -1,5 +1,6 @@
 ---
 import { articles } from '../data/articles';
+import { profile } from '../data/profile';
 import { t, type Lang } from '../lib/i18n';
 import { careerStart } from '../data/experience';
 import { careerYearsLabel, fillYears } from '../lib/years';
@@ -27,7 +28,7 @@ const CONTENT: Record<SectionId, (props: { lang: Lang }) => unknown> = { about: 
   conferences: Conferences, articles: Articles, beyond: BeyondCode, contact: Contact,
 };
 ---
-<BaseLayout lang={lang} title={t(lang, 'meta.title')} description={fillYears(t(lang, 'meta.description'), careerYearsLabel(careerStart, lang))}>
+<BaseLayout lang={lang} title={t(lang, 'meta.title').replace('{name}', `${profile.firstName} ${profile.surname}`)} description={fillYears(t(lang, 'meta.description'), careerYearsLabel(careerStart, lang))}>
   <TopBar slot="header" lang={lang} sections={sections} />
   <Hero lang={lang} />
   {sections.map((id) => (
