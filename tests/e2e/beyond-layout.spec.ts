@@ -1,11 +1,11 @@
 import { test, expect } from '@playwright/test';
 
-test('story with headline and five hobby chips; mosaic of running, hiking and cooking', async ({ page }) => {
+test('story with headline and seven hobby chips; mosaic of running, hiking and cooking', async ({ page }) => {
   await page.goto('/');
   const b = page.locator('#beyond');
   await expect(b.locator('[data-beyond-headline]')).toContainText('Family first');
   await expect(b).toContainText(/family man/i);
-  await expect(b.locator('[data-hobby-chip]')).toHaveCount(5);
+  await expect(b.locator('[data-hobby-chip]')).toHaveCount(7);
   await expect(b.locator('[data-hobby-grid] [data-hobby]')).toHaveCount(3);
   await expect(b.locator('[data-hobby="running"] img')).toHaveAttribute('alt', /.+/);
   await expect(b.locator('[data-hobby="hiking"] img')).toHaveCount(0);
@@ -46,4 +46,23 @@ test('captions: white on a scrim over photos, heading colour on placeholder tile
 test('running placeholder image carries no text of its own', async () => {
   const { readFileSync } = await import('node:fs');
   expect(readFileSync('src/assets/hobbies/running-placeholder.svg', 'utf8')).not.toMatch(/<text/);
+});
+
+test('hobby icons are Lucide icons, one per sport', async ({ page }) => {
+  await page.goto('/');
+  const b = page.locator('#beyond');
+  const expected = {
+    running: 'person-running',
+    swimming: 'person-swimming',
+    cycling: 'person-cycling',
+    'nordic-walking': 'person-walking-stick',
+    hiking: 'mountain-snow',
+    cooking: 'chef-hat',
+    learning: 'book-open',
+  };
+  for (const [id, icon] of Object.entries(expected)) {
+    await expect(b.locator(`[data-hobby-chip="${id}"] svg.lucide-${icon}`)).toHaveCount(1);
+  }
+  await expect(b.locator('[data-hobby="hiking"] svg.lucide-mountain-snow')).toHaveAttribute('aria-hidden', 'true');
+  await expect(b.locator('[data-hobby-chip="nordic-walking"]')).toContainText('Nordic walking');
 });

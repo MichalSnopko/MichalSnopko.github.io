@@ -144,8 +144,8 @@ describe('content', () => {
       'NgRome 24', 'Angular Architecture Workshop', 'JSDays 26', 'AI workshop',
     ]);
   });
-  test('five hobbies, only running has a photo', () => {
-    expect(hobbies.map((h) => h.id)).toEqual(['running', 'hiking', 'sport', 'cooking', 'learning']);
+  test('seven hobbies, only running has a photo', () => {
+    expect(hobbies.map((h) => h.id)).toEqual(['running', 'swimming', 'cycling', 'nordic-walking', 'hiking', 'cooking', 'learning']);
     expect(hobbies.filter((h) => h.photo).map((h) => h.id)).toEqual(['running']);
     expect(beyondMosaic).toEqual(['running', 'hiking', 'cooking']);
     expect(beyondHeadline.en).toMatch(/^Family first/);

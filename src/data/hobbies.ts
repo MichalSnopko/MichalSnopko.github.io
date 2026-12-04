@@ -24,15 +24,25 @@ export const hobbies: Hobby[] = [
     photo: 'hobbies/running-placeholder.svg', // TODO(michal): replace with a real running photo
   },
   {
+    id: 'swimming',
+    title: { en: 'Swimming', sk: 'Plávanie' },
+    text: { en: 'Laps in the pool to reset after a long day.', sk: 'Bazén na reset po dlhom dni.', skDraft: true },
+  },
+  {
+    id: 'cycling',
+    title: { en: 'Cycling', sk: 'Bicykel' },
+    text: { en: 'Road and trail rides, the longer the better.', sk: 'Na ceste aj v teréne — čím dlhšie, tým lepšie.', skDraft: true },
+  },
+  {
+    id: 'nordic-walking',
+    title: { en: 'Nordic walking', sk: 'Nordic walking' },
+    text: { en: 'Poles, fresh air and a steady pace.', sk: 'Paličky, čerstvý vzduch a pokojné tempo.', skDraft: true },
+  },
+  {
     id: 'hiking',
     // TODO(michal): add a hiking photo (src/assets/hobbies/hiking.jpg → photo: 'hobbies/hiking.jpg')
     title: { en: 'Hiking', sk: 'Turistika' },
     text: { en: 'Mountains, trails and long days outside.', sk: 'Hory, chodníky a dlhé dni vonku.', skDraft: true },
-  },
-  {
-    id: 'sport',
-    title: { en: 'Sport', sk: 'Šport' },
-    text: { en: 'Staying active in any form.', sk: 'Pohyb v akejkoľvek podobe.', skDraft: true },
   },
   {
     id: 'cooking',

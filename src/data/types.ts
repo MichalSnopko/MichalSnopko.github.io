@@ -45,7 +45,7 @@ export type Project = {
 export type Conference = { name: string; year: number; kind: 'conference' | 'workshop'; place: string; takeaway: Localized };
 export type Article = { title: string; url: string; date: string; minutes: number };
 export type Hobby = {
-  id: 'running' | 'hiking' | 'sport' | 'cooking' | 'learning';
+  id: 'running' | 'swimming' | 'cycling' | 'nordic-walking' | 'hiking' | 'cooking' | 'learning';
   title: Localized;
   text: Localized;
   /** Photo in src/assets, e.g. 'hobbies/running.jpg' (optimized by Astro). */

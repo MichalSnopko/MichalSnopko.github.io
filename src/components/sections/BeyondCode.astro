@@ -2,6 +2,13 @@
 import { Image } from 'astro:assets';
 import { beyondHeadline, beyondMosaic, family, hobbies } from '../../data/hobbies';
 import type { Hobby } from '../../data/types';
+import BookOpen from '@lucide/astro/icons/book-open';
+import ChefHat from '@lucide/astro/icons/chef-hat';
+import MountainSnow from '@lucide/astro/icons/mountain-snow';
+import PersonCycling from '@lucide/astro/icons/person-cycling';
+import PersonRunning from '@lucide/astro/icons/person-running';
+import PersonSwimming from '@lucide/astro/icons/person-swimming';
+import PersonWalkingStick from '@lucide/astro/icons/person-walking-stick';
 import { assetImage } from '../../lib/images';
 import { pick, type Lang } from '../../lib/i18n';
 
@@ -9,12 +16,15 @@ interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
-const ICONS: Record<Hobby['id'], string> = {
-  running: 'M13 4a2 2 0 1 0 0-.01M9 21l2-6 3 3v3m-4-9 2-3 4 3 3-1M7 11l2-2h4',
-  hiking: 'M3 20 9 9l4 6 3-4 5 9H3Z',
-  sport: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 0v18M3 12h18M5.6 5.6c3.5 3.5 9.3 3.5 12.8 0M5.6 18.4c3.5-3.5 9.3-3.5 12.8 0',
-  cooking: 'M6 14h12v3a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4v-3Zm-2 0h16M9 10c0-2 2-2 2-4m3 4c0-2 2-2 2-4',
-  learning: 'M4 5h7a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4V5Zm16 0h-7a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h7V5Z',
+// Lucide icons (ISC), rendered to inline SVG at build time.
+const ICONS: Record<Hobby['id'], typeof PersonRunning> = {
+  running: PersonRunning,
+  swimming: PersonSwimming,
+  cycling: PersonCycling,
+  'nordic-walking': PersonWalkingStick,
+  hiking: MountainSnow,
+  cooking: ChefHat,
+  learning: BookOpen,
 };
 // Placeholder backgrounds until Michal adds photos (token-based, one per tile).
 const TILE_BG = [
@@ -22,18 +32,18 @@ const TILE_BG = [
   'bg-gradient-to-br from-accent-2/30 via-surface-2 to-accent-1/20',
   'bg-gradient-to-br from-accent-1/25 via-surface-2 to-accent-2/30',
 ];
-const tiles = beyondMosaic.map((id) => hobbies.find((h) => h.id === id)!);
+const withIcon = (h: Hobby) => ({ h, Icon: ICONS[h.id] });
+const chips = hobbies.map(withIcon);
+const tiles = beyondMosaic.map((id) => withIcon(hobbies.find((h) => h.id === id)!));
 ---
 <div class="grid items-center gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-12">
   <div data-beyond-story>
     <p data-beyond-headline class="text-2xl leading-snug font-extrabold text-heading">{pick(beyondHeadline, lang)}</p>
     <p class="mt-3 leading-relaxed">{pick(family, lang)}</p>
     <ul class="mt-5 flex flex-wrap gap-2">
-      {hobbies.map((h) => (
+      {chips.map(({ h, Icon }) => (
         <li data-hobby-chip={h.id} class="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5 text-sm text-heading">
-          <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="text-tag-fg">
-            <path d={ICONS[h.id]} />
-          </svg>
+          <Icon aria-hidden="true" size={16} stroke-width={1.8} class="text-tag-fg" />
           {pick(h.title, lang)}
         </li>
       ))}
@@ -41,7 +51,7 @@ const tiles = beyondMosaic.map((id) => hobbies.find((h) => h.id === id)!);
   </div>
 
   <ul data-hobby-grid class="grid grid-cols-[1.3fr_1fr] grid-rows-[9rem_9rem] gap-3 sm:grid-rows-[11rem_11rem]">
-    {tiles.map((h, i) => (
+    {tiles.map(({ h, Icon }, i) => (
       <li
         data-hobby={h.id}
         title={pick(h.text, lang)}
@@ -50,9 +60,7 @@ const tiles = beyondMosaic.map((id) => hobbies.find((h) => h.id === id)!);
         {h.photo ? (
           <Image src={assetImage(h.photo)} alt={pick(h.title, lang)} width={600} height={600} class="absolute inset-0 size-full object-cover" />
         ) : (
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="absolute inset-0 m-auto size-14 text-heading/40">
-            <path d={ICONS[h.id]} />
-          </svg>
+          <Icon aria-hidden="true" stroke-width={1.2} class="absolute inset-0 m-auto size-14 text-heading/40" />
         )}
         {h.photo && <span data-scrim aria-hidden="true" class="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/65 to-transparent"></span>}
         <span data-caption class:list={['absolute bottom-3 left-4 font-semibold', h.photo ? 'text-white' : 'text-heading']}>{pick(h.title, lang)}</span>
