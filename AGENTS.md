@@ -36,7 +36,7 @@ When an agent starts the dev server, use background mode: `npx astro dev --backg
 
 ## Where things live
 
-- `src/config.ts`: site URL, CV PDF paths, social links, contact placeholders
+- `src/config.ts`: site URL, social links, contact placeholders
 - `src/data/*.ts`: **all content** (profile, skills, experience, projects, conferences,
   articles, hobbies, education). To add or change content, edit these files, not components.
 - `src/lib/`: pure, unit-tested logic (`i18n`, `tech` registry, `filter`, `years`)
@@ -52,7 +52,7 @@ When an agent starts the dev server, use background mode: `npx astro dev --backg
 - **Privacy:** Michal's full name (Mgr. Michal Snopko) is public and lives in `src/data/profile.ts`.
   Never write his phone number, personal e-mail address or photo into the repo; use the
   placeholder `hello@example.com`. Company and project names from the CV are allowed.
-- **Never publish the source CV:** `*.pdf` is git-ignored. Never copy
+- **No CV download:** visitors contact Michal via LinkedIn or e-mail. `*.pdf` is git-ignored; never copy
   `Kópia súboru Zivotopis EN - anonymized.pdf` into `public/` and never commit it.
 - **Remote:** a private GitHub repo named `portfolio` (`origin`). Push only when Michal asks.
   Do not make it public and do not deploy to GitHub Pages until Michal says the site is
@@ -75,7 +75,7 @@ When an agent starts the dev server, use background mode: `npx astro dev --backg
   Do not remove `skDraft` unless Michal has rewritten that text.
 - Every tech referenced anywhere must exist in the `TECH` registry (`src/lib/tech.ts`).
   The unit tests enforce this.
-- Optional data (Medium URL, demo URL, CV PDF, hobby photo, articles) is omitted from
+- Optional data (Medium URL, demo URL, hobby photo, articles) is omitted from
   the page when empty. Never render an empty link or heading.
 - Items Michal still has to provide are marked `TODO(michal)`. List them with `grep -rn "TODO(michal)" src`.
 

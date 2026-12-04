@@ -1,5 +1,5 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { join } from 'node:path';
 import { expect, test } from 'vitest';
 import { SITE } from '../../src/config';
 
@@ -10,14 +10,9 @@ function walk(dir: string): string[] {
   });
 }
 
-test('only configured CV PDFs are published, never the source CV', () => {
-  const pdfs = walk('public').filter((p) => p.toLowerCase().endsWith('.pdf'));
-  const allowed = new Set(Object.values(SITE.cv).filter(Boolean));
-  for (const p of pdfs) {
-    const url = '/' + relative('public', p).split('\\').join('/');
-    expect(allowed.has(url), `${url} is not referenced by SITE.cv`).toBe(true);
-    expect(p, 'looks like the source CV').not.toMatch(/zivotopis|anonymi[sz]ed|kópia/i);
-  }
+test('no PDF is published and there is no CV download (contact is via LinkedIn or e-mail)', () => {
+  expect(walk('public').filter((p) => p.toLowerCase().endsWith('.pdf'))).toEqual([]);
+  expect('cv' in SITE).toBe(false);
 });
 
 test('favicon is the personal gradient "M", not the Astro starter logo', () => {

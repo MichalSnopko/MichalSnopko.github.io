@@ -2,7 +2,6 @@
 import { profile } from '../../data/profile';
 import { t, type Lang } from '../../lib/i18n';
 import { displayHandle, linkAttrs, SOCIAL_ICONS, socialLinks } from '../../lib/social';
-import CvButton from '../CvButton.astro';
 
 interface Props {
   lang: Lang;
@@ -17,7 +16,6 @@ const year = new Date().getFullYear();
       {t(lang, 'contact.headline')}{' '}<span class="bg-gradient-to-r from-accent-1 to-accent-2 bg-clip-text text-transparent">{t(lang, 'contact.highlight')}</span>
     </p>
     <p class="mt-3 max-w-md leading-relaxed">{t(lang, 'contact.text')}</p>
-    <div class="mt-5"><CvButton lang={lang} /></div>
   </div>
 
   <ul class="grid gap-3">

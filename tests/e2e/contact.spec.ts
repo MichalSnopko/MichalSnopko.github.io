@@ -53,3 +53,12 @@ test('contact is a full-width band with its own background, down to the page end
   expect(Math.abs(band.gapBelow)).toBeLessThanOrEqual(1);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
+
+test('no CV download anywhere; contact goes through LinkedIn and e-mail', async ({ page }) => {
+  for (const path of ['/', '/sk/']) {
+    await page.goto(path);
+    await expect(page.locator('a[href$=".pdf"]')).toHaveCount(0);
+    await expect(page.getByText(/Download CV|Stiahnuť CV/)).toHaveCount(0);
+    await expect(page.locator('[data-contact-card]')).toHaveCount(3);
+  }
+});

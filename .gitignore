@@ -1,6 +1,5 @@
 # Source CV (input material only, never publish)
 *.pdf
-!public/**/*.pdf
 
 # Brainstorm server state
 .superpowers/
