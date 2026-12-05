@@ -21,7 +21,7 @@ export const projects: Project[] = [
     name: 'HomeTogether',
     focus: 'fullstack',
     period: { from: 2026, to: 'present' }, // TODO(michal): real start year
-    domain: 'personal-finance',
+    domain: 'family',
     // TODO(michal): real description, GitHub URL and screenshot (src/assets/projects/hometogether.png → image: 'projects/hometogether.png')
     summary: { en: 'An all-in-one family management system for coordinating everyday life, from shared events and finances to household tasks, reminders and vehicle management.', sk: 'Komplexný systém na správu rodinného života – od spoločných udalostí a financií až po rozdeľovanie domácich úloh, pripomienky a správu vozidiel.' },
     // Ordered by importance: the first 8 are visible, the rest sit behind "+N".

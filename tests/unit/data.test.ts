@@ -242,3 +242,10 @@ describe('texts reviewed by Michal (2026-12-04)', () => {
     expect(profile.about.headline.after.sk).toContain('s {years} skúseností');
   });
 });
+
+test('HomeTogether is a family app with the house-and-heart icon (Lucide house-heart)', async () => {
+  const { DOMAIN_ICONS } = await import('../../src/lib/domain-icons');
+  expect(projects.find((p) => p.id === 'hometogether')!.domain).toBe('family');
+  expect(DOMAIN_ICONS.family).toContain('M8.62 13.8A2.25 2.25 0 1 1 12 10.836');
+  expect(Object.keys(DOMAIN_ICONS)).not.toContain('personal-finance');
+});

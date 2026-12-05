@@ -9,5 +9,6 @@ export const DOMAIN_ICONS: Record<ProjectDomain, string> = {
   documents: 'M7 3h7l5 5v13H7V3Zm7 0v5h5M10 13h6m-6 4h6',
   internal: 'M4 4h7v7H4V4Zm9 0h7v7h-7V4ZM4 13h7v7H4v-7Zm9 0h7v7h-7v-7Z',
   devtools: 'M8 7l-5 5 5 5m8-10 5 5-5 5M14 4l-4 16',
-  'personal-finance': 'M3 7h15a3 3 0 0 1 3 3v8H3V7Zm0 0 12-3v3m2 7h.01',
+  // Lucide "house-heart" (ISC), same as the HomeTogether app icon.
+  family: 'M8.62 13.8A2.25 2.25 0 1 1 12 10.836a2.25 2.25 0 1 1 3.38 2.966l-2.626 2.856a.998.998 0 0 1-1.507 0zM3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
 };

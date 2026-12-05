@@ -21,7 +21,7 @@ export type ProjectDomain =
   | 'documents'
   | 'internal'
   | 'devtools'
-  | 'personal-finance';
+  | 'family';
 
 /** What the project mainly was for Michal: frontend-only work, both sides, or backend-only. */
 export type ProjectFocus = 'frontend' | 'fullstack' | 'backend';
