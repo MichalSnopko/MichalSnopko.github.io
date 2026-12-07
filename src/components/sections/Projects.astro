@@ -19,15 +19,6 @@ const more = tier('more');
   <TechFilter lang={lang} />
   <p data-empty hidden class="rounded-xl border border-dashed border-line p-6 text-center text-sm">{t(lang, 'projects.noResults')}</p>
 
-  {own.length > 0 && (
-    <div data-tier="own">
-      <h3 class="mb-4 text-xs font-medium text-muted">{t(lang, 'projects.own')}</h3>
-      <div class="gap-4 md:columns-2">
-        {own.map((p) => <ProjectCard project={p} lang={lang} />)}
-      </div>
-    </div>
-  )}
-
   {selected.length > 0 && (
     <div data-tier="selected">
       <h3 class="mb-4 text-xs font-medium text-muted">{t(lang, 'projects.selected')}</h3>
@@ -41,6 +32,15 @@ const more = tier('more');
     <div data-tier="more">
       <h3 class="mb-4 text-xs font-medium text-muted">{t(lang, 'projects.more')}</h3>
       <MoreProjects projects={more} lang={lang} />
+    </div>
+  )}
+
+  {own.length > 0 && (
+    <div data-tier="own">
+      <h3 class="mb-4 text-xs font-medium text-muted">{t(lang, 'projects.own')}</h3>
+      <div class="gap-4 md:columns-2">
+        {own.map((p) => <ProjectCard project={p} lang={lang} />)}
+      </div>
     </div>
   )}
 </div>

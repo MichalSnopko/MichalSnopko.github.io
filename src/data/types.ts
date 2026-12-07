@@ -40,6 +40,8 @@ export type Project = {
   links?: { github?: string; demo?: string; site?: string };
   /** Screenshot in src/assets, e.g. 'projects/ms-uikit.png' (optimized by Astro). */
   image?: string;
+  /** Several screenshots shown as thumbnails that open in a large view. Takes the place of `image`. */
+  gallery?: { image: string; caption: Localized }[];
 };
 
 export type Conference = { name: string; year: number; kind: 'conference' | 'workshop'; place: string; takeaway: Localized };

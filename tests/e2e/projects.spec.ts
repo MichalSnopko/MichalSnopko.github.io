@@ -2,7 +2,13 @@ import { test, expect, type Page } from '@playwright/test';
 
 const visibleProjects = (page: Page) => page.locator('#projects [data-project]:visible');
 
-test('own projects first: ms-uikit then HomeTogether', async ({ page }) => {
+test('commercial work comes first: selected, more, then own projects', async ({ page }) => {
+  await page.goto('/');
+  const order = await page.locator('#projects [data-tier]').evaluateAll((els) => els.map((e) => e.getAttribute('data-tier')));
+  expect(order).toEqual(['selected', 'more', 'own']);
+});
+
+test('own projects: ms-uikit then HomeTogether', async ({ page }) => {
   await page.goto('/');
   const own = page.locator('[data-tier="own"] [data-project]');
   await expect(own).toHaveCount(2);

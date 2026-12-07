@@ -8,6 +8,7 @@ import { pick, t, type Lang } from '../../lib/i18n';
 import { periodLabel } from '../../lib/years';
 import TechChip from '../TechChip.astro';
 import FocusBadge from './FocusBadge.astro';
+import ProjectGallery from './ProjectGallery.astro';
 
 interface Props {
   project: Project;
@@ -27,7 +28,7 @@ const shown = p.tech.slice(0, VISIBLE_TAGS);
 const hidden = p.tech.slice(VISIBLE_TAGS);
 ---
 <article data-project={p.id} data-focus={p.focus} data-tech={p.tech.join(' ')} class="lift mb-4 break-inside-avoid rounded-2xl border border-line bg-surface p-5">
-  {p.image && (
+  {!p.gallery && p.image && (
     <Image src={assetImage(p.image)} alt={`${p.name} — ${t(lang, 'projects.screenshot')}`} width={800} height={320} class="mb-4 h-40 w-full rounded-xl border border-line object-cover" />
   )}
   <div class="flex items-start gap-3">
@@ -61,6 +62,7 @@ const hidden = p.tech.slice(VISIBLE_TAGS);
       {p.bullets.map((b) => <li>{pick(b, lang)}</li>)}
     </ul>
   )}
+  {p.gallery && <ProjectGallery items={p.gallery} name={p.name} lang={lang} />}
   <ul data-tags class="mt-3 flex flex-wrap gap-1.5">
     {shown.map((id) => <li><TechChip id={id} /></li>)}
     {hidden.map((id) => <li data-extra-tag><TechChip id={id} /></li>)}

@@ -183,8 +183,9 @@ Single page with anchored sections is the default (see §6 for the builder's lat
 Each: period, role, company, 2–4 bullet points, tech tags — taken from the CV
 (the source PDF in the repo root).
 
-**Projects** — three tiers:
-1. **Own projects** (top, large cards with screenshots):
+**Projects** — three tiers. Since 2026-12-07 (Michal's request) commercial work comes first:
+**Selected work → More projects → Own projects** (the numbering below is not the page order).
+1. **Own projects** (last, large cards with screenshots):
    - **MS-uikit** — UI kit (description to be provided by Michal).
    - **HomeTogether** — finance tracker (description to be provided by Michal).
    Fields: name, description (en/sk), tech tags, GitHub URL, optional live-demo URL

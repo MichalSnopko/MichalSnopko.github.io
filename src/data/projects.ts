@@ -14,10 +14,24 @@ export const projects: Project[] = [
     focus: 'frontend',
     period: { from: 2026, to: 'present' },
     domain: 'devtools',
-    // TODO(michal): add a screenshot (src/assets/projects/ms-uikit.png → image: 'projects/ms-uikit.png')
     summary: { en: 'A personal UI kit featuring reusable, accessible components, developed and documented in my free time.', sk: 'Vlastná knižnica UI komponentov s dôrazom na znovupoužiteľnosť a prístupnosť, ktorú vyvíjam a dokumentujem vo voľnom čase.' },
     tech: ['angular', 'typescript', 'tailwind', 'html', 'scss', 'claude-code', 'codex', 'playwright'],
     links: { github: githubRepo('ms-uikit') }, // TODO(michal): make the repo public before the site goes live
+    // Screenshots of the components from the UI kit docs.
+    gallery: [
+      {
+        image: 'projects/ms-uikit-calendar.png',
+        caption: { en: 'Calendar component: month view with multi-day and timed events', sk: 'Komponent kalendára: mesačný pohľad s viacdňovými aj časovanými udalosťami', skDraft: true },
+      },
+      {
+        image: 'projects/ms-uikit-ai-chat.png',
+        caption: { en: 'AI chat components: message list, formatted answers and prompt input', sk: 'Komponenty AI chatu: zoznam správ, formátované odpovede a pole na otázku', skDraft: true },
+      },
+      {
+        image: 'projects/ms-uikit-date-range.png',
+        caption: { en: 'Date range picker with the selected period highlighted', sk: 'Výber obdobia so zvýrazneným zvoleným rozsahom', skDraft: true },
+      },
+    ],
   },
   {
     id: 'hometogether',
@@ -26,7 +40,7 @@ export const projects: Project[] = [
     focus: 'fullstack',
     period: { from: 2026, to: 'present' },
     domain: 'family',
-    // TODO(michal): add the GitHub link (links.github) and a screenshot (src/assets/projects/hometogether.png → image: 'projects/hometogether.png')
+    // TODO(michal): add the GitHub link (links.github)
     summary: { en: 'An all-in-one family management system for coordinating everyday life, from shared events and finances to household tasks, reminders and vehicle management.', sk: 'Komplexný systém na správu rodinného života – od spoločných udalostí a financií až po rozdeľovanie domácich úloh, pripomienky a správu vozidiel.' },
     // Ordered by importance: the first 8 are visible, the rest sit behind "+N".
     tech: [
@@ -35,6 +49,21 @@ export const projects: Project[] = [
       'codex', 'tailwind', 'html', 'scss',
     ],
     links: {},
+    // Screenshots of the running app with demo data; names are anonymised (John Doe, Jane Roe).
+    gallery: [
+      {
+        image: 'projects/hometogether-finance.png',
+        caption: { en: 'Financial overview: monthly balance and spending per household member', sk: 'Prehľad financií: mesačná bilancia a výdavky podľa členov domácnosti', skDraft: true },
+      },
+      {
+        image: 'projects/hometogether-categories.png',
+        caption: { en: 'Expenses and income by category', sk: 'Výdavky a príjmy podľa kategórií', skDraft: true },
+      },
+      {
+        image: 'projects/hometogether-ai-chat.png',
+        caption: { en: 'AI assistant answering questions from the household data (Spring AI + Ollama)', sk: 'AI asistent odpovedá na otázky z dát domácnosti (Spring AI + Ollama)', skDraft: true },
+      },
+    ],
   },
 
   // ── Selected work ──────────────────────────────────────────────
