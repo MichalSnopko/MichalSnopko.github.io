@@ -54,9 +54,11 @@ When an agent starts the dev server, use background mode: `npx astro dev --backg
   placeholder `hello@example.com`. Company and project names from the CV are allowed.
 - **No CV download:** visitors contact Michal via LinkedIn or e-mail. `*.pdf` is git-ignored; never copy
   `Kópia súboru Zivotopis EN - anonymized.pdf` into `public/` and never commit it.
-- **Remote:** a private GitHub repo named `portfolio` (`origin`). Push only when Michal asks.
-  Do not make it public and do not deploy to GitHub Pages until Michal says the site is
-  finished. Never push local `backup/*` branches.
+- **Remote:** GitHub repo `MichalSnopko/MichalSnopko.github.io` (`origin`), served by GitHub Pages at
+  https://michalsnopko.github.io. Every push to `main` deploys the site (`.github/workflows/deploy.yml`),
+  so push only when Michal asks. The repo is public for now (since 2026-12-07); Michal plans to buy
+  GitHub Pro and make it private again. Treat everything committed as public. Never push local
+  `backup/*` branches.
 - **Commit identity:** use the GitHub noreply e-mail set in this repo's git config, never a personal address.
 - **Look:** dark theme by default, with a light theme behind the top-bar switch (`html[data-theme='light']`,
   same tokens, second set of values). Clean sans-serif font (Inter). Do not use a terminal or monospace
