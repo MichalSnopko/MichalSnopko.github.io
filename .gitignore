@@ -17,3 +17,6 @@ npm-debug.log*
 .idea/
 test-results/
 playwright-report/
+
+# Playwright MCP browser snapshots
+.playwright-mcp/
