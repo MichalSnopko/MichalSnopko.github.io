@@ -148,7 +148,7 @@ Single page with anchored sections is the default (see §6 for the builder's lat
 - Avatar (placeholder gradient circle until a photo is provided), name, title
   "Senior Developer" (or "Frontend-focused Senior Developer"), one-line tagline.
 - **Core-stack icons**: Angular, TypeScript, Java, Spring Boot (with accessible labels/tooltips).
-- Small badge **"AI-assisted development"**.
+- ~~Small badge **"AI-assisted development"**.~~ Removed from the hero on 2026-12-07 at Michal's request.
 - Section nav with active-section highlighting while scrolling.
 - **Download CV** button (PDF in `public/`, separate EN and SK files if available; if only
   one exists, both languages use it). **Hidden until Michal adds a PDF intended for

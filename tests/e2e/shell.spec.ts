@@ -27,7 +27,7 @@ test.describe('desktop', () => {
 });
 
 test.describe('hero', () => {
-  test('shows degree, full name, core stack, AI badge and icon links', async ({ page }) => {
+  test('shows degree, full name, core stack and icon links, no AI badge', async ({ page }) => {
     await page.goto('/');
     const hero = page.locator('[data-hero]');
     await expect(hero.locator('[data-degree]')).toHaveText('Mgr.');
@@ -35,7 +35,7 @@ test.describe('hero', () => {
     for (const name of ['Angular', 'TypeScript', 'Java']) {
       await expect(hero.getByRole('img', { name, exact: true })).toBeVisible();
     }
-    await expect(hero.getByText('AI-assisted development')).toBeVisible();
+    await expect(hero.getByText('AI-assisted development')).toHaveCount(0);
     const row = hero.locator('[data-social-row]');
     for (const name of ['GitHub', 'LinkedIn', 'E-mail']) {
       const link = row.getByRole('link', { name, exact: true });

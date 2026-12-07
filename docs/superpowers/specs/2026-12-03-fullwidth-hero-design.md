@@ -11,7 +11,7 @@ Mockup: `docs/superpowers/mockups/fullwidth.html`, option **B**.
   (same behaviour as the old mobile header: Escape/outside-click close, works without JS).
 - **Hero** at the top of the page. Desktop: two columns — left: "Mgr." + big "Michal Surname", title, role, tagline,
   icon social links, CV button (hidden until a PDF is configured); right: large round avatar (~220px) with gradient ring
-  and soft glow, below it the 4 core-tech icons and the AI badge. Mobile: avatar on top, centred; text below.
+  and soft glow, below it the 4 core-tech icons (the AI badge was removed on 2026-12-07). Mobile: avatar on top, centred; text below.
 - Avatar: initial "M" on gradient until Michal adds a photo at `profile.photo` → `src/assets/profile/…` (Astro image).
 - Content: all sections below the hero, centred, max width ~1100px; grids widen (projects 3 columns on xl).
 - Unchanged: content, timeline, filter, i18n, SEO, a11y rules, no islands.
