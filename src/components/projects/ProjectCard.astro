@@ -17,9 +17,12 @@ interface Props {
 const VISIBLE_TAGS = 8;
 const { project: p, lang } = Astro.props;
 const links = [
-  p.links?.site && { href: p.links.site, label: t(lang, 'projects.site') },
   p.links?.demo && { href: p.links.demo, label: t(lang, 'projects.demo') },
 ].filter(Boolean) as { href: string; label: string }[];
+/** Top-right icon links: website first, then GitHub. */
+const ICON_LINK = '-mt-1 grid size-9 shrink-0 place-items-center rounded-lg text-muted transition-colors hover:bg-surface-2 hover:text-heading';
+/** Lucide-style globe (stroke icon). */
+const GLOBE = 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20ZM2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z';
 const shown = p.tech.slice(0, VISIBLE_TAGS);
 const hidden = p.tech.slice(VISIBLE_TAGS);
 ---
@@ -37,18 +40,19 @@ const hidden = p.tech.slice(VISIBLE_TAGS);
         {p.role && <>{pick(p.role, lang)} · </>}{periodLabel(p.period, lang)}
       </p>
     </div>
-    {p.links?.github && (
-      <a
-        data-repo-link
-        href={p.links.github}
-        target="_blank"
-        rel="noopener"
-        aria-label={`GitHub — ${p.name}`}
-        title="GitHub"
-        class="-mt-1 -mr-1 grid size-9 shrink-0 place-items-center rounded-lg text-muted transition-colors hover:bg-surface-2 hover:text-heading"
-      >
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d={SOCIAL_ICONS.GitHub.d} /></svg>
-      </a>
+    {(p.links?.site || p.links?.github) && (
+      <div class="-mr-1 flex shrink-0">
+        {p.links?.site && (
+          <a data-site-link href={p.links.site} target="_blank" rel="noopener" aria-label={`${t(lang, 'projects.site')} — ${p.name}`} title={t(lang, 'projects.site')} class={ICON_LINK}>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={GLOBE} /></svg>
+          </a>
+        )}
+        {p.links?.github && (
+          <a data-repo-link href={p.links.github} target="_blank" rel="noopener" aria-label={`GitHub — ${p.name}`} title="GitHub" class={ICON_LINK}>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d={SOCIAL_ICONS.GitHub.d} /></svg>
+          </a>
+        )}
+      </div>
     )}
   </div>
   <p class="mt-3 text-sm leading-relaxed">{pick(p.summary, lang)}</p>

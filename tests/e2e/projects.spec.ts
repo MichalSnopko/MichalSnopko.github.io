@@ -105,3 +105,18 @@ test('GitHub link is an icon in the card\'s top-right corner', async ({ page }) 
   expect(g.y - c.y).toBeLessThan(32);
   expect(c.x + c.width - (g.x + g.width)).toBeLessThan(32);
 });
+
+test('website link is an icon in the card\'s top-right corner', async ({ page }) => {
+  await page.goto('/');
+  const card = page.locator('#projects [data-project="eduq"]');
+  const site = card.locator('a[data-site-link]');
+  await expect(site).toHaveAttribute('href', 'https://eduq.sk/');
+  await expect(site).toHaveAttribute('target', '_blank');
+  await expect(site).toHaveAccessibleName(/Website.*EduQ/);
+  await expect(site.locator('svg')).toHaveCount(1);
+  await expect(card).not.toContainText('Website ↗');
+  const c = (await card.boundingBox())!;
+  const s = (await site.boundingBox())!;
+  expect(s.y - c.y).toBeLessThan(32);
+  expect(c.x + c.width - (s.x + s.width)).toBeLessThan(32);
+});
