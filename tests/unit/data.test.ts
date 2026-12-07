@@ -89,6 +89,11 @@ describe('projects', () => {
     expect(projectFilters).toEqual(['angular', 'typescript', 'react', 'java', 'spring-boot', 'quarkus']);
     for (const t of projectFilters) expect(projects.some((p) => p.tech.includes(t)), t).toBe(true);
   });
+  test('public platforms link to their sites', () => {
+    expect(projects.find((p) => p.id === 'dacoside-assessment')!.links?.site).toBe('https://dacoside.sk/');
+    expect(projects.find((p) => p.id === 'eduq')!.links?.site).toBe('https://eduq.sk/');
+    expect(projects.find((p) => p.id === 'pyjamas-academy')!.links?.site).toBeUndefined();
+  });
   test('no live demos yet', () => {
     expect(projects.some((p) => p.links?.demo)).toBe(false);
   });

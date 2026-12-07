@@ -12,21 +12,21 @@ export const projects: Project[] = [
     tier: 'own',
     name: 'ms-uikit',
     focus: 'frontend',
-    period: { from: 2026, to: 'present' }, // TODO(michal): real start year
+    period: { from: 2026, to: 'present' },
     domain: 'devtools',
-    // TODO(michal): real description and screenshot (src/assets/projects/ms-uikit.png → image: 'projects/ms-uikit.png')
+    // TODO(michal): add a screenshot (src/assets/projects/ms-uikit.png → image: 'projects/ms-uikit.png')
     summary: { en: 'A personal UI kit featuring reusable, accessible components, developed and documented in my free time.', sk: 'Vlastná knižnica UI komponentov s dôrazom na znovupoužiteľnosť a prístupnosť, ktorú vyvíjam a dokumentujem vo voľnom čase.' },
     tech: ['angular', 'typescript', 'tailwind', 'html', 'scss', 'claude-code', 'codex', 'playwright'],
-    links: { github: githubRepo('ms-uikit') }, // TODO(michal): confirm the repo name and that it is public
+    links: { github: githubRepo('ms-uikit') }, // TODO(michal): make the repo public before the site goes live
   },
   {
     id: 'hometogether',
     tier: 'own',
     name: 'HomeTogether',
     focus: 'fullstack',
-    period: { from: 2026, to: 'present' }, // TODO(michal): real start year
+    period: { from: 2026, to: 'present' },
     domain: 'family',
-    // TODO(michal): real description, GitHub URL and screenshot (src/assets/projects/hometogether.png → image: 'projects/hometogether.png')
+    // TODO(michal): add the GitHub link (links.github) and a screenshot (src/assets/projects/hometogether.png → image: 'projects/hometogether.png')
     summary: { en: 'An all-in-one family management system for coordinating everyday life, from shared events and finances to household tasks, reminders and vehicle management.', sk: 'Komplexný systém na správu rodinného života – od spoločných udalostí a financií až po rozdeľovanie domácich úloh, pripomienky a správu vozidiel.' },
     // Ordered by importance: the first 8 are visible, the rest sit behind "+N".
     tech: [
@@ -53,7 +53,7 @@ export const projects: Project[] = [
       { en: 'Built custom UI components and interactive data visualisations using D3.js.', sk: 'Vývoj vlastných UI komponentov a interaktívnych vizualizácií dát pomocou D3.js.' },
     ],
     tech: ['angular', 'signals', 'ngrx', 'typescript', 'bootstrap', 'd3', 'openapi', 'freemarker', 'keycloak', 'payment-gateway', 'docker', 'figma', 'cursor', 'codex'],
-    // TODO(michal): add links.site + image if the platform is public
+    links: { site: 'https://dacoside.sk/' },
   },
   {
     id: 'eduq',
@@ -69,7 +69,7 @@ export const projects: Project[] = [
       { en: 'Designed and implemented custom UI components.', sk: 'Návrh a implementácia UI komponentov na mieru.' },
     ],
     tech: ['angular', 'typescript', 'bootstrap', 'openapi', 'rest-api', 'keycloak'],
-    // TODO(michal): add links.site + image if the platform is public
+    links: { site: 'https://eduq.sk/' },
   },
   {
     id: 'docuart-signer',
@@ -126,7 +126,6 @@ export const projects: Project[] = [
       { en: 'Developed backend microservices using Spring Boot.', sk: 'Vývoj backendových mikroslužieb pomocou Spring Bootu.' },
     ],
     tech: ['angularjs', 'javascript', 'jquery', 'websockets', 'webrtc', 'kurento', 'postgresql', 'bootstrap', 'java', 'spring-boot'],
-    // TODO(michal): add links.site + image if the platform is public
   },
 
   // ── More projects ──────────────────────────────────────────────
