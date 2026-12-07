@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { filterProjects, parseTechParam, techsInUse } from '../../src/lib/filter';
+import { filterProjects, parseTechParam } from '../../src/lib/filter';
 import type { TechId } from '../../src/lib/tech';
 
 describe('parseTechParam', () => {
@@ -25,13 +25,6 @@ describe('filterProjects', () => {
   });
   test('null returns the same list', () => {
     expect(filterProjects(items, null)).toBe(items);
-  });
-});
-
-describe('techsInUse', () => {
-  test('sorted by frequency, then name', () => {
-    const items: { tech: TechId[] }[] = [{ tech: ['java', 'angular'] }, { tech: ['angular', 'kafka'] }, { tech: ['java'] }];
-    expect(techsInUse(items)).toEqual(['angular', 'java', 'kafka']);
   });
 });
 

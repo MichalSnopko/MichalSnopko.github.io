@@ -1,6 +1,5 @@
 ---
-import { projects } from '../../data/projects';
-import { techsInUse } from '../../lib/filter';
+import { projectFilters } from '../../data/projects';
 import { t, type Lang } from '../../lib/i18n';
 import TechChip from '../TechChip.astro';
 
@@ -8,7 +7,6 @@ interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
-const chips = techsInUse(projects).slice(0, 16);
 ---
 <div data-filter-bar role="group" aria-label={t(lang, 'projects.filterLabel')} class="flex flex-wrap gap-2">
   <a
@@ -16,7 +14,7 @@ const chips = techsInUse(projects).slice(0, 16);
     data-filter-all
     class="inline-flex items-center rounded-full border border-line bg-surface px-3 py-1 text-xs font-medium text-heading/90 transition-colors hover:border-accent-1 aria-pressed:border-accent-1 aria-pressed:bg-tag-bg"
   >{t(lang, 'projects.filterAll')}</a>
-  {chips.map((id) => <TechChip id={id} asFilter />)}
+  {projectFilters.map((id) => <TechChip id={id} asFilter />)}
   <button
     type="button"
     data-filter-extra

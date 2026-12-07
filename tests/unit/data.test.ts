@@ -9,7 +9,7 @@ import { education, languages } from '../../src/data/education';
 import { jobs } from '../../src/data/experience';
 import { beyondHeadline, beyondMosaic, family, hobbies } from '../../src/data/hobbies';
 import { profile } from '../../src/data/profile';
-import { projects } from '../../src/data/projects';
+import { projectFilters, projects } from '../../src/data/projects';
 import { skills } from '../../src/data/skills';
 import { TECH, isTechId, techIcon, techLogoFile, techLogoMask } from '../../src/lib/tech';
 import { assetImage } from '../../src/lib/images';
@@ -84,6 +84,10 @@ describe('projects', () => {
     for (const id of ['dacoside-assessment', 'eduq', 'digital-coalition']) {
       expect(projects.find((p) => p.id === id)!.period.to, id).toBe(2026);
     }
+  });
+  test('project filter offers exactly the core techs, each used by a project', () => {
+    expect(projectFilters).toEqual(['angular', 'typescript', 'react', 'java', 'spring-boot', 'quarkus']);
+    for (const t of projectFilters) expect(projects.some((p) => p.tech.includes(t)), t).toBe(true);
   });
   test('no live demos yet', () => {
     expect(projects.some((p) => p.links?.demo)).toBe(false);

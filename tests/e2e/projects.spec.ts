@@ -21,16 +21,22 @@ test('more projects list contains the rest of the CV', async ({ page }) => {
   await expect(page.locator('[data-tier="more"]')).toContainText('Healthcare provider portal');
 });
 
-test('filter by Kafka shows only Kafka projects and updates URL', async ({ page }) => {
+test('filter bar offers only the core techs', async ({ page }) => {
   await page.goto('/');
-  await page.locator('[data-filter-bar] [data-tech="kafka"]').click();
-  await expect(page).toHaveURL(/\?tech=kafka/);
+  const ids = await page.locator('[data-filter-bar] [data-tech]').evaluateAll((els) => els.map((e) => e.getAttribute('data-tech')));
+  expect(ids).toEqual(['angular', 'typescript', 'react', 'java', 'spring-boot', 'quarkus']);
+});
+
+test('filter by Quarkus shows only Quarkus projects and updates URL', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('[data-filter-bar] [data-tech="quarkus"]').click();
+  await expect(page).toHaveURL(/\?tech=quarkus/);
   const n = await visibleProjects(page).count();
   expect(n).toBeGreaterThan(0);
   for (let i = 0; i < n; i++) {
-    await expect(visibleProjects(page).nth(i)).toHaveAttribute('data-tech', /(^| )kafka( |$)/);
+    await expect(visibleProjects(page).nth(i)).toHaveAttribute('data-tech', /(^| )quarkus( |$)/);
   }
-  await expect(page.locator('[data-filter-bar] [data-tech="kafka"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('[data-filter-bar] [data-tech="quarkus"]')).toHaveAttribute('aria-pressed', 'true');
 });
 
 test('All resets the filter', async ({ page }) => {

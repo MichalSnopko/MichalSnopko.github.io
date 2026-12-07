@@ -4,7 +4,7 @@ test('Ctrl/Cmd-click on a filter chip does not apply the filter in place', async
   test.skip(isMobile, 'modifier clicks are a desktop interaction');
   await page.goto('/');
   const popup = context.waitForEvent('page');
-  await page.locator('[data-filter-bar] [data-tech="kafka"]').click({ modifiers: ['ControlOrMeta'] });
+  await page.locator('[data-filter-bar] [data-tech="quarkus"]').click({ modifiers: ['ControlOrMeta'] });
   await popup;
   expect(page.url()).not.toContain('tech=');
   await expect(page.locator('[data-filter-bar] [data-filter-all]')).toHaveAttribute('aria-pressed', 'true');
@@ -12,9 +12,9 @@ test('Ctrl/Cmd-click on a filter chip does not apply the filter in place', async
 
 test('Space activates a filter chip', async ({ page }) => {
   await page.goto('/');
-  await page.locator('[data-filter-bar] [data-tech="kafka"]').focus();
+  await page.locator('[data-filter-bar] [data-tech="quarkus"]').focus();
   await page.keyboard.press(' ');
-  await expect(page).toHaveURL(/tech=kafka/);
+  await expect(page).toHaveURL(/tech=quarkus/);
 });
 
 test.describe('mobile menu focus', () => {

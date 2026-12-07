@@ -1,5 +1,9 @@
 import { githubRepo } from '../config';
+import type { TechId } from '../lib/tech';
 import type { Project } from './types';
+
+/** Techs offered as filter chips above the projects, in this order. Any other tech still works via `?tech=`. */
+export const projectFilters: TechId[] = ['angular', 'typescript', 'react', 'java', 'spring-boot', 'quarkus'];
 
 export const projects: Project[] = [
   // ── Own projects ───────────────────────────────────────────────
