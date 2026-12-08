@@ -1,4 +1,3 @@
-import { githubRepo } from '../config';
 import type { TechId } from '../lib/tech';
 import type { Project } from './types';
 
@@ -15,8 +14,10 @@ export const projects: Project[] = [
     period: { from: 2026, to: 'present' },
     domain: 'devtools',
     summary: { en: 'A personal UI kit featuring reusable, accessible components, developed and documented in my free time.', sk: 'Vlastná knižnica UI komponentov s dôrazom na znovupoužiteľnosť a prístupnosť, ktorú vyvíjam a dokumentujem vo voľnom čase.' },
-    tech: ['angular', 'typescript', 'tailwind', 'html', 'scss', 'claude-code', 'codex', 'playwright'],
-    links: { github: githubRepo('ms-uikit') }, // TODO(michal): make the repo public before the site goes live
+    tech: ['angular', 'typescript', 'tailwind', 'html', 'scss', 'claude-code', 'codex', 'playwright', 'git'],
+    // GitHub link hidden until the library is ready.
+    // TODO(michal): when ms-uikit is ready and its repo is public, restore
+    // `links: { github: githubRepo('ms-uikit') },` and the `githubRepo` import from '../config'.
     // Screenshots of the components from the UI kit docs.
     gallery: [
       {
@@ -46,7 +47,7 @@ export const projects: Project[] = [
     tech: [
       'angular', 'typescript', 'java', 'spring-boot', 'spring-ai', 'spring-security', 'ollama', 'claude-code',
       'mariadb', 'keycloak', 'docker', 'docker-swarm', 'docker-compose', 'kibana', 'openapi', 'rest-api',
-      'codex', 'tailwind', 'html', 'scss',
+      'codex', 'tailwind', 'html', 'scss', 'git',
     ],
     links: {},
     // Screenshots of the running app with demo data; names are anonymised (John Doe, Jane Roe).
@@ -67,23 +68,8 @@ export const projects: Project[] = [
   },
 
   // ── Selected work ──────────────────────────────────────────────
-  {
-    id: 'dacoside-assessment',
-    tier: 'selected',
-    name: 'DacoSiDe Assessment',
-    focus: 'frontend',
-    period: { from: 2025, to: 2026 },
-    domain: 'education',
-    summary: { en: 'A platform for competency assessment, testing and surveys, designed for businesses, schools and individuals.', sk: 'Platforma na hodnotenie kompetencií, testovanie a tvorbu prieskumov pre firmy, školy aj jednotlivcov.' },
-    role: { en: 'Frontend Developer', sk: 'Frontend developer' },
-    bullets: [
-      { en: 'Developed a complex Angular application in close collaboration with UX designers and the backend team.', sk: 'Vývoj komplexnej Angular aplikácie v úzkej spolupráci s UX dizajnérmi a backend tímom.' },
-      { en: "Integrated external services, including FinStat and Tatra banka's payment gateway.", sk: 'Integrácia externých služieb vrátane FinStatu a platobnej brány Tatra banky.' },
-      { en: 'Built custom UI components and interactive data visualisations using D3.js.', sk: 'Vývoj vlastných UI komponentov a interaktívnych vizualizácií dát pomocou D3.js.' },
-    ],
-    tech: ['angular', 'signals', 'ngrx', 'typescript', 'bootstrap', 'd3', 'openapi', 'freemarker', 'keycloak', 'payment-gateway', 'docker', 'figma', 'cursor', 'codex'],
-    links: { site: 'https://dacoside.sk/' },
-  },
+  // Order is tuned for the two-column masonry on desktop (columns fill top to bottom):
+  // left = EduQ, DocuArt, CESS; right = DacoSiDe, Banking, Digital Coalition. Keeps both columns equally tall.
   {
     id: 'eduq',
     tier: 'selected',
@@ -97,7 +83,7 @@ export const projects: Project[] = [
       { en: 'Led a small frontend team, focusing on mentoring and code reviews.', sk: 'Vedenie menšieho frontendového tímu so zameraním na mentoring a code review.' },
       { en: 'Designed and implemented custom UI components.', sk: 'Návrh a implementácia UI komponentov na mieru.' },
     ],
-    tech: ['angular', 'typescript', 'bootstrap', 'openapi', 'rest-api', 'keycloak'],
+    tech: ['angular', 'typescript', 'bootstrap', 'openapi', 'rest-api', 'keycloak', 'git', 'jira'],
     links: { site: 'https://eduq.sk/' },
   },
   {
@@ -113,22 +99,34 @@ export const projects: Project[] = [
       { en: 'Developed a modern Angular 19 application using Signals, NgRx and an Nx monorepo architecture.', sk: 'Vývoj modernej aplikácie v Angulari 19 s využitím Signals, NgRx a architektúry Nx monorepa.' },
       { en: 'Created custom UI components and documented them in Storybook.', sk: 'Tvorba vlastných UI komponentov a ich dokumentácia v Storybooku.' },
     ],
-    tech: ['angular', 'signals', 'ngrx', 'typescript', 'tailwind', 'nx', 'pnpm', 'storybook', 'primeng', 'taiga-ui', 'openapi', 'keycloak', 'docker', 'figma'],
+    tech: ['angular', 'signals', 'ngrx', 'typescript', 'tailwind', 'nx', 'pnpm', 'storybook', 'primeng', 'taiga-ui', 'openapi', 'rest-api', 'freemarker', 'keycloak', 'docker', 'figma', 'git', 'jira'],
   },
   {
-    id: 'central-integration-platform',
+    id: 'cess',
     tier: 'selected',
-    name: 'Central Integration Platform',
+    name: 'Central Economic System of Social Security',
     focus: 'frontend',
-    period: { from: 2023, to: 2023 },
+    period: { from: 2023, to: 2024 },
     domain: 'egov',
-    summary: { en: 'An integration platform connecting public authorities with CSRU services across the public sector.', sk: 'Integračná platforma prepájajúca orgány verejnej moci so službami CSRU vo verejnom sektore.' },
-    role: { en: 'Frontend Team Lead', sk: 'Vedúci frontend tímu' },
+    summary: { en: 'An e-government system for managing social security for customs officers, with frontend team leadership.', sk: 'E-government systém na správu sociálneho zabezpečenia colníkov, vrátane vedenia frontendového tímu.' },
+    tech: ['angular', 'bootstrap', 'openapi', 'rest-api', 'keycloak', 'git', 'jira'],
+  },
+  {
+    id: 'dacoside-assessment',
+    tier: 'selected',
+    name: 'DacoSiDe Assessment',
+    focus: 'frontend',
+    period: { from: 2025, to: 2026 },
+    domain: 'education',
+    summary: { en: 'A platform for competency assessment, testing and surveys, designed for businesses, schools and individuals.', sk: 'Platforma na hodnotenie kompetencií, testovanie a tvorbu prieskumov pre firmy, školy aj jednotlivcov.' },
+    role: { en: 'Frontend Developer', sk: 'Frontend developer' },
     bullets: [
-      { en: 'Developed an e-government application in React, built on the ID-SK design system.', sk: 'Vývoj e-government aplikácie v Reacte postavenej na dizajnovom systéme ID-SK.' },
-      { en: 'Documented existing custom UI components in Storybook.', sk: 'Dokumentácia existujúcich vlastných UI komponentov v Storybooku.' },
+      { en: 'Developed a complex Angular application in close collaboration with UX designers and the backend team.', sk: 'Vývoj komplexnej Angular aplikácie v úzkej spolupráci s UX dizajnérmi a backend tímom.' },
+      { en: "Integrated external services, including FinStat and Tatra banka's payment gateway.", sk: 'Integrácia externých služieb vrátane FinStatu a platobnej brány Tatra banky.' },
+      { en: 'Built custom UI components and interactive data visualisations using D3.js.', sk: 'Vývoj vlastných UI komponentov a interaktívnych vizualizácií dát pomocou D3.js.' },
     ],
-    tech: ['react', 'redux', 'storybook', 'idsk', 'rest-api', 'keycloak'],
+    tech: ['angular', 'signals', 'ngrx', 'typescript', 'javascript', 'bootstrap', 'd3', 'openapi', 'freemarker', 'keycloak', 'payment-gateway', 'docker', 'figma', 'cursor', 'codex', 'git', 'jira'],
+    links: { site: 'https://dacoside.sk/' },
   },
   {
     id: 'banking-platform',
@@ -139,44 +137,34 @@ export const projects: Project[] = [
     domain: 'fintech',
     summary: { en: 'Developing Spring Boot microservices within a large-scale banking system.', sk: 'Vývoj Spring Boot mikroslužieb v rámci rozsiahleho bankového systému.' },
     role: { en: 'Fullstack Developer', sk: 'Fullstack developer' },
-    tech: ['angular', 'java', 'spring-boot', 'mongodb', 'kafka', 'kibana', 'rest-api', 'openapi', 'docker-swarm'],
+    tech: ['angular', 'java', 'spring-boot', 'mongodb', 'kafka', 'kibana', 'rest-api', 'openapi', 'docker-swarm', 'git', 'jira'],
   },
-  {
-    id: 'pyjamas-academy',
-    tier: 'selected',
-    name: 'Pyjamas Academy',
-    focus: 'fullstack',
-    period: { from: 2017, to: 2019 },
-    domain: 'education',
-    summary: { en: 'An e-learning platform enabling real-time interaction between students and teachers through video and chat.', sk: 'E-learningová platforma umožňujúca interakciu medzi študentmi a učiteľmi v reálnom čase prostredníctvom videa a chatu.' },
-    role: { en: 'Fullstack Developer', sk: 'Fullstack developer' },
-    bullets: [
-      { en: 'Developed a complex AngularJS application with WebRTC video streaming and WebSocket-based chat.', sk: 'Vývoj komplexnej aplikácie v AngularJS s videokomunikáciou cez WebRTC a chatom postaveným na WebSocketoch.' },
-      { en: 'Developed backend microservices using Spring Boot.', sk: 'Vývoj backendových mikroslužieb pomocou Spring Bootu.' },
-    ],
-    tech: ['angularjs', 'javascript', 'jquery', 'websockets', 'webrtc', 'kurento', 'postgresql', 'bootstrap', 'java', 'spring-boot'],
-  },
-
-  // ── More projects ──────────────────────────────────────────────
   {
     id: 'digital-coalition',
-    tier: 'more',
+    tier: 'selected',
     name: 'Digital Coalition',
     focus: 'frontend',
     period: { from: 2024, to: 2026 },
     domain: 'education',
     summary: { en: 'A platform for competency assessment, testing and surveys for businesses, alongside legacy frontend modernisation.', sk: 'Platforma na hodnotenie kompetencií, testovanie a prieskumy pre firmy vrátane modernizácie starších frontendových riešení.' },
-    tech: ['angular', 'bootstrap', 'typescript', 'markdown', 'keycloak'],
+    tech: ['angular', 'bootstrap', 'typescript', 'markdown', 'keycloak', 'git', 'jira'],
   },
+
+  // ── More projects ──────────────────────────────────────────────
   {
-    id: 'cess',
+    id: 'central-integration-platform',
     tier: 'more',
-    name: 'Central Economic System of Social Security',
+    name: 'Central Integration Platform',
     focus: 'frontend',
-    period: { from: 2023, to: 2024 },
+    period: { from: 2023, to: 2023 },
     domain: 'egov',
-    summary: { en: 'An e-government system for managing social security for customs officers, with frontend team leadership.', sk: 'E-government systém na správu sociálneho zabezpečenia colníkov, vrátane vedenia frontendového tímu.' },
-    tech: ['angular', 'bootstrap', 'openapi', 'rest-api', 'keycloak'],
+    summary: { en: 'An integration platform connecting public authorities with CSRU services across the public sector.', sk: 'Integračná platforma prepájajúca orgány verejnej moci so službami CSRU vo verejnom sektore.' },
+    role: { en: 'Frontend Team Lead', sk: 'Vedúci frontend tímu' },
+    bullets: [
+      { en: 'Developed an e-government application in React, built on the ID-SK design system.', sk: 'Vývoj e-government aplikácie v Reacte postavenej na dizajnovom systéme ID-SK.' },
+      { en: 'Documented existing custom UI components in Storybook.', sk: 'Dokumentácia existujúcich vlastných UI komponentov v Storybooku.' },
+    ],
+    tech: ['react', 'redux', 'storybook', 'idsk', 'rest-api', 'keycloak', 'git', 'jira'],
   },
   {
     id: 'attendance-system',
@@ -186,7 +174,7 @@ export const projects: Project[] = [
     period: { from: 2020, to: 2020 },
     domain: 'internal',
     summary: { en: 'An internal Angular application for employee attendance tracking and company processes.', sk: 'Interná Angular aplikácia na evidenciu dochádzky a podporu firemných procesov.' },
-    tech: ['angular', 'typescript', 'bootstrap'],
+    tech: ['angular', 'typescript', 'bootstrap', 'git', 'jira'],
   },
   {
     id: 'personal-data-management',
@@ -196,7 +184,7 @@ export const projects: Project[] = [
     period: { from: 2021, to: 2021 },
     domain: 'egov',
     summary: { en: 'A GDPR-compliant personal data management system featuring SOAP integrations, Spring Boot microservices and Apache Camel routes.', sk: 'Systém na správu osobných údajov v súlade s GDPR, využívajúci SOAP integrácie, Spring Boot mikroslužby a routy Apache Camel.' },
-    tech: ['java', 'spring-boot', 'quarkus', 'apache-camel', 'thymeleaf', 'kafka', 'kubernetes', 'docker', 'soap', 'rest-api'],
+    tech: ['java', 'spring-boot', 'quarkus', 'apache-camel', 'thymeleaf', 'kafka', 'kubernetes', 'docker', 'soap', 'rest-api', 'git', 'jira'],
   },
   {
     id: 'military-social-security',
@@ -206,7 +194,7 @@ export const projects: Project[] = [
     period: { from: 2021, to: 2021 },
     domain: 'egov',
     summary: { en: 'A social security platform for the Slovak Armed Forces, involving Angular development and REST/OpenAPI design.', sk: 'Platforma sociálneho zabezpečenia pre Ozbrojené sily SR so zameraním na vývoj v Angulari a návrh REST API a OpenAPI špecifikácií.' },
-    tech: ['java', 'spring-boot', 'thymeleaf', 'kafka', 'kubernetes', 'docker', 'angular', 'rest-api', 'openapi'],
+    tech: ['java', 'spring-boot', 'thymeleaf', 'kafka', 'kubernetes', 'docker', 'angular', 'rest-api', 'openapi', 'git', 'jira'],
   },
   {
     id: 'business-register-demo',
@@ -219,7 +207,7 @@ export const projects: Project[] = [
       en: 'A proof of concept for a new Slovak Business Register, built as a progressive web application (PWA).',
       sk: 'Proof of concept nového slovenského Obchodného registra vytvorený ako progresívna webová aplikácia (PWA).',
     },
-    tech: ['java', 'spring-boot', 'angular', 'bootstrap', 'mongodb', 'neo4j', 'activemq', 'pwa'],
+    tech: ['java', 'spring-boot', 'angular', 'bootstrap', 'mongodb', 'neo4j', 'activemq', 'pwa', 'git', 'jira'],
   },
   {
     id: 'guaranteed-conversion-register',
@@ -229,7 +217,7 @@ export const projects: Project[] = [
     period: { from: 2019, to: 2020 },
     domain: 'egov',
     summary: { en: 'A portal for uploading records and generating reference numbers, with eID-based signing through D.Signer.', sk: 'Portál na nahrávanie záznamov a generovanie evidenčných čísel s možnosťou elektronického podpisovania cez eID pomocou D.Signer.' },
-    tech: ['java', 'spring-boot', 'angular', 'bootstrap', 'soap', 'rest-api', 'd-signer', 'idsk'],
+    tech: ['java', 'spring-boot', 'angular', 'bootstrap', 'soap', 'rest-api', 'd-signer', 'idsk', 'git', 'jira'],
   },
   {
     id: 'healthcare-provider-portal',
@@ -242,6 +230,21 @@ export const projects: Project[] = [
       en: 'A dashboard and electronic mailbox for healthcare providers, developed for a health insurance company using Liferay portlets.',
       sk: 'Dashboard a elektronická schránka pre poskytovateľov zdravotnej starostlivosti, vyvinuté pre zdravotnú poisťovňu pomocou Liferay portletov.',
     },
-    tech: ['liferay', 'java', 'angular', 'bootstrap', 'rest-api'],
+    tech: ['liferay', 'java', 'angular', 'bootstrap', 'rest-api', 'git', 'mercurial', 'jira'],
+  },
+  {
+    id: 'pyjamas-academy',
+    tier: 'more',
+    name: 'Pyjamas Academy',
+    focus: 'fullstack',
+    period: { from: 2017, to: 2019 },
+    domain: 'education',
+    summary: { en: 'An e-learning platform enabling real-time interaction between students and teachers through video and chat.', sk: 'E-learningová platforma umožňujúca interakciu medzi študentmi a učiteľmi v reálnom čase prostredníctvom videa a chatu.' },
+    role: { en: 'Fullstack Developer', sk: 'Fullstack developer' },
+    bullets: [
+      { en: 'Developed a complex AngularJS application with WebRTC video streaming and WebSocket-based chat.', sk: 'Vývoj komplexnej aplikácie v AngularJS s videokomunikáciou cez WebRTC a chatom postaveným na WebSocketoch.' },
+      { en: 'Developed backend microservices using Spring Boot.', sk: 'Vývoj backendových mikroslužieb pomocou Spring Bootu.' },
+    ],
+    tech: ['angularjs', 'javascript', 'jquery', 'websockets', 'webrtc', 'kurento', 'postgresql', 'bootstrap', 'java', 'spring-boot', 'git', 'jira'],
   },
 ];

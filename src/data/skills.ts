@@ -9,12 +9,12 @@ export const skills: SkillGroups = {
     { tech: 'spring-boot', periods: [{ from: 2017, to: 2021 }, { from: 2026, to: 'present' }] },
   ],
   also: [
-    { id: 'ui', title: { en: 'UI & styling', sk: 'Používateľské rozhranie a štýlovanie' }, tech: ['html', 'css', 'javascript', 'tailwind', 'bootstrap', 'jquery', 'figma'] },
-    { id: 'backend', title: { en: 'Backend', sk: 'Backend' }, tech: ['spring-security', 'hibernate', 'quarkus', 'openapi', 'graphql', 'keycloak', 'thymeleaf', 'freemarker'] },
+    // Row 1 on desktop: three long groups; row 2: two short groups at half width each (see TechStack.astro).
+    { id: 'frontend', title: { en: 'Frontend', sk: 'Frontend' }, tech: ['html', 'css', 'javascript', 'tailwind', 'bootstrap', 'jquery', 'figma', 'angularjs', 'react', 'redux', 'astro'] },
+    { id: 'backend', title: { en: 'Backend', sk: 'Backend' }, tech: ['spring-security', 'hibernate', 'quarkus', 'rest-api', 'openapi', 'soap', 'graphql', 'mapstruct', 'keycloak', 'oauth2', 'thymeleaf', 'freemarker'] },
+    { id: 'tools', title: { en: 'Tools & infrastructure', sk: 'Nástroje a infraštruktúra' }, tech: ['nx', 'npm', 'pnpm', 'maven', 'docker', 'kubernetes', 'git', 'jira', 'jenkins', 'sonarqube', 'kibana', 'linux'] },
     { id: 'data', title: { en: 'Data & messaging', sk: 'Dáta a messaging' }, tech: ['postgresql', 'mongodb', 'mariadb', 'kafka', 'rabbitmq'] },
     { id: 'testing', title: { en: 'Testing & documentation', sk: 'Testovanie a dokumentácia' }, tech: ['junit', 'mockito', 'cypress', 'storybook'] },
-    { id: 'tools', title: { en: 'Tools & infrastructure', sk: 'Nástroje a infraštruktúra' }, tech: ['nx', 'npm', 'maven', 'docker', 'git', 'jenkins', 'sonarqube'] },
-    { id: 'other', title: { en: 'Other frameworks', sk: 'Ďalšie frameworky' }, tech: ['angularjs', 'react', 'redux', 'astro'] },
   ],
-  learning: ['github-actions', 'ci-cd', 'self-hosting'],
+  learning: ['github-actions', 'ci-cd', 'self-hosting', 'ollama'],
 };

@@ -34,12 +34,12 @@ describe('project focus', () => {
   test('every project has the agreed focus', () => {
     const by = (f: string) => projects.filter((p) => p.focus === f).map((p) => p.name);
     expect(by('frontend')).toEqual([
-      'ms-uikit', 'DacoSiDe Assessment', 'EduQ', 'DocuArt Signer', 'Central Integration Platform',
-      'Digital Coalition', 'Central Economic System of Social Security', 'Internal Attendance and Tracking System',
+      'ms-uikit', 'EduQ', 'DocuArt Signer', 'Central Economic System of Social Security', 'DacoSiDe Assessment',
+      'Digital Coalition', 'Central Integration Platform', 'Internal Attendance and Tracking System',
     ]);
     expect(by('fullstack')).toEqual([
-      'HomeTogether', 'Banking Platform', 'Pyjamas Academy', 'Military Social Security System',
-      'Business Register Demo', 'Register of Records of Guaranteed Conversion', 'Healthcare provider portal',
+      'HomeTogether', 'Banking Platform', 'Military Social Security System', 'Business Register Demo',
+      'Register of Records of Guaranteed Conversion', 'Healthcare provider portal', 'Pyjamas Academy',
     ]);
     expect(by('backend')).toEqual(['Personal Data Management']);
   });

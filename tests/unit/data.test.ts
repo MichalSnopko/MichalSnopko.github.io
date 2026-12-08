@@ -76,7 +76,9 @@ describe('projects', () => {
     expect(projects.filter((p) => p.tier === 'own').map((p) => p.id)).toEqual(['ms-uikit', 'hometogether']);
   });
   test('six selected work projects', () => {
-    expect(projects.filter((p) => p.tier === 'selected')).toHaveLength(6);
+    expect(projects.filter((p) => p.tier === 'selected').map((p) => p.id)).toEqual([
+      'eduq', 'docuart-signer', 'cess', 'dacoside-assessment', 'banking-platform', 'digital-coalition',
+    ]);
   });
   test('only Banking Platform is ongoing among work projects; the rest ended by 2026', () => {
     const ongoing = projects.filter((p) => p.tier !== 'own' && p.period.to === 'present').map((p) => p.id);
@@ -123,15 +125,15 @@ describe('content', () => {
     expect(skills.core.every((c) => !c.related)).toBe(true);
   });
   test('"also working with" is grouped, every group non-empty, no duplicates', () => {
-    // UI and Backend first so they sit side by side; 6 groups fill two rows of three.
-    expect(skills.also.map((g) => g.id)).toEqual(['ui', 'backend', 'data', 'testing', 'tools', 'other']);
+    // Long groups first (one row of three), then the two short ones side by side.
+    expect(skills.also.map((g) => g.id)).toEqual(['frontend', 'backend', 'tools', 'data', 'testing']);
     const all = skills.also.flatMap((g) => g.tech);
     expect(new Set(all).size).toBe(all.length);
     for (const g of skills.also) {
       expect(g.tech.length, g.id).toBeGreaterThan(0);
       expect(g.title.sk, g.id).toBeTruthy();
     }
-    expect(skills.also.find((g) => g.id === 'other')!.tech).toContain('angularjs');
+    expect(skills.also.find((g) => g.id === 'frontend')!.tech).toEqual(expect.arrayContaining(['angularjs', 'react', 'redux']));
     for (const id of ['astro', 'javascript', 'jquery', 'freemarker', 'thymeleaf', 'rabbitmq', 'nx'] as const) {
       expect(all, id).toContain(id);
     }
@@ -208,23 +210,47 @@ describe('testing skills', () => {
   });
 });
 
-test('tools group lists Maven and npm', () => {
+test('tools group lists Maven, npm, pnpm, Kubernetes, Jira, Kibana and Linux', () => {
   const tools = skills.also.find((g) => g.id === 'tools')!;
-  expect(tools.tech).toEqual(['nx', 'npm', 'maven', 'docker', 'git', 'jenkins', 'sonarqube']);
+  expect(tools.tech).toEqual(['nx', 'npm', 'pnpm', 'maven', 'docker', 'kubernetes', 'git', 'jira', 'jenkins', 'sonarqube', 'kibana', 'linux']);
+});
+
+test('backend group covers the CV backend skills', () => {
+  const backend = skills.also.find((g) => g.id === 'backend')!;
+  for (const t of ['rest-api', 'soap', 'oauth2', 'mapstruct', 'hibernate']) expect(backend.tech).toContain(t);
+});
+
+test('CV project tags: DocuArt has Freemarker and REST API, DacoSiDe has JavaScript', () => {
+  const tech = (id: string) => projects.find((p) => p.id === id)!.tech;
+  expect(tech('docuart-signer')).toEqual(expect.arrayContaining(['freemarker', 'rest-api']));
+  expect(tech('dacoside-assessment')).toContain('javascript');
+});
+
+test('Jira is tagged on every work project, not on own projects', () => {
+  for (const p of projects) expect(p.tech.includes('jira'), p.id).toBe(p.tier !== 'own');
+});
+
+test('Git is tagged on every project; the healthcare portal also used Mercurial', () => {
+  for (const p of projects) expect(p.tech, p.id).toContain('git');
+  expect(projects.filter((p) => p.tech.includes('mercurial')).map((p) => p.id)).toEqual(['healthcare-provider-portal']);
+});
+
+test('currently learning: CI/CD, self-hosting and Ollama', () => {
+  expect(skills.learning).toEqual(['github-actions', 'ci-cd', 'self-hosting', 'ollama']);
 });
 
 describe('own projects tech and links', () => {
   const own = (id: string) => projects.find((p) => p.id === id)!;
-  test('ms-uikit stack and GitHub link', () => {
+  test('ms-uikit stack; GitHub link hidden until the library is ready', () => {
     expect(own('ms-uikit').name).toBe('ms-uikit');
-    expect(own('ms-uikit').tech).toEqual(['angular', 'typescript', 'tailwind', 'html', 'scss', 'claude-code', 'codex', 'playwright']);
-    expect(own('ms-uikit').links?.github).toBe(`${SITE.links.github}/ms-uikit`);
+    expect(own('ms-uikit').tech).toEqual(['angular', 'typescript', 'tailwind', 'html', 'scss', 'claude-code', 'codex', 'playwright', 'git']);
+    expect(own('ms-uikit').links?.github).toBeUndefined();
   });
   test('hometogether stack, no link yet', () => {
     expect(own('hometogether').tech).toEqual([
       'angular', 'typescript', 'java', 'spring-boot', 'spring-ai', 'spring-security', 'ollama', 'claude-code',
       'mariadb', 'keycloak', 'docker', 'docker-swarm', 'docker-compose', 'kibana', 'openapi', 'rest-api',
-      'codex', 'tailwind', 'html', 'scss',
+      'codex', 'tailwind', 'html', 'scss', 'git',
     ]);
     expect(own('hometogether').links?.github).toBeUndefined();
   });

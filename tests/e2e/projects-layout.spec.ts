@@ -31,15 +31,29 @@ test('desktop: cards stack in columns without big gaps between them', async ({ p
   }
 });
 
+for (const url of ['/', '/sk/']) {
+  test(`desktop: selected work columns end at about the same height (${url})`, async ({ page, isMobile }) => {
+    test.skip(isMobile, 'two columns on desktop only');
+    await page.goto(url);
+    const boxes = await page.locator('#projects [data-tier="selected"] article[data-project]').evaluateAll((els) =>
+      els.map((e) => ({ x: Math.round(e.getBoundingClientRect().x), bottom: e.getBoundingClientRect().bottom })),
+    );
+    const ends = new Map<number, number>();
+    for (const b of boxes) ends.set(b.x, Math.max(ends.get(b.x) ?? 0, b.bottom));
+    const [a, b] = [...ends.values()];
+    expect(Math.abs(a - b)).toBeLessThanOrEqual(60);
+  });
+}
+
 test('long tech lists show 8 tags and a "+N" toggle that reveals the rest', async ({ page }) => {
   await page.goto('/');
   const card = page.locator('#projects [data-project="docuart-signer"]');
   const more = card.locator('[data-more-tags] button');
-  await expect(more).toHaveText('+6');
+  await expect(more).toHaveText('+10');
   await expect(card.locator('[data-tag]:visible')).toHaveCount(8);
   await expect(more).toHaveAttribute('aria-expanded', 'false');
   await more.click();
-  await expect(card.locator('[data-tag]:visible')).toHaveCount(14);
+  await expect(card.locator('[data-tag]:visible')).toHaveCount(18);
 });
 
 test.describe('without JavaScript', () => {
@@ -47,7 +61,7 @@ test.describe('without JavaScript', () => {
   test('all tags are visible and there is no "+N" toggle', async ({ page }) => {
     await page.goto('/');
     const card = page.locator('#projects [data-project="docuart-signer"]');
-    await expect(card.locator('[data-tag]:visible')).toHaveCount(14);
+    await expect(card.locator('[data-tag]:visible')).toHaveCount(18);
     await expect(card.locator('[data-more-tags]')).toBeHidden();
   });
 });

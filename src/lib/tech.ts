@@ -82,6 +82,8 @@ export const TECH = {
   kibana: { name: 'Kibana', icon: 'kibana' },
   linux: { name: 'Linux', icon: 'linux' },
   git: { name: 'Git', icon: 'git' },
+  jira: { name: 'Jira', icon: 'jira' },
+  mercurial: { name: 'Mercurial', icon: 'mercurial' },
   ollama: { name: 'Ollama', icon: 'ollama' },
   'claude-code': { name: 'Claude Code', icon: 'claude' },
   // Monochrome logo used as a CSS mask so it takes the theme's text colour.

@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { projects } from '../../src/data/projects';
 
 test('every tech tag shows an icon next to its full name', async ({ page }) => {
   await page.goto('/');
@@ -18,5 +19,6 @@ test('more projects show a domain icon and icon tags', async ({ page }) => {
   const n = await items.count();
   expect(n).toBeGreaterThan(0);
   await expect(page.locator('[data-tier="more"] [data-project]:has([data-domain-icon])')).toHaveCount(n);
-  await expect(page.locator('[data-tier="more"] [data-project="personal-data-management"] [data-tag]')).toHaveCount(10);
+  const pdm = projects.find((p) => p.id === 'personal-data-management')!;
+  await expect(page.locator('[data-tier="more"] [data-project="personal-data-management"] [data-tag]')).toHaveCount(pdm.tech.length);
 });

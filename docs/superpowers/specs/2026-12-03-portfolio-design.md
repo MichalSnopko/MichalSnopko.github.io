@@ -193,8 +193,11 @@ Each: period, role, company, 2–4 bullet points, tech tags — taken from the C
 2. **Selected work** — 4–6 cards from the CV. Projects with a public site (e.g. the e-learning
    platforms) get a screenshot + link; the rest get a **generated cover** (accent-tinted card
    with an icon for the domain: fintech, e-government, education, healthcare, etc.), Michal's
-   role, and tech tags. Default picks (Michal may change): DacoSiDe Assessment, EduQ,
-   DocuArt Signer, Central Integration Platform (React), Banking Platform, Pyjamas Academy.
+   role, and tech tags. Michal's picks (2026-12-08), in this order: EduQ, DacoSiDe Assessment,
+   DocuArt Signer, Banking Platform, Digital Coalition, Central Economic System of Social Security.
+   Central Integration Platform and Pyjamas Academy moved to More projects. The data order is tuned so
+   the two masonry columns end at the same height (left: EduQ, DocuArt, CESS; right: DacoSiDe, Banking,
+   Digital Coalition); an e2e test guards the balance.
 3. **More projects** — the rest of the CV projects as a compact list (name, year, one line, tags).
 
 - **Technology filter**: clicking a tech tag/chip filters the project list (all tiers) to

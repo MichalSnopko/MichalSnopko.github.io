@@ -10,6 +10,16 @@ interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
+// "Also working with": a 6-column grid on desktop. Rows of three use 2 columns each; when the last row
+// has only two groups they take 3 columns each, so no row ends with an empty cell. On tablets (2 columns)
+// an odd last group spans the full width.
+const alsoCount = skills.also.length;
+const spanClass = (i: number) => {
+  const lastRowStart = alsoCount - (alsoCount % 3 || 3);
+  const lg = alsoCount % 3 === 2 && i >= lastRowStart ? 'lg:col-span-3' : alsoCount % 3 === 1 && i === alsoCount - 1 ? 'lg:col-span-6' : 'lg:col-span-2';
+  const sm = alsoCount % 2 === 1 && i === alsoCount - 1 ? 'sm:col-span-2' : '';
+  return `${lg} ${sm}`;
+};
 ---
 <div class="space-y-8">
   <div>
@@ -33,9 +43,9 @@ const { lang } = Astro.props;
   </div>
   <div>
     <h3 class="mb-3 text-xs font-medium text-muted">{t(lang, 'stack.also')}</h3>
-    <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-      {skills.also.map((g) => (
-        <li data-skill-group={g.id} class="rounded-2xl border border-line bg-surface p-4">
+    <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
+      {skills.also.map((g, i) => (
+        <li data-skill-group={g.id} class:list={['rounded-2xl border border-line bg-surface p-4', spanClass(i)]}>
           <h4 class="mb-3 text-xs font-semibold tracking-wide text-heading/80 uppercase">{pick(g.title, lang)}</h4>
           <ul class="flex flex-wrap gap-2">
             {g.tech.map((id) => <li><TechChip id={id} /></li>)}

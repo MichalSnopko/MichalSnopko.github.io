@@ -76,7 +76,7 @@ test('garbage filter shows everything without errors', async ({ page }) => {
 test('project tags are plain labels, not filter triggers', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#projects [data-project] a[data-tech]')).toHaveCount(0);
-  const tag = page.locator('[data-tier="selected"] [data-project] [data-tag="react"]').first();
+  const tag = page.locator('[data-tier="selected"] [data-project] [data-tag="angular"]').first();
   await expect(tag).toBeVisible();
   await tag.click();
   await expect(page).not.toHaveURL(/\?tech=/);
@@ -91,18 +91,18 @@ test.describe('without JavaScript', () => {
   });
 });
 
-test('ms-uikit links to its GitHub repo in a new tab', async ({ page }) => {
+test('no GitHub repo links while ms-uikit is not ready', async ({ page }) => {
   await page.goto('/');
-  const link = page.locator('#projects [data-project="ms-uikit"] a[href$="/ms-uikit"]');
-  await expect(link).toHaveCount(1);
-  await expect(link).toHaveAttribute('target', '_blank');
-  await expect(page.locator('#projects [data-project="hometogether"] a[href*="github.com"]')).toHaveCount(0);
+  await expect(page.locator('#projects a[data-repo-link]')).toHaveCount(0);
+  await expect(page.locator('#projects a[href*="github.com/"]')).toHaveCount(0);
 });
 
-test('GitHub link is an icon in the card\'s top-right corner', async ({ page }) => {
+// Re-enable when a project has `links.github` again (ms-uikit, once the library is ready).
+test.skip('GitHub link is an icon in the card\'s top-right corner', async ({ page }) => {
   await page.goto('/');
   const card = page.locator('#projects [data-project="ms-uikit"]');
   const gh = card.locator('a[data-repo-link]');
+  await expect(gh).toHaveAttribute('target', '_blank');
   await expect(gh).toHaveAccessibleName(/GitHub.*ms-uikit/);
   await expect(gh.locator('svg')).toHaveCount(1);
   await expect(card).not.toContainText('Code ↗');

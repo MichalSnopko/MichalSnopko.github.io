@@ -77,15 +77,18 @@ test('SK project periods are localized', async ({ page }) => {
   await expect(page.locator('[data-project="eduq"]')).toContainText('2021 – 2026');
 });
 
-test('UI and Backend cards sit side by side; six groups', async ({ page, isMobile }) => {
+test('skill groups: three long ones in a row, two short ones below at half width each', async ({ page, isMobile }) => {
   test.skip(isMobile, 'desktop grid');
   await page.goto('/');
-  await expect(page.locator('#stack [data-skill-group]')).toHaveCount(6);
-  await expect(page.locator('#stack [data-skill-group="angular"]')).toHaveCount(0);
-  const ui = await page.locator('#stack [data-skill-group="ui"]').boundingBox();
-  const be = await page.locator('#stack [data-skill-group="backend"]').boundingBox();
-  expect(Math.abs(ui!.y - be!.y)).toBeLessThanOrEqual(1);
-  expect(be!.x).toBeGreaterThan(ui!.x);
+  await expect(page.locator('#stack [data-skill-group]')).toHaveCount(5);
+  const box = async (id: string) => (await page.locator(`#stack [data-skill-group="${id}"]`).boundingBox())!;
+  const [fe, be, tools, data, testing] = await Promise.all(['frontend', 'backend', 'tools', 'data', 'testing'].map(box));
+  for (const b of [be, tools]) expect(Math.abs(b.y - fe.y)).toBeLessThanOrEqual(1);
+  expect(Math.abs(data.y - testing.y)).toBeLessThanOrEqual(1);
+  expect(data.y).toBeGreaterThan(fe.y + fe.height);
+  // the second row is fully used: two halves spanning the same width as the first row
+  expect(Math.abs(data.x - fe.x)).toBeLessThanOrEqual(1);
+  expect(Math.abs(testing.x + testing.width - (tools.x + tools.width))).toBeLessThanOrEqual(1);
 });
 
 test('SK skill group titles are Slovak', async ({ page }) => {
