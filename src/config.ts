@@ -6,8 +6,8 @@ export const SITE = {
   /** Absolute site URL, no trailing slash. */
   url: 'https://michalsnopko.github.io',
   links: {
-    github: 'https://github.com/username', // TODO(michal)
-    linkedin: 'https://www.linkedin.com/in/username', // TODO(michal)
+    github: 'https://github.com/MichalSnopko',
+    linkedin: 'https://www.linkedin.com/in/michal-snopko-697176147',
     medium: '', // TODO(michal): set when the Medium profile exists
   },
   email: 'hello@example.com', // TODO(michal)

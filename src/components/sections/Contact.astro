@@ -10,7 +10,7 @@ const { lang } = Astro.props;
 const cards = socialLinks();
 const year = new Date().getFullYear();
 ---
-<div class="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
+<div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-12">
   <div>
     <p data-contact-headline class="text-2xl leading-tight font-extrabold text-heading sm:text-3xl">
       {t(lang, 'contact.headline')}{' '}<span class="bg-gradient-to-r from-accent-1 to-accent-2 bg-clip-text text-transparent">{t(lang, 'contact.highlight')}</span>
@@ -18,7 +18,7 @@ const year = new Date().getFullYear();
     <p class="mt-3 max-w-md leading-relaxed">{t(lang, 'contact.text')}</p>
   </div>
 
-  <ul class="grid gap-3">
+  <ul class="grid min-w-0 grid-cols-1 gap-3">
     {cards.map((c) => {
       const icon = SOCIAL_ICONS[c.name];
       const external = !c.href.startsWith('mailto:');
