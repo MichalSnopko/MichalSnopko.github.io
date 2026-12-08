@@ -28,7 +28,7 @@ export const education: Education[] = [
   },
 ];
 
-export const languages: { code: string; name: Localized; level: Localized }[] = [
-  { code: 'SK', name: { en: 'Slovak', sk: 'Slovenčina' }, level: { en: 'Native', sk: 'Materinský jazyk' } },
-  { code: 'EN', name: { en: 'English', sk: 'Angličtina' }, level: { en: 'B2 · Upper-intermediate', sk: 'B2 · Pokročilý' } },
+export const languages: { code: string; name: Localized; level: Localized; levelShort: Localized }[] = [
+  { code: 'SK', name: { en: 'Slovak', sk: 'Slovenčina' }, level: { en: 'Native', sk: 'Materinský jazyk' }, levelShort: { en: 'native', sk: 'materinský', skDraft: true } },
+  { code: 'EN', name: { en: 'English', sk: 'Angličtina' }, level: { en: 'B2 · Upper-intermediate', sk: 'B2 · Pokročilý' }, levelShort: { en: 'B2', sk: 'B2' } },
 ];

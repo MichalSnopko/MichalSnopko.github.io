@@ -223,6 +223,7 @@ JSDays 26, AI workshop (2026). Name, year, place, one-line takeaway.
 
 **Education & languages** — brief: Applied Informatics (university, 2014–2019),
 secondary school (2010–2014); Slovak (native), English (B2).
+The languages are shown in the hero, one line under the role (2026-12-08), not in About or Education.
 
 **Contact** — e-mail (mailto) + LinkedIn. No form. The e-mail is hidden for now (`SITE.email` empty,
 2026-12-08) while Michal decides whether to publish one; GitHub and LinkedIn are shown.

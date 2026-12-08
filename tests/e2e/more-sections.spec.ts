@@ -15,7 +15,7 @@ test('articles section and nav link are absent while empty', async ({ page }) =>
 test('education lists university and languages', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#experience')).toContainText('Applied Informatics');
-  await expect(page.locator('#about')).toContainText('B2');
+  await expect(page.locator('[data-hero] [data-langs-hero]')).toContainText('B2');
 });
 
 test('contact has GitHub and LinkedIn, no e-mail', async ({ page }) => {

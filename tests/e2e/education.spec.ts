@@ -32,12 +32,15 @@ test('all badges and dots share one centred line', async ({ page }) => {
   for (let i = 0; i < 9; i++) expect(Math.abs((await centreX(marks.nth(i))) - line)).toBeLessThanOrEqual(1);
 });
 
-test('languages moved to About', async ({ page }) => {
+test('languages sit in the hero, under the role', async ({ page }) => {
   await page.goto('/sk/');
-  const cards = page.locator('#about [data-lang-chip]');
-  await expect(cards).toHaveCount(2);
-  await expect(cards.first()).toContainText('Slovenčina');
-  await expect(cards.nth(1)).toContainText('B2');
+  const line = page.locator('[data-hero] [data-langs-hero]');
+  await expect(line).toBeVisible();
+  await expect(line).toContainText('Slovenčina');
+  await expect(line).toContainText('materinský');
+  await expect(line).toContainText('Angličtina');
+  await expect(line).toContainText('(B2)');
+  await expect(line).toContainText('Jazyky'); // screen-reader label
   await expect(page.locator('#experience h2')).toHaveText(/skúsenosti a vzdelanie/i);
 });
 

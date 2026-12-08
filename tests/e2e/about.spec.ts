@@ -23,12 +23,12 @@ test('Slovak headline uses the instrumental "rokmi" after "s"', async ({ page })
   await expect(h).not.toHaveText(/\{years\}/);
 });
 
-test('four pillars, language chips, no Spring AI mention', async ({ page }) => {
+test('four pillars, no language chips (languages are in the hero), no Spring AI mention', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#about [data-pillar]')).toHaveCount(4);
   await expect(page.locator('#about [data-pillar="ai"]')).toContainText('AI as a development partner');
   await expect(page.locator('#about')).not.toContainText(/Spring AI|Ollama/);
-  await expect(page.locator('#about [data-lang-chip]')).toHaveCount(2);
+  await expect(page.locator('#about [data-lang-chip]')).toHaveCount(0);
 });
 
 test('pillars are one row on desktop and stacked on phones', async ({ page }, info) => {
