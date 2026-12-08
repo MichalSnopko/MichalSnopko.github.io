@@ -8,7 +8,7 @@ export const profile = {
   firstName: 'Michal',
   surname: 'Snopko',
   /** Photo in src/assets, e.g. 'profile/michal.jpg'. Until set, the hero shows the initial. */
-  photo: undefined as string | undefined, // TODO(michal): add a profile photo
+  photo: 'profile/michal.jpg' as string | undefined,
   title: { en: 'Senior Developer', sk: 'Senior Developer' } satisfies Localized,
   role: { en: 'Frontend-focused Fullstack Developer · Angular & Java', sk: 'Fullstack developer so zameraním na frontend · Angular a Java' } satisfies Localized,
   tagline: {

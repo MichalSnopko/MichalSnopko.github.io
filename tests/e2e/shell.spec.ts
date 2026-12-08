@@ -1,3 +1,4 @@
+import { profile } from '../../src/data/profile';
 import { test, expect } from '@playwright/test';
 
 test.describe('desktop', () => {
@@ -143,7 +144,13 @@ test('core-tech icons sit on the avatar ring, shrinking and fading Angular → J
   expect(await items.first().evaluate((e) => getComputedStyle(e).borderTopWidth)).toBe('0px');
 });
 
-test('without a photo the avatar shows the initials MS', async ({ page }) => {
+test('the avatar shows the profile photo, or the initials MS without one', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('[data-hero-photo] [data-initials]')).toHaveText('MS');
+  if (profile.photo) {
+    const img = page.locator('[data-hero-photo] img').first();
+    await expect(img).toHaveAttribute('alt', /Michal Snopko/);
+    expect(await img.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true);
+  } else {
+    await expect(page.locator('[data-hero-photo] [data-initials]')).toHaveText('MS');
+  }
 });
