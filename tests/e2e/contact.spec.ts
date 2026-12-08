@@ -3,10 +3,10 @@ import { expect, test } from '@playwright/test';
 test('contact shows one card per channel with its address', async ({ page }) => {
   await page.goto('/');
   const cards = page.locator('#contact [data-contact-card]');
-  await expect(cards).toHaveCount(3);
-  const mail = page.locator('#contact [data-contact-card="E-mail"]');
-  await expect(mail).toHaveAttribute('href', /^mailto:/);
-  await expect(mail).toContainText('hello@example.com');
+  await expect(cards).toHaveCount(2);
+  await expect(page.locator('#contact [data-contact-card="E-mail"]')).toHaveCount(0);
+  const gh = page.locator('#contact [data-contact-card="GitHub"]');
+  await expect(gh).toContainText('github.com/MichalSnopko');
   const li = page.locator('#contact [data-contact-card="LinkedIn"]');
   await expect(li).toContainText('linkedin.com/in/');
   await expect(li).toHaveAttribute('target', '_blank');
@@ -54,11 +54,11 @@ test('contact is a full-width band with its own background, down to the page end
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
 
-test('no CV download anywhere; contact goes through LinkedIn and e-mail', async ({ page }) => {
+test('no CV download anywhere; contact goes through GitHub and LinkedIn', async ({ page }) => {
   for (const path of ['/', '/sk/']) {
     await page.goto(path);
     await expect(page.locator('a[href$=".pdf"]')).toHaveCount(0);
     await expect(page.getByText(/Download CV|Stiahnuť CV/)).toHaveCount(0);
-    await expect(page.locator('[data-contact-card]')).toHaveCount(3);
+    await expect(page.locator('[data-contact-card]')).toHaveCount(2);
   }
 });

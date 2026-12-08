@@ -175,7 +175,7 @@ describe('content', () => {
   test('real name is shown; contact data stays as placeholders', () => {
     // Michal approved publishing his name (2026-12-04). Contact data is still filled in by him only.
     expect(`${profile.degree} ${profile.firstName} ${profile.surname}`).toBe('Mgr. Michal Snopko');
-    expect(SITE.email).toBe('hello@example.com');
+    expect(SITE.email).toBe(''); // e-mail hidden until Michal decides to publish one
     expect(JSON.stringify({ profile, SITE })).not.toMatch(/\+\d{3}/);
   });
   test('every Localized has non-empty English', () => {

@@ -224,7 +224,8 @@ JSDays 26, AI workshop (2026). Name, year, place, one-line takeaway.
 **Education & languages** — brief: Applied Informatics (university, 2014–2019),
 secondary school (2010–2014); Slovak (native), English (B2).
 
-**Contact** — e-mail (mailto) + LinkedIn. No form.
+**Contact** — e-mail (mailto) + LinkedIn. No form. The e-mail is hidden for now (`SITE.email` empty,
+2026-12-08) while Michal decides whether to publish one; GitHub and LinkedIn are shown.
 
 ### 5.6 Content data model
 All content in typed data files (Astro content collections or typed TS/JSON/YAML with a schema):

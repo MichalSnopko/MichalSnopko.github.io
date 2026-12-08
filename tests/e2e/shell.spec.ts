@@ -38,11 +38,12 @@ test.describe('hero', () => {
     }
     await expect(hero.getByText('AI-assisted development')).toHaveCount(0);
     const row = hero.locator('[data-social-row]');
-    for (const name of ['GitHub', 'LinkedIn', 'E-mail']) {
+    for (const name of ['GitHub', 'LinkedIn']) {
       const link = row.getByRole('link', { name, exact: true });
       await expect(link).toBeVisible();
       await expect(link).not.toContainText(name);
     }
+    await expect(row.getByRole('link', { name: 'E-mail', exact: true })).toHaveCount(0);
   });
 
   test('photo is right of the text on desktop, above it on mobile', async ({ page, isMobile }) => {

@@ -34,7 +34,7 @@ test('filtering by a tech outside the filter bar shows an active chip', async ({
   await expect(page.locator('[data-filter-bar] [data-filter-extra]')).toBeHidden();
 });
 
-test('hero has an e-mail link', async ({ page }) => {
+test('no e-mail link anywhere while the address is hidden', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('[data-hero] a[href^="mailto:"]')).toHaveCount(1);
+  await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
 });

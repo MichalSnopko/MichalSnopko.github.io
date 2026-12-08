@@ -18,9 +18,10 @@ test('education lists university and languages', async ({ page }) => {
   await expect(page.locator('#about')).toContainText('B2');
 });
 
-test('contact has a mailto link', async ({ page }) => {
+test('contact has GitHub and LinkedIn, no e-mail', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#contact a[href^="mailto:"]')).toHaveCount(1);
+  await expect(page.locator('#contact a[href^="mailto:"]')).toHaveCount(0);
+  await expect(page.locator('#contact a[href*="linkedin.com/in/"]')).toHaveCount(1);
 });
 
 test('SK: beyond code heading is Slovak', async ({ page }) => {
